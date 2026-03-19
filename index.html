@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MetaArchitect Mode — Historical Books App</title>
+  <title>MetaArchitect Historical Books Explorer</title>
   <style>
     :root{
       --bg:#0b1020;
@@ -13,804 +13,1424 @@
       --muted:#aab6dc;
       --accent:#77a8ff;
       --accent2:#98e0c8;
-      --warn:#ffd27a;
-      --danger:#ff8f8f;
       --line:#2b3766;
       --chip:#223061;
       --shadow:0 10px 30px rgba(0,0,0,.25);
       --radius:18px;
-      --good:#86efac;
     }
     *{box-sizing:border-box}
     body{
       margin:0;
-      font-family:Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      font-family:Inter, "Noto Sans KR", ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
       background:linear-gradient(180deg,#0b1020 0%,#0f1730 100%);
       color:var(--text);
     }
     header{
       padding:28px 24px 18px;
       border-bottom:1px solid var(--line);
-      position:sticky; top:0; z-index:10;
+      position:sticky;
+      top:0;
       backdrop-filter:blur(10px);
-      background:rgba(11,16,32,.9);
+      background:rgba(11,16,32,.88);
+      z-index:10;
     }
-    h1,h2,h3,h4{margin:0 0 8px 0}
-    .subtitle{color:var(--muted); max-width:1100px; line-height:1.5}
-    .app{display:grid; grid-template-columns:330px 1fr; gap:20px; padding:20px;}
+    h1{
+      margin:0 0 8px 0;
+      font-size:1.6rem;
+      line-height:1.15;
+    }
+    .subtitle{
+      color:var(--muted);
+      max-width:1000px;
+      line-height:1.45;
+      font-size:.97rem;
+    }
+    .topbar{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap:16px;
+      flex-wrap:wrap;
+    }
+    .lang-switch{
+      display:flex;
+      gap:8px;
+      align-items:center;
+    }
+    .lang-btn{
+      border:1px solid var(--line);
+      background:var(--chip);
+      color:var(--text);
+      padding:8px 12px;
+      border-radius:12px;
+      cursor:pointer;
+      font:inherit;
+    }
+    .lang-btn.active{
+      border-color:var(--accent);
+      background:#293a78;
+    }
+    .app{
+      display:grid;
+      grid-template-columns:320px 1fr;
+      gap:20px;
+      padding:20px;
+    }
+    .sidebar,.main{
+      min-height:calc(100vh - 120px);
+    }
     .card{
       background:linear-gradient(180deg,var(--panel) 0%, #0f1730 100%);
       border:1px solid var(--line);
       border-radius:var(--radius);
       box-shadow:var(--shadow);
+    }
+    .sidebar .card{
       padding:16px;
       margin-bottom:16px;
     }
     .section-title{
-      font-size:.82rem; text-transform:uppercase; letter-spacing:.08em;
-      color:var(--accent2); margin:0 0 12px 0;
+      font-size:.82rem;
+      text-transform:uppercase;
+      letter-spacing:.08em;
+      color:var(--accent2);
+      margin:0 0 12px 0;
     }
-    .book-list{display:grid; gap:8px}
+    .book-list{
+      display:grid;
+      gap:8px;
+    }
     .book-btn{
-      width:100%; text-align:left; padding:12px 14px;
-      border-radius:14px; border:1px solid var(--line);
-      background:var(--chip); color:var(--text); cursor:pointer;
+      width:100%;
+      text-align:left;
+      padding:12px 14px;
+      border-radius:14px;
+      border:1px solid var(--line);
+      background:var(--chip);
+      color:var(--text);
+      cursor:pointer;
+      transition:.18s ease;
     }
-    .book-btn.active,.book-btn:hover{background:#293a78; border-color:var(--accent)}
-    .book-btn small{display:block; color:var(--muted); margin-top:4px}
-    label{display:block; font-size:.86rem; color:var(--muted); margin-bottom:6px}
-    select, textarea, input{
-      width:100%; background:#0f1730; color:var(--text);
-      border:1px solid var(--line); border-radius:12px; padding:10px 12px; font:inherit;
+    .book-btn:hover,.book-btn.active{
+      transform:translateY(-1px);
+      border-color:var(--accent);
+      background:#293a78;
     }
-    textarea{min-height:90px; resize:vertical}
-    .controls{display:grid; gap:10px}
-    .title-row{display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap}
+    .book-btn small{
+      display:block;
+      color:var(--muted);
+      margin-top:4px;
+    }
+    .controls{
+      display:grid;
+      gap:10px;
+    }
+    label{
+      display:block;
+      font-size:.86rem;
+      color:var(--muted);
+      margin-bottom:6px;
+    }
+    select,input,textarea{
+      width:100%;
+      background:#0f1730;
+      color:var(--text);
+      border:1px solid var(--line);
+      border-radius:12px;
+      padding:10px 12px;
+      font:inherit;
+    }
+    textarea{min-height:100px; resize:vertical}
+    .main .card{
+      padding:18px;
+      margin-bottom:18px;
+    }
+    .hero{
+      display:grid;
+      grid-template-columns:1.25fr .75fr;
+      gap:16px;
+      align-items:stretch;
+    }
+    .title-row{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      flex-wrap:wrap;
+    }
     .pill{
-      display:inline-flex; gap:8px; align-items:center; padding:7px 11px; border-radius:999px;
-      background:var(--chip); border:1px solid var(--line); color:var(--muted); font-size:.85rem;
+      display:inline-flex;
+      gap:8px;
+      align-items:center;
+      padding:7px 11px;
+      border-radius:999px;
+      background:var(--chip);
+      border:1px solid var(--line);
+      color:var(--muted);
+      font-size:.85rem;
     }
-    .hero{display:grid; grid-template-columns:1.2fr .8fr; gap:16px}
-    .grid{display:grid; gap:16px}
+    .grid{
+      display:grid;
+      gap:16px;
+    }
     .grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
     .grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
-    .mini{background:rgba(255,255,255,.02); border:1px solid var(--line); border-radius:16px; padding:14px}
-    .muted{color:var(--muted)}
-    .tabbar{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px}
-    .tab{border:1px solid var(--line); background:var(--chip); color:var(--text); padding:9px 12px; border-radius:12px; cursor:pointer}
-    .tab.active{border-color:var(--accent); background:#293a78}
-    .output{white-space:pre-wrap; line-height:1.62; font-size:.98rem}
+    .mini{
+      background:rgba(255,255,255,.02);
+      border:1px solid var(--line);
+      border-radius:16px;
+      padding:14px;
+    }
+    .mini h3,.mini h4{margin:0 0 8px 0}
+    .mini p,.mini li{color:var(--muted); line-height:1.5}
     ul{margin:8px 0 0 18px; padding:0}
-    li{margin:4px 0}
-    .actions{display:flex; gap:10px; flex-wrap:wrap}
-    button.primary,button.secondary{
-      cursor:pointer; border-radius:12px; padding:10px 14px; font:inherit; border:1px solid var(--line);
+    .tabbar{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+      margin-bottom:14px;
     }
-    button.primary{background:linear-gradient(180deg,#5d8cff,#4f77d9); color:white; border-color:#6b98ff}
-    button.secondary{background:var(--chip); color:var(--text)}
-    .timeline{display:flex; gap:8px; flex-wrap:wrap}
-    .good{color:var(--good)} .warn{color:var(--warn)} .danger{color:var(--danger)}
-    .mode-badge{
-      background:linear-gradient(180deg,#11335d,#0f2746);
-      border:1px solid #2f6bb5;
-      color:#cde2ff;
-      padding:7px 11px; border-radius:999px; font-size:.82rem;
+    .tab{
+      border:1px solid var(--line);
+      background:var(--chip);
+      color:var(--text);
+      padding:9px 12px;
+      border-radius:12px;
+      cursor:pointer;
     }
-    .matrix-table{width:100%; border-collapse:collapse; font-size:.92rem}
-    .matrix-table th,.matrix-table td{
-      border:1px solid var(--line); padding:10px; vertical-align:top
+    .tab.active{border-color:var(--accent); background:#293a78}
+    .output{
+      white-space:pre-wrap;
+      line-height:1.62;
+      color:var(--text);
+      font-size:.98rem;
     }
-    .matrix-table th{background:#15214a}
-    .quiz-option{
-      display:block; width:100%; text-align:left; margin:8px 0; padding:10px 12px;
-      border-radius:12px; border:1px solid var(--line); background:#122047; color:var(--text); cursor:pointer;
+    .muted{color:var(--muted)}
+    .scholar-chip{
+      display:inline-block;
+      padding:6px 10px;
+      border-radius:999px;
+      background:#10224d;
+      border:1px solid var(--line);
+      margin:0 6px 6px 0;
+      font-size:.85rem;
+      cursor:pointer;
     }
-    .quiz-option.correct{border-color:var(--good); background:#143623}
-    .quiz-option.wrong{border-color:var(--danger); background:#421c26}
-    .score{font-weight:600}
-    .lang-toggle{display:flex; gap:8px}
-    .lang-toggle button{padding:8px 12px; border-radius:10px; border:1px solid var(--line); background:var(--chip); color:var(--text); cursor:pointer}
-    .lang-toggle button.active{background:#2a3e7c; border-color:var(--accent)}
-    @media (max-width:1000px){
+    .scholar-chip.active{
+      border-color:var(--accent2);
+      background:#15365b;
+    }
+    .actions{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+    button.primary, button.secondary{
+      cursor:pointer;
+      border-radius:12px;
+      padding:10px 14px;
+      font:inherit;
+      border:1px solid var(--line);
+    }
+    button.primary{
+      background:linear-gradient(180deg,#5d8cff,#4f77d9);
+      color:white;
+      border-color:#6b98ff;
+    }
+    button.secondary{
+      background:var(--chip);
+      color:var(--text);
+    }
+    .footer-note{
+      color:var(--muted);
+      font-size:.86rem;
+      line-height:1.5;
+    }
+    .timeline{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+    }
+    .timeline .pill{background:#112350}
+    @media (max-width: 980px){
       .app{grid-template-columns:1fr}
       .hero,.grid.two,.grid.three{grid-template-columns:1fr}
+      .sidebar,.main{min-height:auto}
       header{position:static}
     }
   </style>
 </head>
 <body>
 <header>
-  <div class="title-row">
+  <div class="topbar">
     <div>
-      <h1>MetaArchitect Mode — Historical Books Explorer</h1>
-      <div class="subtitle">
-        Interactive / generative app for Joshua, Judges, Samuel, Kings, and Chronicles.
-        Uses triadic relational ontology, Matrix Space, and the 7×3 interpretive matrix.
-      </div>
+      <h1 id="appTitle">MetaArchitect Historical Books Explorer</h1>
+      <div class="subtitle" id="appSubtitle"></div>
     </div>
-    <div class="lang-toggle">
-      <button id="langEn" class="active">English</button>
-      <button id="langKo">한국어</button>
+    <div class="lang-switch">
+      <button class="lang-btn active" id="langEn">English</button>
+      <button class="lang-btn" id="langKo">한국어</button>
     </div>
   </div>
 </header>
 
 <div class="app">
-  <aside>
+  <aside class="sidebar">
     <div class="card">
-      <div class="section-title" data-i18n="nav">Book Navigator</div>
+      <div class="section-title" id="navTitle">Book Navigator</div>
       <div class="book-list" id="bookList"></div>
     </div>
 
     <div class="card">
-      <div class="section-title" data-i18n="controls">Generation Controls</div>
+      <div class="section-title" id="controlsTitle">Teaching / Generation Controls</div>
       <div class="controls">
         <div>
-          <label for="audience" data-i18n="audience">Audience</label>
-          <select id="audience">
-            <option>Beginners</option>
-            <option selected>Seminary students</option>
-            <option>Graduate / MDiv</option>
-            <option>Doctoral / scholars</option>
-            <option>Church leaders</option>
-          </select>
+          <label for="audience" id="audienceLabel">Audience</label>
+          <select id="audience"></select>
         </div>
         <div>
-          <label for="mode" data-i18n="mode">Mode</label>
-          <select id="mode">
-            <option selected>MetaArchitect synthesis</option>
-            <option>Overview</option>
-            <option>Triadic analysis</option>
-            <option>7×3 matrix</option>
-            <option>Core text analysis</option>
-            <option>Questions</option>
-            <option>Quiz</option>
-          </select>
+          <label for="mode" id="modeLabel">Mode</label>
+          <select id="mode"></select>
         </div>
         <div>
-          <label for="customPrompt" data-i18n="custom">Custom prompt</label>
-          <textarea id="customPrompt" placeholder="Example: Compare Joshua and Kings through Matrix Space and 7×3."></textarea>
+          <label for="length" id="lengthLabel">Output length</label>
+          <select id="length"></select>
+        </div>
+        <div>
+          <label for="customPrompt" id="customPromptLabel">Custom prompt</label>
+          <textarea id="customPrompt"></textarea>
         </div>
         <div class="actions">
-          <button class="primary" id="generateBtn" data-i18n="generate">Generate Output</button>
-          <button class="secondary" id="resetBtn" data-i18n="reset">Reset</button>
+          <button class="primary" id="generateBtn">Generate Output</button>
+          <button class="secondary" id="resetBtn">Reset</button>
         </div>
       </div>
     </div>
 
     <div class="card">
-      <div class="section-title">MetaArchitect Mode</div>
-      <div class="mini">
-        <p><strong>Triad:</strong> WHERE / WHO / WHAT</p>
-        <p><strong>Rule:</strong> WHERE + WHAT constitute WHO</p>
-        <p><strong>Matrix Space:</strong> the constitutive in-between, the primary site of interpretation and formation</p>
-        <p><strong>7×3:</strong> Emic / Matrix / Etic across seven narrative worlds</p>
-      </div>
+      <div class="section-title" id="scholarOverlayTitle">Scholar Overlay</div>
+      <div id="scholarChips"></div>
+      <p class="footer-note" id="scholarNote"></p>
     </div>
   </aside>
 
-  <main>
+  <main class="main">
     <div class="card hero">
       <div>
         <div class="title-row">
-          <h2 id="bookTitle">Joshua</h2>
-          <span class="mode-badge">MetaArchitect</span>
+          <h2 id="bookTitle" style="margin:0;">Joshua</h2>
+          <span class="pill" id="bookQuestion"></span>
         </div>
         <p class="muted" id="bookSummary"></p>
         <div class="timeline" id="timeline"></div>
       </div>
       <div class="mini">
-        <h3 data-i18n="governing">Governing Logic</h3>
-        <p><strong>WHERE</strong> = relational-spatial location</p>
-        <p><strong>WHO</strong> = identity formed in relation</p>
-        <p><strong>WHAT</strong> = enacted vocation or failure</p>
-        <p class="muted">Interpretation begins in Matrix Space, not from static stability.</p>
+        <h3 id="triadTitle">Triadic Ontology</h3>
+        <p><strong id="wLabel">WHERE</strong> = <span id="whereDef"></span></p>
+        <p><strong id="whoLabel">WHO</strong> = <span id="whoDef"></span></p>
+        <p><strong id="whatLabel">WHAT</strong> = <span id="whatDef"></span></p>
+        <p class="muted"><strong id="ruleLabel">Rule:</strong> <span id="ruleText"></span></p>
       </div>
     </div>
 
     <div class="card">
       <div class="tabbar">
-        <button class="tab active" data-tab="overview">Overview</button>
-        <button class="tab" data-tab="matrix">Matrix Space</button>
-        <button class="tab" data-tab="seven">7×3 Matrix</button>
-        <button class="tab" data-tab="core">Core Text</button>
-        <button class="tab" data-tab="questions">Questions</button>
-        <button class="tab" data-tab="quiz">Quiz</button>
+        <button class="tab active" data-tab="overview" id="tabOverview">Overview</button>
+        <button class="tab" data-tab="structure" id="tabStructure">Structure</button>
+        <button class="tab" data-tab="triad" id="tabTriad">WHERE–WHO–WHAT</button>
+        <button class="tab" data-tab="themes" id="tabThemes">Core Themes</button>
+        <button class="tab" data-tab="scholars" id="tabScholars">Scholars</button>
+        <button class="tab" data-tab="teaching" id="tabTeaching">Teaching Tools</button>
       </div>
       <div id="tabContent"></div>
     </div>
 
     <div class="card">
       <div class="title-row">
-        <h2 data-i18n="generated">Generated Output</h2>
-        <span class="pill">Interactive MetaArchitect teaching engine</span>
+        <h2 style="margin:0;" id="generatedTitle">Generated Output</h2>
+        <span class="pill" id="generatedPill"></span>
       </div>
-      <div id="generatedOutput" class="output">Choose a book and click “Generate Output.”</div>
+      <div class="output" id="generatedOutput"></div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0;" id="howTitle">How this app works</h3>
+      <div class="grid three">
+        <div class="mini">
+          <h4 id="how1Title">1. Locate</h4>
+          <p id="how1Text"></p>
+        </div>
+        <div class="mini">
+          <h4 id="how2Title">2. Compare</h4>
+          <p id="how2Text"></p>
+        </div>
+        <div class="mini">
+          <h4 id="how3Title">3. Generate</h4>
+          <p id="how3Text"></p>
+        </div>
+      </div>
     </div>
   </main>
 </div>
 
 <script>
-const i18n = {
-  en:{
-    nav:"Book Navigator", controls:"Generation Controls", audience:"Audience", mode:"Mode",
-    custom:"Custom prompt", generate:"Generate Output", reset:"Reset",
-    generated:"Generated Output", governing:"Governing Logic"
+let lang = "en";
+let currentBook = "Joshua";
+let activeTab = "overview";
+let activeScholars = new Set(["Collins","Childs","Anderson","Brueggemann"]);
+
+const ui = {
+  en: {
+    appTitle: "MetaArchitect Historical Books Explorer",
+    appSubtitle: "An interactive and generative learning app for Joshua, Judges, Samuel, Kings, and Chronicles. It interprets each book through triadic relational ontology: WHERE, WHO, and WHAT, with the governing rule that WHERE + WHAT constitute WHO.",
+    navTitle: "Book Navigator",
+    controlsTitle: "Teaching / Generation Controls",
+    audienceLabel: "Audience",
+    modeLabel: "Mode",
+    lengthLabel: "Output length",
+    customPromptLabel: "Custom prompt",
+    customPromptPlaceholder: "Example: Compare Joshua and Judges through WHERE–WHO–WHAT for seminary students.",
+    generateBtn: "Generate Output",
+    resetBtn: "Reset",
+    scholarOverlayTitle: "Scholar Overlay",
+    scholarNote: "Toggle scholars to foreground their interpretive angle in the generated output.",
+    triadTitle: "Triadic Ontology",
+    whereDef: "relational-spatial location",
+    whoDef: "identity formed in and through encounter",
+    whatDef: "enacted vocation, task, or failure",
+    ruleLabel: "Rule:",
+    ruleText: "WHERE + WHAT constitute WHO.",
+    tabOverview: "Overview",
+    tabStructure: "Structure",
+    tabTriad: "WHERE–WHO–WHAT",
+    tabThemes: "Core Themes",
+    tabScholars: "Scholars",
+    tabTeaching: "Teaching Tools",
+    generatedTitle: "Generated Output",
+    generatedPill: "Interactive teaching / study engine",
+    generatedDefault: "Choose a book, adjust the controls, and click “Generate Output.”",
+    howTitle: "How this app works",
+    how1Title: "1. Locate",
+    how1Text: "Each book is interpreted through covenantal space, identity, and vocation.",
+    how2Title: "2. Compare",
+    how2Text: "See how Joshua, Judges, Samuel, Kings, and Chronicles reshape Israel’s identity through changing locations.",
+    how3Title: "3. Generate",
+    how3Text: "Create lectures, triadic analyses, discussion prompts, and scholar syntheses from the same content base.",
+    questionPrefix: "Question:",
+    structureTitle: "Book Structure",
+    functionTitle: "Interpretive Function",
+    themesTitle: "Core Themes",
+    discussionTitle: "Discussion Questions",
+    classroomTitle: "Classroom Use",
+    classroomText: "Use this section to move from narrative summary to interpretation, from interpretation to triadic diagnosis, and from diagnosis to theological synthesis.",
+    classroomText2: "A good classroom pattern is: overview → structure → triad → themes → scholars → discussion.",
+    triadRuleTitle: "Triadic Rule",
+    triadRuleBody: "WHERE + WHAT constitute WHO. Identity is formed through covenantal location and enacted vocation, not static essence.",
+    audienceOptions: ["Beginners","Seminary students","Graduate / MDiv","Doctoral / scholars","Church leaders"],
+    modeOptions: ["Overview","Lecture","Triadic analysis","Scholar synthesis","Class discussion","Assessment / quiz","Formation prompt"],
+    lengthOptions: ["Short","Medium","Long"]
   },
-  ko:{
-    nav:"책 탐색", controls:"생성 제어", audience:"대상", mode:"모드",
-    custom:"사용자 프롬프트", generate:"출력 생성", reset:"초기화",
-    generated:"생성 결과", governing:"지배 논리"
+  ko: {
+    appTitle: "메타아키텍트 역사서 탐구 앱",
+    appSubtitle: "여호수아, 사사기, 사무엘, 열왕기, 역대기를 위한 인터랙티브·생성형 학습 앱입니다. 각 책을 WHERE, WHO, WHAT의 삼중 관계 존재론으로 해석하며, 핵심 규칙은 WHERE + WHAT이 WHO를 구성한다는 것입니다.",
+    navTitle: "책 탐색",
+    controlsTitle: "강의 / 생성 설정",
+    audienceLabel: "대상",
+    modeLabel: "모드",
+    lengthLabel: "출력 길이",
+    customPromptLabel: "사용자 프롬프트",
+    customPromptPlaceholder: "예: 신학생을 위해 여호수아와 사사기를 WHERE–WHO–WHAT으로 비교해줘.",
+    generateBtn: "출력 생성",
+    resetBtn: "초기화",
+    scholarOverlayTitle: "학자 오버레이",
+    scholarNote: "학자를 선택하면 생성 결과에서 그 해석적 관점이 더 강조됩니다.",
+    triadTitle: "삼중 관계 존재론",
+    whereDef: "관계적·공간적 위치",
+    whoDef: "만남과 관계 속에서 형성되는 정체성",
+    whatDef: "실행된 소명, 과업, 혹은 실패",
+    ruleLabel: "규칙:",
+    ruleText: "WHERE + WHAT이 WHO를 구성한다.",
+    tabOverview: "개요",
+    tabStructure: "구조",
+    tabTriad: "WHERE–WHO–WHAT",
+    tabThemes: "핵심 주제",
+    tabScholars: "학자",
+    tabTeaching: "수업 도구",
+    generatedTitle: "생성 결과",
+    generatedPill: "인터랙티브 강의 / 학습 엔진",
+    generatedDefault: "책을 선택하고 설정을 조정한 뒤 “출력 생성”을 클릭하세요.",
+    howTitle: "앱 사용 방식",
+    how1Title: "1. 위치 파악",
+    how1Text: "각 책을 언약적 공간, 정체성, 소명으로 해석합니다.",
+    how2Title: "2. 비교",
+    how2Text: "여호수아, 사사기, 사무엘, 열왕기, 역대기가 변화하는 위치 속에서 이스라엘의 정체성을 어떻게 재구성하는지 비교합니다.",
+    how3Title: "3. 생성",
+    how3Text: "같은 콘텐츠 기반으로 강의, 삼중 분석, 토론 질문, 학자 종합을 생성합니다.",
+    questionPrefix: "질문:",
+    structureTitle: "책 구조",
+    functionTitle: "해석적 기능",
+    themesTitle: "핵심 주제",
+    discussionTitle: "토론 질문",
+    classroomTitle: "수업 활용",
+    classroomText: "이 섹션은 서사 요약에서 해석으로, 해석에서 삼중 진단으로, 진단에서 신학적 종합으로 이동하도록 돕습니다.",
+    classroomText2: "좋은 수업 흐름은 개요 → 구조 → 삼중 분석 → 주제 → 학자 → 토론입니다.",
+    triadRuleTitle: "삼중 규칙",
+    triadRuleBody: "WHERE + WHAT이 WHO를 구성한다. 정체성은 고정된 본질이 아니라 언약적 위치와 실행된 소명 속에서 형성된다.",
+    audienceOptions: ["초심자","신학생","대학원 / MDiv","박사 / 학자","교회 리더"],
+    modeOptions: ["개요","강의","삼중 분석","학자 종합","수업 토론","평가 / 퀴즈","형성 프롬프트"],
+    lengthOptions: ["짧게","중간","길게"]
   }
 };
 
 const books = {
   Joshua: {
-    questionEn:"Has the promise been fulfilled?",
-    questionKo:"약속은 성취되었는가?",
-    summaryEn:"Joshua is the book of promise fulfilled, land received, and covenant identity tested through inhabitation, memory, and obedience.",
-    summaryKo:"여호수아는 약속 성취, 땅의 수여, 그리고 거주·기억·순종을 통해 언약적 정체성이 시험되는 책이다.",
-    timeline:["Promise","Crossing","Conquest","Allotment","Covenant Renewal"],
-    triad:{
-      whereEn:"Israel moves from wilderness into inherited land.",
-      whoEn:"Israel becomes a covenant people tested in settled inheritance.",
-      whatEn:"Israel is called to receive, remember, distribute, and obey within the gifted land.",
-      whereKo:"이스라엘은 광야에서 기업의 땅으로 이동한다.",
-      whoKo:"이스라엘은 정착된 기업 안에서 시험받는 언약 백성이 된다.",
-      whatKo:"이스라엘은 선물된 땅 안에서 받고, 기억하고, 분배하고, 순종하도록 부름받는다."
-    },
-    matrixEn:"Joshua presents Matrix Space most vividly at the Jordan crossing: Israel is neither fully wilderness nor fully settled inheritance. The crossing is threshold-space where covenant identity is reconstituted.",
-    matrixKo:"여호수아에서 Matrix Space는 요단 도하에서 가장 선명하다. 이스라엘은 아직 광야도 아니고 완전한 정착도 아닌 임계 공간에 서 있으며, 그곳에서 언약 정체성이 재구성된다.",
-    coreText:{
-      ref:"Joshua 3:1–17",
-      titleEn:"Crossing the Jordan",
-      titleKo:"요단 도하",
-      historicalEn:"Late Bronze / early Iron Age conquest-settlement debate; the narrative is shaped theologically around entry into the land.",
-      historicalKo:"후기 청동기–초기 철기 정착 논쟁의 맥락 속에서, 본문은 땅 진입을 신학적으로 형상화한다.",
-      literaryEn:"Placed at the threshold of entry, echoing Exodus imagery and functioning as a new-exodus scene.",
-      literaryKo:"땅 진입의 문턱에 배치되어 출애굽 이미지를 반향하며 새로운 출애굽 장면으로 기능한다.",
-      culturalEn:"Ark-led procession, memorial stones, and river crossing reflect ancient communal memory formation and sacred geography.",
-      culturalKo:"언약궤를 앞세운 행렬, 기념 돌, 강 도하는 고대 공동체 기억 형성과 성스러운 지리 인식을 반영한다."
-    },
-    exegeticalEn:"How does Joshua 3 use spatial and ritual detail to frame the Jordan as covenant threshold rather than mere geographic barrier?",
-    hermeneuticalEn:"What does it mean for a contemporary community to stand in a ‘Jordan moment’ where identity must be formed before arrival is complete?",
-    exegeticalKo:"여호수아 3장은 공간적·의례적 세부를 통해 요단을 단순한 지리적 장애물이 아니라 언약적 문턱으로 어떻게 제시하는가?",
-    hermeneuticalKo:"도착이 완성되기 전에 정체성이 형성되어야 하는 ‘요단의 순간’에 오늘의 공동체가 선다는 것은 무엇을 의미하는가?"
-  },
+    en: {
+      title: "Joshua",
+      question: "Has the promise been fulfilled?",
+      summary: "Joshua is the book of promise fulfilled, land received, and covenant identity tested through inhabitation, memory, and obedience.",
+      timeline: ["Promise","Crossing","Conquest","Allotment","Covenant Renewal"],
+      overview: `Joshua is not merely a conquest narrative. It is a theological book of promise fulfillment.
+The land promised earlier in Israel’s story becomes concretely entered, distributed, and interpreted as covenantal inheritance.
 
+The book should be read as more than military history. Its deeper concern is whether Israel can become the kind of people who can inhabit gifted space faithfully.`,
+      structure: [
+        "Joshua 1–12: Conquest",
+        "Joshua 13–21: Distribution of the land",
+        "Joshua 22–24: Covenant renewal and farewell discourse"
+      ],
+      triad: {
+        where: "Israel moves from wilderness into inherited land.",
+        who: "Israel becomes a covenant people tested in settled inheritance.",
+        what: "Israel is called to receive, remember, distribute, and obey within the gifted land."
+      },
+      themes: [
+        "Promise fulfillment",
+        "Land as covenantal inheritance",
+        "Memory and identity",
+        "Obedience and victory",
+        "Distribution, justice, and ordered inhabitation",
+        "Covenant renewal and decision"
+      ],
+      scholars: {
+        Collins: "Joshua preserves historical memory but presents it as theological narrative, not neutral reportage.",
+        Childs: "Joshua functions canonically as fulfillment and warning within the larger scriptural shape.",
+        Anderson: "Joshua is the first major historical enactment of Deuteronomic blessing.",
+        Brueggemann: "Its structure itself is theological: gift, arrangement, and covenantal response.",
+        Coogan: "Useful for historical-literary framing and introductory orientation."
+      },
+      teaching: [
+        "Why does the book end with covenant renewal rather than military triumph?",
+        "How does crossing the Jordan function as a new exodus?",
+        "Why are the land allotments theologically important?"
+      ]
+    },
+    ko: {
+      title: "여호수아",
+      question: "약속은 성취되었는가?",
+      summary: "여호수아는 약속이 성취되고, 땅이 주어지며, 거주·기억·순종을 통해 언약적 정체성이 시험되는 책이다.",
+      timeline: ["약속","도하","정복","분배","언약 갱신"],
+      overview: `여호수아는 단순한 정복 서사가 아니다. 이것은 약속 성취의 신학적 책이다.
+이스라엘 이야기에서 이전에 약속된 땅이 실제로 진입되고, 분배되며, 언약적 기업으로 해석된다.
+
+이 책은 군사사 이상의 것으로 읽혀야 한다. 더 깊은 관심은 이스라엘이 주어진 공간을 신실하게 거주할 수 있는 백성이 될 수 있는가에 있다.`,
+      structure: [
+        "여호수아 1–12장: 정복",
+        "여호수아 13–21장: 땅 분배",
+        "여호수아 22–24장: 언약 갱신과 고별 담화"
+      ],
+      triad: {
+        where: "이스라엘은 광야에서 기업으로 주어진 땅으로 이동한다.",
+        who: "이스라엘은 정착된 기업 안에서 시험받는 언약 백성이 된다.",
+        what: "이스라엘은 주어진 땅 안에서 받고, 기억하고, 분배하고, 순종하도록 부름받는다."
+      },
+      themes: [
+        "약속 성취",
+        "언약적 기업으로서의 땅",
+        "기억과 정체성",
+        "순종과 승리",
+        "분배, 정의, 질서 있는 거주",
+        "언약 갱신과 결단"
+      ],
+      scholars: {
+        Collins: "여호수아는 역사 기억을 보존하지만 중립적 보고가 아니라 신학적 서사로 제시한다.",
+        Childs: "여호수아는 성경 전체 안에서 성취와 경고의 기능을 수행한다.",
+        Anderson: "여호수아는 신명기적 축복이 역사 안에서 처음 크게 구현된 사례다.",
+        Brueggemann: "구조 자체가 신학이다: 선물, 배열, 언약적 응답.",
+        Coogan: "역사적·문학적 입문 틀을 제공한다."
+      },
+      teaching: [
+        "왜 이 책은 군사적 승리보다 언약 갱신으로 끝나는가?",
+        "요단강 도하는 어떤 의미에서 새 출애굽인가?",
+        "왜 땅 분배 본문은 신학적으로 중요한가?"
+      ]
+    }
+  },
   Judges: {
-    questionEn:"Why did Israel collapse inside the land?",
-    questionKo:"왜 이스라엘은 땅 안에서 무너졌는가?",
-    summaryEn:"Judges narrates covenant breakdown inside promised space: cyclical rescue, downward intensification, and communal fragmentation.",
-    summaryKo:"사사기는 약속의 공간 안에서 일어난 언약 붕괴, 반복적 구원, 점점 심화되는 타락, 공동체 분열을 서술한다.",
-    timeline:["Incomplete settlement","Cycles","Flawed deliverers","Moral collapse","No king refrain"],
-    triad:{
-      whereEn:"Israel remains physically in the land but becomes relationally dislocated before God.",
-      whoEn:"Israel becomes fragmented, unstable, and self-directed.",
-      whatEn:"Israel abandons covenant vocation and lives by reactive survival and self-rule.",
-      whereKo:"이스라엘은 물리적으로는 땅 안에 있으나 하나님 앞에서는 관계적으로 이탈한다.",
-      whoKo:"이스라엘은 분열되고 불안정하며 자기 지향적이 된다.",
-      whatKo:"이스라엘은 언약적 소명을 버리고 자기 판단과 반응적 생존 방식으로 살아간다."
-    },
-    matrixEn:"In Judges, Matrix Space becomes betrayed space. The people inhabit the land but not faithfully; the in-between no longer generates formation but cycles of collapse.",
-    matrixKo:"사사기에서 Matrix Space는 배반된 공간이 된다. 백성은 땅에 살지만 신실하게 거주하지 못하며, 그 사이 공간은 형성을 낳지 못하고 붕괴의 반복을 만든다.",
-    coreText:{
-      ref:"Judges 2:11–19",
-      titleEn:"The Programmatic Cycle",
-      titleKo:"반복 구조의 프로그램 본문",
-      historicalEn:"Represents pre-monarchic instability remembered through a theological lens in the larger Deuteronomistic history.",
-      historicalKo:"왕정 이전의 불안정한 시기를 신명기적 역사 전체 안에서 신학적으로 기억한 본문이다.",
-      literaryEn:"Functions as the interpretive key to the entire book by summarizing the cycle of sin, oppression, cry, deliverance, and relapse.",
-      literaryKo:"죄–압제–부르짖음–구원–재타락의 순환을 요약하며 책 전체를 해석하는 열쇠 역할을 한다.",
-      culturalEn:"Reflects tribal confederation life, local cultic pressures, and the fragility of decentralized leadership.",
-      culturalKo:"지파 연맹 체제, 지역 제의 압력, 분산된 지도력의 취약성을 반영한다."
-    },
-    exegeticalEn:"How does Judges 2:11–19 function as the theological program for reading the rest of the book?",
-    hermeneuticalEn:"What contemporary forms of ‘everyone did what was right in his own eyes’ signal communal dislocation rather than mere individualism?",
-    exegeticalKo:"사사기 2:11–19는 이후 전체 책을 읽는 신학적 프로그램으로 어떻게 기능하는가?",
-    hermeneuticalKo:"오늘날 ‘각기 자기 소견에 옳은 대로’ 행하는 모습은 단순한 개인주의가 아니라 공동체적 이탈을 어떻게 드러내는가?"
-  },
+    en: {
+      title: "Judges",
+      question: "Why did Israel collapse inside the land?",
+      summary: "Judges depicts covenantal breakdown inside promised space: cyclical rescue, downward moral intensification, and the fragmentation of communal identity.",
+      timeline: ["Incomplete settlement","Cycles","Flawed deliverers","Moral disintegration","No king refrain"],
+      overview: `Judges is the dark sequel to Joshua. Israel remains in the land physically, yet covenant life collapses.
+The book is not a celebration of heroic leaders, but a narrative of disintegration.
 
+It shows that external settlement does not guarantee faithful identity.`,
+      structure: [
+        "Judges 1:1–3:6: Introduction and theological frame",
+        "Judges 3:7–16:31: Cycles of judges",
+        "Judges 17–21: Religious and social breakdown"
+      ],
+      triad: {
+        where: "Israel remains physically in the land, but becomes relationally dislocated before God.",
+        who: "Israel becomes fragmented, unstable, morally incoherent, and self-directed.",
+        what: "Israel abandons covenant vocation and replaces it with reactive survival, syncretism, and self-rule."
+      },
+      themes: [
+        "The sin-deliverance cycle",
+        "Downward moral intensification",
+        "Flawed leadership",
+        "Religious and social breakdown",
+        "The kingship question",
+        "The collapse of covenant coherence"
+      ],
+      scholars: {
+        Collins: "Judges reflects pre-monarchic instability while complicating any simplistic hope that monarchy itself will solve everything.",
+        Childs: "The late judge narratives expose the seriousness of Israel’s theological breakdown.",
+        Anderson: "Judges is the negative historical embodiment of Deuteronomic warning.",
+        Brueggemann: "Its literary structure is the argument: deterioration is structural, not incidental.",
+        "Barry Webb": "Especially strong for literary and theological interpretation of the book."
+      },
+      teaching: [
+        "Why is the cycle in Judges not merely repetitive, but downward?",
+        "Are the judges heroes, antiheroes, or both?",
+        "What does 'everyone did what was right in his own eyes' actually diagnose?"
+      ]
+    },
+    ko: {
+      title: "사사기",
+      question: "왜 이스라엘은 땅 안에서 무너졌는가?",
+      summary: "사사기는 약속의 공간 안에서 언약 질서가 무너지는 모습을 보여 준다. 반복적 구원, 점점 심해지는 도덕적 하강, 공동체 정체성의 분열이 중심이다.",
+      timeline: ["불완전한 정착","반복 순환","결함 있는 구원자","도덕적 붕괴","왕이 없으므로"],
+      overview: `사사기는 여호수아의 어두운 후속편이다. 이스라엘은 물리적으로는 땅 안에 있지만 언약적 삶은 붕괴한다.
+이 책은 영웅적 지도자의 찬양이 아니라 해체의 서사다.
+
+외적 정착이 신실한 정체성을 보장하지 않는다는 사실을 보여 준다.`,
+      structure: [
+        "사사기 1:1–3:6: 서론과 신학적 틀",
+        "사사기 3:7–16:31: 사사들의 순환",
+        "사사기 17–21장: 종교적·사회적 붕괴"
+      ],
+      triad: {
+        where: "이스라엘은 물리적으로는 땅에 머물지만 하나님 앞에서는 관계적으로 이탈한다.",
+        who: "이스라엘은 분열되고, 불안정하며, 도덕적으로 해체되고, 자기 지향적인 공동체가 된다.",
+        what: "이스라엘은 언약적 소명을 버리고 반응적 생존, 혼합주의, 자기 통치로 대체한다."
+      },
+      themes: [
+        "죄–구원 순환",
+        "점진적 도덕 하강",
+        "불완전한 지도력",
+        "종교적·사회적 붕괴",
+        "왕권의 질문",
+        "언약적 일관성의 붕괴"
+      ],
+      scholars: {
+        Collins: "사사기는 왕정 이전의 불안정을 보여 주면서도 왕정이 모든 것을 해결할 것이라는 단순한 희망을 경계하게 한다.",
+        Childs: "후반부 사사 이야기는 이스라엘의 신학적 붕괴의 심각성을 드러낸다.",
+        Anderson: "사사기는 신명기적 경고의 부정적 역사 구현이다.",
+        Brueggemann: "문학 구조 자체가 논증이다. 붕괴는 우연이 아니라 구조적이다.",
+        "Barry Webb": "이 책의 문학적·신학적 해석에 탁월하다."
+      },
+      teaching: [
+        "왜 사사기의 순환은 단순 반복이 아니라 하강 구조인가?",
+        "사사들은 영웅인가, 반영웅인가, 아니면 둘 다인가?",
+        "“각기 자기 소견에 옳은 대로”는 무엇을 진단하는가?"
+      ]
+    }
+  },
   Samuel: {
-    questionEn:"What kind of rule does Israel need?",
-    questionKo:"이스라엘은 어떤 통치를 필요로 하는가?",
-    summaryEn:"Samuel stages the tension between divine kingship and human monarchy, contrasting Saul’s instability with Davidic promise.",
-    summaryKo:"사무엘서는 하나님의 통치와 인간 왕정 사이의 긴장을 드러내며, 사울의 불안정성과 다윗 언약을 대조한다.",
-    timeline:["Samuel arises","King requested","Saul fails","David rises","Davidic covenant","Royal fracture"],
-    triad:{
-      whereEn:"Israel moves from decentralized tribal instability into monarchy.",
-      whoEn:"Israel becomes a people renegotiating identity under divine and human kingship.",
-      whatEn:"Israel must discern what faithful rule looks like under God.",
-      whereKo:"이스라엘은 분산된 지파 체제에서 왕정으로 이동한다.",
-      whoKo:"이스라엘은 하나님의 왕권과 인간 왕권 사이에서 정체성을 재협상하는 백성이 된다.",
-      whatKo:"이스라엘은 하나님 아래서 신실한 통치가 무엇인지 분별해야 한다."
-    },
-    matrixEn:"Samuel locates Matrix Space in the transition itself: Israel is between judges and monarchy, between direct dependency and royal centralization.",
-    matrixKo:"사무엘에서 Matrix Space는 전환 그 자체에 있다. 이스라엘은 사사 시대와 왕정 사이, 직접적 의존과 왕권 집중 사이에 서 있다.",
-    coreText:{
-      ref:"1 Samuel 8:4–22",
-      titleEn:"The Request for a King",
-      titleKo:"왕 요구 본문",
-      historicalEn:"Reflects tensions of state formation in the Iron Age and theological reflection on monarchy within Israel’s memory.",
-      historicalKo:"철기 시대 국가 형성의 긴장과, 이스라엘 기억 속 왕정에 대한 신학적 성찰을 반영한다.",
-      literaryEn:"A hinge text: it moves the narrative from judgeship to monarchy while preserving deep ambiguity.",
-      literaryKo:"사사 체제에서 왕정으로 이동시키는 전환 본문이며, 동시에 깊은 모호성을 보존한다.",
-      culturalEn:"Kingship in the ancient Near East carried military, judicial, and cultic expectations; Israel’s request is therefore not neutral.",
-      culturalKo:"고대 근동의 왕권은 군사·사법·제의 기능을 포함했기에, 이스라엘의 요구는 중립적 요청이 아니다."
-    },
-    exegeticalEn:"How does 1 Samuel 8 portray the request for a king as both a rejection of God and an event God permits?",
-    hermeneuticalEn:"How should communities discern when a legitimate desire for order becomes a displacement of divine trust?",
-    exegeticalKo:"사무엘상 8장은 왕 요구를 하나님 거부이면서도 하나님이 허락하시는 사건으로 어떻게 묘사하는가?",
-    hermeneuticalKo:"공동체는 질서에 대한 정당한 열망이 언제 하나님 신뢰의 대체물이 되는지를 어떻게 분별해야 하는가?"
-  },
+    en: {
+      title: "Samuel",
+      question: "What kind of rule does Israel need?",
+      summary: "Samuel narrates the transition from judges to monarchy, staging the tension between divine kingship, human political desire, Saul’s instability, and Davidic promise.",
+      timeline: ["Samuel arises","King requested","Saul fails","David rises","Davidic covenant","Royal fracture"],
+      overview: `Samuel is the great transition book. It moves from tribal instability into monarchy, but refuses to romanticize either side.
+The central issue is not merely whether Israel should have a king, but what kind of rule can remain faithful under God.
 
+It is therefore a book of reconfiguration.`,
+      structure: [
+        "1 Samuel 1–7: Samuel’s rise and the fading of the judges",
+        "1 Samuel 8–15: Request for a king and Saul’s failure",
+        "1 Samuel 16 – 2 Samuel 10: David’s rise and consolidation",
+        "2 Samuel 11–20: David’s sin and royal fracture",
+        "2 Samuel 21–24: Concluding materials"
+      ],
+      triad: {
+        where: "Israel moves from decentralized tribal instability into centralized monarchy.",
+        who: "Israel becomes a people renegotiating identity under divine kingship and human kingship.",
+        what: "Israel must discern what faithful rule looks like under God rather than merely seeking political order."
+      },
+      themes: [
+        "The return of prophetic speech",
+        "The ambiguity of monarchy",
+        "Saul and David contrasted",
+        "The Davidic covenant",
+        "Royal failure and covenant promise",
+        "Institution versus obedience"
+      ],
+      scholars: {
+        Collins: "Samuel preserves layered traditions while sustaining a coherent theological tension around kingship.",
+        Childs: "The Davidic covenant becomes a canonical hinge for later scriptural hope.",
+        Anderson: "The book stages the shift from older leadership forms to kingship within covenant logic.",
+        Brueggemann: "The monarchy question is fundamentally theological, not merely political.",
+        McCarter: "Especially strong on text-critical and narrative detail in Samuel."
+      },
+      teaching: [
+        "Why is the request for a king both sinful and providentially used?",
+        "What is the deepest difference between Saul and David?",
+        "Why is 2 Samuel 7 the center of the book?"
+      ]
+    },
+    ko: {
+      title: "사무엘",
+      question: "이스라엘은 어떤 통치를 필요로 하는가?",
+      summary: "사무엘은 사사 체제에서 왕정으로의 전환을 서술하면서, 하나님의 왕권, 인간의 정치적 욕망, 사울의 불안정성, 다윗 언약 사이의 긴장을 드러낸다.",
+      timeline: ["사무엘 등장","왕 요청","사울 실패","다윗 부상","다윗 언약","왕권의 균열"],
+      overview: `사무엘은 위대한 전환의 책이다. 부족적 불안정에서 왕정으로 이동하지만, 어느 한쪽도 낭만화하지 않는다.
+핵심 문제는 이스라엘이 왕을 가져야 하는가만이 아니라, 하나님 아래서 어떤 통치가 신실할 수 있는가이다.
+
+그러므로 이것은 재구성의 책이다.`,
+      structure: [
+        "사무엘상 1–7장: 사무엘의 부상과 사사 시대의 퇴장",
+        "사무엘상 8–15장: 왕 요청과 사울의 실패",
+        "사무엘상 16장 – 사무엘하 10장: 다윗의 부상과 확립",
+        "사무엘하 11–20장: 다윗의 죄와 왕권의 균열",
+        "사무엘하 21–24장: 결론부"
+      ],
+      triad: {
+        where: "이스라엘은 분산된 부족적 불안정에서 중앙집권적 왕정으로 이동한다.",
+        who: "이스라엘은 하나님의 왕권과 인간 왕권 사이에서 정체성을 재협상하는 백성이 된다.",
+        what: "이스라엘은 단지 정치 질서를 얻는 것이 아니라 하나님 아래서 신실한 통치가 무엇인지 분별해야 한다."
+      },
+      themes: [
+        "예언적 말씀의 회복",
+        "왕정의 양가성",
+        "사울과 다윗의 대조",
+        "다윗 언약",
+        "왕권의 실패와 언약의 약속",
+        "제도와 순종의 긴장"
+      ],
+      scholars: {
+        Collins: "사무엘은 다층적 전승을 보존하면서도 왕권을 둘러싼 신학적 긴장을 일관되게 유지한다.",
+        Childs: "다윗 언약은 이후 성경적 소망의 정경적 축이 된다.",
+        Anderson: "이 책은 옛 지도력 형태에서 왕정으로의 이동을 언약 논리 안에서 전개한다.",
+        Brueggemann: "왕정의 질문은 정치적이라기보다 근본적으로 신학적이다.",
+        McCarter: "사무엘 본문과 서사 세부에 특히 강하다."
+      },
+      teaching: [
+        "왜 왕 요청은 죄이면서도 하나님의 섭리 안에서 사용되는가?",
+        "사울과 다윗의 가장 깊은 차이는 무엇인가?",
+        "왜 사무엘하 7장은 이 책의 중심인가?"
+      ]
+    }
+  },
   Kings: {
-    questionEn:"Why did exile happen?",
-    questionKo:"왜 포로가 일어났는가?",
-    summaryEn:"Kings interprets exile as covenantal judgment through idolatry, structural sin, failed kingship, and the limits of reform.",
-    summaryKo:"열왕기는 우상숭배, 구조적 죄, 실패한 왕권, 개혁의 한계를 통해 포로를 언약적 심판으로 해석한다.",
-    timeline:["Solomon","Division","Northern fall","Prophetic contest","Judah’s reforms","Exile","Residual hope"],
-    triad:{
-      whereEn:"Israel moves from secure inheritance toward expulsion and exile.",
-      whoEn:"Israel becomes a judged covenant people exposed in infidelity.",
-      whatEn:"Israel fails in worship, justice, covenant loyalty, and righteous kingship.",
-      whereKo:"이스라엘은 안정된 기업에서 추방과 포로로 이동한다.",
-      whoKo:"이스라엘은 언약 불충성 속에서 드러나는 심판받는 백성이 된다.",
-      whatKo:"이스라엘은 예배, 정의, 언약 충성, 의로운 왕권에서 실패한다."
-    },
-    matrixEn:"In Kings, Matrix Space becomes a narrowing threshold toward expulsion. Long-practiced distortions make the land no longer habitable as covenant space.",
-    matrixKo:"열왕기에서 Matrix Space는 추방으로 좁아지는 문턱이 된다. 오래 지속된 왜곡은 땅을 더 이상 언약적 거주 공간으로 유지하지 못하게 만든다.",
-    coreText:{
-      ref:"2 Kings 17:7–23",
-      titleEn:"The Theological Explanation of the Northern Fall",
-      titleKo:"북왕국 멸망의 신학적 설명",
-      historicalEn:"Interprets the Assyrian destruction of Samaria (722 BCE) as the result of prolonged covenant violation.",
-      historicalKo:"사마리아의 앗수르 멸망(주전 722년)을 장기적 언약 위반의 결과로 해석한다.",
-      literaryEn:"Serves as a theological commentary interrupting narrative flow in order to explain history.",
-      literaryKo:"서사 흐름을 중단하고 역사 해석을 제공하는 신학적 해설 단락이다.",
-      culturalEn:"Reflects imperial pressure, mixed worship, political dependence, and the ancient logic of deportation and resettlement.",
-      culturalKo:"제국 압박, 혼합 예배, 정치적 종속, 추방과 재정착의 고대 제국 논리를 반영한다."
-    },
-    exegeticalEn:"How does 2 Kings 17 shift from narrative report to theological explanation, and what criteria does it use to interpret Israel’s fall?",
-    hermeneuticalEn:"How should modern readers distinguish personal sin from structural, cumulative patterns that eventually make communal collapse unsurprising?",
-    exegeticalKo:"열왕기하 17장은 어떻게 사건 보도에서 신학적 해설로 전환하며, 어떤 기준으로 이스라엘의 몰락을 해석하는가?",
-    hermeneuticalKo:"현대 독자는 개인적 죄와 공동체 붕괴를 낳는 구조적·누적적 패턴을 어떻게 구분해야 하는가?"
-  },
+    en: {
+      title: "Kings",
+      question: "Why did exile happen?",
+      summary: "Kings narrates the descent from royal glory to exile, interpreting national collapse as covenantal judgment shaped by idolatry, structural sin, failed kingship, and the limits of reform.",
+      timeline: ["Solomon","Division","Northern fall","Prophetic challenge","Judah’s reforms","Exile","Residual hope"],
+      overview: `Kings begins in magnificence and ends in catastrophe.
+It is not simply royal annals. It is a theological explanation of why the people lost land, temple, city, and monarchy.
 
+The book insists that sacred institutions cannot preserve covenant identity when lived vocation has become disordered.`,
+      structure: [
+        "1 Kings 1–11: Solomon, temple, and internal fracture",
+        "1 Kings 12 – 2 Kings 17: Divided kingdom and northern collapse",
+        "2 Kings 18–25: Judah’s final years, failed reform, and exile"
+      ],
+      triad: {
+        where: "Israel moves from secure inheritance toward disinheritance and exile.",
+        who: "Israel becomes a judged covenant people whose identity is exposed in infidelity.",
+        what: "Israel fails persistently in worship, justice, covenant loyalty, and righteous kingship."
+      },
+      themes: [
+        "Deuteronomic evaluation of kings",
+        "Idolatry and worship distortion",
+        "Prophetic contestation",
+        "Structural sin",
+        "Limits of reform",
+        "Residual hope in Jehoiachin"
+      ],
+      scholars: {
+        Collins: "Exile is interpreted as cumulative covenant infidelity rather than accidental political defeat.",
+        Childs: "The ending remains open enough to sustain canonical hope.",
+        Anderson: "Kings is the historical outworking of Deuteronomic warning.",
+        Brueggemann: "Reform is real but cannot automatically reverse deep structural distortion.",
+        "Cogan / Tadmor": "Indispensable for historical and redactional framing."
+      },
+      teaching: [
+        "Why are kings evaluated by covenant fidelity rather than political success?",
+        "Why was Josiah’s reform not enough?",
+        "What is the significance of Jehoiachin’s release?"
+      ]
+    },
+    ko: {
+      title: "열왕기",
+      question: "왜 포로가 일어났는가?",
+      summary: "열왕기는 왕조의 영광에서 포로로의 하강을 서술하며, 국가적 붕괴를 우상숭배, 구조적 죄, 실패한 왕권, 개혁의 한계가 낳은 언약적 심판으로 해석한다.",
+      timeline: ["솔로몬","분열","북왕국 멸망","예언자적 도전","유다의 개혁","포로","남은 희망"],
+      overview: `열왕기는 장엄함으로 시작하여 파국으로 끝난다.
+이 책은 단순한 왕조 연대기가 아니라, 왜 백성이 땅과 성전과 성읍과 왕권을 잃게 되었는지를 설명하는 신학적 해석이다.
+
+이 책은 살아 있는 소명이 무너졌을 때 성스러운 제도도 언약적 정체성을 지켜 주지 못한다는 점을 강조한다.`,
+      structure: [
+        "열왕기상 1–11장: 솔로몬, 성전, 내적 균열",
+        "열왕기상 12장 – 열왕기하 17장: 분열 왕국과 북왕국 붕괴",
+        "열왕기하 18–25장: 유다의 마지막 시대, 실패한 개혁, 포로"
+      ],
+      triad: {
+        where: "이스라엘은 안정된 기업에서 박탈과 포로로 이동한다.",
+        who: "이스라엘은 불신실함 속에서 정체성이 드러나는 심판받는 언약 백성이 된다.",
+        what: "이스라엘은 예배, 정의, 언약 충성, 의로운 왕권에서 지속적으로 실패한다."
+      },
+      themes: [
+        "신명기적 왕 평가",
+        "우상숭배와 예배 왜곡",
+        "예언자적 대항",
+        "구조적 죄",
+        "개혁의 한계",
+        "여호야긴 안에 남은 희망"
+      ],
+      scholars: {
+        Collins: "포로는 우연한 정치 패배가 아니라 누적된 언약 불충성의 결과로 해석된다.",
+        Childs: "결말은 정경적 희망을 유지할 만큼 열려 있다.",
+        Anderson: "열왕기는 신명기적 경고의 역사적 실현이다.",
+        Brueggemann: "개혁은 실제적이지만 깊은 구조적 왜곡을 자동으로 되돌릴 수는 없다.",
+        "Cogan / Tadmor": "역사적·편집사적 틀에 필수적이다."
+      },
+      teaching: [
+        "왜 열왕기는 왕들을 정치적 성공이 아니라 언약 충성도로 평가하는가?",
+        "왜 요시야의 개혁은 충분하지 않았는가?",
+        "여호야긴의 석방은 왜 중요한가?"
+      ]
+    }
+  },
   Chronicles: {
-    questionEn:"After exile, who are we now?",
-    questionKo:"포로 후 우리는 누구인가?",
-    summaryEn:"Chronicles retells the past for a post-exilic people, reconstituting identity through genealogy, temple, worship, and hope.",
-    summaryKo:"역대기는 포로 후 공동체를 위해 과거를 다시 서술하며, 족보·성전·예배·희망을 통해 정체성을 재구성한다.",
-    timeline:["Genealogies","David reframed","Solomon and temple","Judah retold","Return invited"],
-    triad:{
-      whereEn:"The community lives in fragile post-exilic reorientation.",
-      whoEn:"The community is re-narrated as a worshiping people with covenant continuity.",
-      whatEn:"The community is called to rebuild identity through memory, temple, genealogy, and ordered worship.",
-      whereKo:"공동체는 연약한 포로 후 재정향의 상황에 놓여 있다.",
-      whoKo:"공동체는 언약의 연속성을 지닌 예배하는 백성으로 다시 서술된다.",
-      whatKo:"공동체는 기억, 성전, 족보, 질서 있는 예배를 통해 정체성을 재건하도록 부름받는다."
+    en: {
+      title: "Chronicles",
+      question: "After exile, who are we now?",
+      summary: "Chronicles retells Israel’s past for a post-exilic people, reconstituting identity through genealogy, temple, worship, memory, and hope.",
+      timeline: ["Genealogies","David re-presented","Solomon and temple","Judah retold","Return invited"],
+      overview: `Chronicles is not redundant history. It is restorative historiography.
+It retells much of the same past as Samuel and Kings, but for a different community and with a different purpose.
+
+Its central question is post-exilic identity: how can a shattered people become itself again?`,
+      structure: [
+        "1 Chronicles 1–9: Genealogies",
+        "1 Chronicles 10–29: David",
+        "2 Chronicles 1–9: Solomon",
+        "2 Chronicles 10–36: Judah and the path toward return"
+      ],
+      triad: {
+        where: "The community exists in fragile post-exilic reorientation and partial restoration.",
+        who: "The community is being re-narrated as a worshiping people with covenantal continuity.",
+        what: "The community is called to rebuild identity through genealogy, temple, liturgy, memory, and ordered worship."
+      },
+      themes: [
+        "Genealogy as identity",
+        "Temple centrality",
+        "David and Solomon recast",
+        "Selective memory for communal repair",
+        "Repentance and hope",
+        "Return as invitation"
+      ],
+      scholars: {
+        Collins: "Chronicles provides post-exilic identity through memory, cult, and continuity.",
+        Childs: "Its canonical role is to reopen possibility rather than merely repeat failure.",
+        Anderson: "It reassembles the community around worship and memory.",
+        Brueggemann: "The text repurposes the past as a resource for hope.",
+        "Japhet / Williamson": "Essential for serious interpretation of Chronicler theology."
+      },
+      teaching: [
+        "Why do the genealogies matter?",
+        "Why does Chronicles present David and Solomon differently from Kings?",
+        "Why does the book end with an invitation to go up?"
+      ]
     },
-    matrixEn:"Chronicles turns Matrix Space into restorative space: the people are not simply after judgment but in a generative threshold of reconstruction.",
-    matrixKo:"역대기는 Matrix Space를 회복적 공간으로 전환한다. 백성은 단지 심판 이후가 아니라 재건의 생성적 문턱에 서 있다.",
-    coreText:{
-      ref:"2 Chronicles 36:22–23",
-      titleEn:"Cyrus’s Decree",
-      titleKo:"고레스 칙령",
-      historicalEn:"Set in the Persian period (538 BCE), presenting return as divinely stirred imperial permission.",
-      historicalKo:"주전 538년 페르시아 시기를 배경으로, 귀환을 하나님이 감동하신 제국의 허가로 제시한다.",
-      literaryEn:"A deliberately open ending that converts closure into invitation.",
-      literaryKo:"종결을 초대로 바꾸는 의도적 열린 결말이다.",
-      culturalEn:"Persian imperial policy often allowed local cult restoration; the text interprets that politically plausible act theologically.",
-      culturalKo:"페르시아 제국은 종종 지역 제의 복원을 허용했으며, 본문은 그러한 정치적 가능성을 신학적으로 해석한다."
-    },
-    exegeticalEn:"How does 2 Chronicles 36:22–23 function as an open ending rather than a tidy conclusion?",
-    hermeneuticalEn:"What does it mean for a community after collapse to hear ‘go up’ as both command and invitation?",
-    exegeticalKo:"역대하 36:22–23은 어떻게 단정한 결론이 아니라 열린 결말로 기능하는가?",
-    hermeneuticalKo:"붕괴 이후의 공동체가 ‘올라갈지어다’를 명령이자 초대로 듣는다는 것은 무엇을 의미하는가?"
+    ko: {
+      title: "역대기",
+      question: "포로 이후 우리는 누구인가?",
+      summary: "역대기는 포로 이후 공동체를 위해 이스라엘의 과거를 다시 서술하며, 족보, 성전, 예배, 기억, 희망을 통해 정체성을 재구성한다.",
+      timeline: ["족보","다윗 재제시","솔로몬과 성전","유다 재서술","귀환 초대"],
+      overview: `역대기는 중복된 역사가 아니다. 이것은 회복적 역사 서술이다.
+사무엘과 열왕기와 같은 과거를 상당 부분 다시 이야기하지만, 다른 공동체와 다른 목적을 위해 그렇게 한다.
+
+핵심 질문은 포로 이후의 정체성이다. 산산이 부서진 공동체가 어떻게 다시 자기 자신이 될 수 있는가?`,
+      structure: [
+        "역대상 1–9장: 족보",
+        "역대상 10–29장: 다윗",
+        "역대하 1–9장: 솔로몬",
+        "역대하 10–36장: 유다와 귀환으로 향하는 길"
+      ],
+      triad: {
+        where: "공동체는 연약한 포로 후 재지향과 부분적 회복 속에 존재한다.",
+        who: "공동체는 언약적 연속성을 지닌 예배하는 백성으로 다시 서술된다.",
+        what: "공동체는 족보, 성전, 전례, 기억, 질서 있는 예배를 통해 정체성을 재건하도록 부름받는다."
+      },
+      themes: [
+        "정체성으로서의 족보",
+        "성전 중심성",
+        "다윗과 솔로몬의 재구성",
+        "공동체 수선을 위한 선택적 기억",
+        "회개와 희망",
+        "귀환으로의 초대"
+      ],
+      scholars: {
+        Collins: "역대기는 기억, 제의, 연속성을 통해 포로 후 공동체의 정체성을 제공한다.",
+        Childs: "이 책의 정경적 역할은 실패를 반복하는 것이 아니라 가능성을 다시 여는 데 있다.",
+        Anderson: "공동체를 예배와 기억 중심으로 다시 모은다.",
+        Brueggemann: "과거를 희망의 자원으로 재목적화한다.",
+        "Japhet / Williamson": "역대기 신학의 진지한 해석에 필수적이다."
+      },
+      teaching: [
+        "왜 족보는 중요한가?",
+        "왜 역대기는 다윗과 솔로몬을 열왕기와 다르게 제시하는가?",
+        "왜 이 책은 ‘올라가라’는 초대로 끝나는가?"
+      ]
+    }
   }
 };
 
-const sevenByThree = {
-  en:[
-    ["Scene-World","What are the time, place, and spatial cues?","Where is the threshold / Matrix Space?","What corresponding threshold conditions appear in the reader’s world?"],
-    ["Character-World","Who are the agents and power relations?","Who occupies the constitutive in-between?","Who in today’s community inhabits a similar position?"],
-    ["Plot-World","Where are tension, crisis, reversal?","Where is the kairos or betrayal of threshold space?","What irreversible decision point is now present?"],
-    ["Symbolic-World","What images carry meaning?","Which images encode threshold, crossing, womb, exile, or return?","Which symbols in today’s culture carry similar force?"],
-    ["Narrative-World","What is the narrator trying to do?","From what in-between is the author narrating?","From what structural in-between is the interpreter speaking?"],
-    ["Canonical-World","How does the text sit in the canon?","How does Matrix Space shape the canonical proposal?","How does that canonical proposal address the present community?"],
-    ["Reader-World","What questions does the community bring?","Where is the community located in Matrix Space now?","What movement or formation is being called forth?"]
-  ],
-  ko:[
-    ["장면 세계","시간, 장소, 공간 표지는 무엇인가?","문턱 / Matrix Space는 어디인가?","독자 세계에는 어떤 상응하는 문턱 조건이 있는가?"],
-    ["인물 세계","행위자와 권력 관계는 누구인가?","누가 구성적 사이 공간을 점유하는가?","오늘의 공동체에서 비슷한 위치를 점하는 이는 누구인가?"],
-    ["플롯 세계","긴장, 위기, 반전은 어디에 있는가?","카이로스 혹은 문턱 공간의 배반은 어디인가?","지금 어떤 비가역적 결정 지점이 존재하는가?"],
-    ["상징 세계","어떤 이미지가 의미를 운반하는가?","문턱, 건넘, 자궁, 포로, 귀환을 암호화하는 상징은 무엇인가?","오늘의 문화에서 유사한 힘을 지닌 상징은 무엇인가?"],
-    ["서사 세계","서술자는 무엇을 하려 하는가?","저자는 어떤 사이 공간에서 서술하는가?","해석자는 어떤 구조적 사이 공간에서 말하는가?"],
-    ["정경 세계","이 본문은 정경 안에서 어디에 위치하는가?","Matrix Space는 정경적 제안을 어떻게 형성하는가?","그 정경적 제안은 현재 공동체를 어떻게 다루는가?"],
-    ["독자 세계","공동체는 어떤 질문을 가져오는가?","공동체는 지금 Matrix Space 안 어디에 위치하는가?","어떤 움직임 또는 형성이 요청되는가?"]
-  ]
+const scholarDescriptions = {
+  en: {
+    Collins: "Historical memory shaped for theological purpose; strong for introductory framing.",
+    Childs: "Canonical function of the final form of Scripture.",
+    Anderson: "Large Deuteronomic and covenantal flow across the Old Testament.",
+    Brueggemann: "Literary-theological force; structure as argument.",
+    Coogan: "Historical-literary introduction.",
+    "Barry Webb": "Literary and theological reading of Judges.",
+    McCarter: "Samuel specialist, textual and narrative detail.",
+    "Cogan / Tadmor": "Kings, historical-redactional framing.",
+    "Japhet / Williamson": "Chronicles, post-exilic theology and structure."
+  },
+  ko: {
+    Collins: "신학적 목적을 위해 형성된 역사 기억; 개론적 틀에 강점.",
+    Childs: "성경 최종 형태의 정경적 기능을 강조.",
+    Anderson: "구약 전체의 신명기적·언약적 흐름에 강점.",
+    Brueggemann: "문학 구조와 신학의 결합을 강조.",
+    Coogan: "역사적·문학적 개론에 유익.",
+    "Barry Webb": "사사기의 문학적·신학적 독해에 강점.",
+    McCarter: "사무엘 전문, 본문과 서사 세부에 강함.",
+    "Cogan / Tadmor": "열왕기의 역사적·편집사적 틀에 유익.",
+    "Japhet / Williamson": "역대기의 포로 후 신학과 구조 해석에 핵심."
+  }
 };
 
-const quiz = [
-  {
-    enQ:"1. In MetaArchitect logic, which formula is correct?",
-    koQ:"1. MetaArchitect 논리에서 올바른 공식은 무엇인가?",
-    optionsEn:["WHO + WHAT constitute WHERE","WHERE + WHAT constitute WHO","WHERE + WHO constitute WHAT","Matrix Space replaces WHERE"],
-    optionsKo:["WHO + WHAT가 WHERE를 구성한다","WHERE + WHAT가 WHO를 구성한다","WHERE + WHO가 WHAT를 구성한다","Matrix Space가 WHERE를 대체한다"],
-    answer:1,
-    expEn:"Triadic ontology states that identity emerges through located action: WHERE + WHAT constitute WHO.",
-    expKo:"삼중 관계 존재론은 정체성이 위치된 행위를 통해 형성된다고 본다. 곧 WHERE + WHAT가 WHO를 구성한다."
-  },
-  {
-    enQ:"2. Which core text is used for Joshua in this app?",
-    koQ:"2. 이 앱에서 여호수아의 핵심 본문으로 사용한 것은 무엇인가?",
-    optionsEn:["Joshua 24:14–15","Joshua 3:1–17","Joshua 6:1–21","Joshua 13:1–7"],
-    optionsKo:["여호수아 24:14–15","여호수아 3:1–17","여호수아 6:1–21","여호수아 13:1–7"],
-    answer:1,
-    expEn:"The app uses Joshua 3:1–17, the Jordan crossing, as the core threshold text.",
-    expKo:"이 앱은 여호수아 3:1–17, 곧 요단 도하를 핵심 문턱 본문으로 사용한다."
-  },
-  {
-    enQ:"3. What does Judges 2:11–19 primarily do in the book?",
-    koQ:"3. 사사기 2:11–19는 책 안에서 주로 어떤 기능을 하는가?",
-    optionsEn:["Introduces monarchy","Summarizes the theological cycle","Describes temple worship","Narrates the exile"],
-    optionsKo:["왕정을 도입한다","신학적 반복 구조를 요약한다","성전 예배를 묘사한다","포로를 서술한다"],
-    answer:1,
-    expEn:"It functions as the programmatic summary of the sin–oppression–cry–deliverance–relapse cycle.",
-    expKo:"이 본문은 죄–압제–부르짖음–구원–재타락의 반복 구조를 요약하는 프로그램 본문이다."
-  },
-  {
-    enQ:"4. Which Samuel text is treated as the core passage here?",
-    koQ:"4. 여기서 사무엘의 핵심 본문으로 다루는 것은 무엇인가?",
-    optionsEn:["1 Samuel 3:1–10","1 Samuel 8:4–22","2 Samuel 7:1–17","1 Samuel 17:1–58"],
-    optionsKo:["사무엘상 3:1–10","사무엘상 8:4–22","사무엘하 7:1–17","사무엘상 17:1–58"],
-    answer:1,
-    expEn:"The app centers 1 Samuel 8:4–22 because it crystallizes the kingship dilemma.",
-    expKo:"이 앱은 왕정의 딜레마를 집약하기 때문에 사무엘상 8:4–22를 중심 본문으로 둔다."
-  },
-  {
-    enQ:"5. In Kings, 2 Kings 17:7–23 is important because it...",
-    koQ:"5. 열왕기에서 열왕기하 17:7–23이 중요한 이유는 무엇인가?",
-    optionsEn:["Reports Solomon’s wisdom","Explains the northern fall theologically","Retells David’s covenant","Announces Cyrus’s decree"],
-    optionsKo:["솔로몬의 지혜를 보고한다","북왕국 멸망을 신학적으로 설명한다","다윗 언약을 재서술한다","고레스 칙령을 선포한다"],
-    answer:1,
-    expEn:"It interrupts the narrative to explain Israel’s fall through covenantal criteria.",
-    expKo:"이 본문은 사건 서사를 중단하고 언약적 기준으로 이스라엘 멸망을 해설한다."
-  },
-  {
-    enQ:"6. What is the central post-exilic question of Chronicles in this app?",
-    koQ:"6. 이 앱에서 역대기의 포로 후 중심 질문은 무엇인가?",
-    optionsEn:["How should kings wage war?","How can Israel avoid Egypt?","After exile, who are we now?","Why did Saul fail?"],
-    optionsKo:["왕은 어떻게 전쟁해야 하는가?","이스라엘은 어떻게 애굽을 피하는가?","포로 후 우리는 누구인가?","왜 사울은 실패했는가?"],
-    answer:2,
-    expEn:"Chronicles is framed around the question of post-exilic identity and reconstitution.",
-    expKo:"역대기는 포로 후 정체성과 재구성을 중심 질문으로 삼는다."
-  },
-  {
-    enQ:"7. Which of the following best describes Matrix Space?",
-    koQ:"7. 다음 중 Matrix Space를 가장 잘 설명하는 것은 무엇인가?",
-    optionsEn:["A purely abstract idea unrelated to history","The constitutive in-between where identity and vocation are formed","A replacement for canonical reading","Only a metaphor for personal emotion"],
-    optionsKo:["역사와 무관한 순전히 추상적 개념","정체성과 소명이 형성되는 구성적 사이 공간","정경 읽기를 대체하는 개념","개인 감정의 은유에만 해당하는 개념"],
-    answer:1,
-    expEn:"Matrix Space is the constitutive in-between, the primary site of formation and interpretation.",
-    expKo:"Matrix Space는 정체성과 해석이 형성되는 구성적 사이 공간이다."
-  }
-];
+function t(key){ return ui[lang][key]; }
+function bookData(name){ return books[name][lang]; }
 
-let lang = "en";
-let currentBook = "Joshua";
-let activeTab = "overview";
-let score = 0;
-let answered = {};
-
-function t(en, ko){ return lang === "en" ? en : ko; }
-
-function updateI18n(){
-  document.querySelectorAll("[data-i18n]").forEach(el=>{
-    const key = el.dataset.i18n;
-    el.textContent = i18n[lang][key];
-  });
-  document.getElementById("langEn").classList.toggle("active", lang==="en");
-  document.getElementById("langKo").classList.toggle("active", lang==="ko");
+function setLanguage(newLang){
+  lang = newLang;
+  document.documentElement.lang = newLang === "ko" ? "ko" : "en";
+  document.getElementById("langEn").classList.toggle("active", lang === "en");
+  document.getElementById("langKo").classList.toggle("active", lang === "ko");
+  renderUI();
   renderAll();
 }
 
-document.getElementById("langEn").onclick = ()=>{ lang="en"; updateI18n(); };
-document.getElementById("langKo").onclick = ()=>{ lang="ko"; updateI18n(); };
+function renderUI(){
+  document.getElementById("appTitle").textContent = t("appTitle");
+  document.getElementById("appSubtitle").textContent = t("appSubtitle");
+  document.getElementById("navTitle").textContent = t("navTitle");
+  document.getElementById("controlsTitle").textContent = t("controlsTitle");
+  document.getElementById("audienceLabel").textContent = t("audienceLabel");
+  document.getElementById("modeLabel").textContent = t("modeLabel");
+  document.getElementById("lengthLabel").textContent = t("lengthLabel");
+  document.getElementById("customPromptLabel").textContent = t("customPromptLabel");
+  document.getElementById("customPrompt").placeholder = t("customPromptPlaceholder");
+  document.getElementById("generateBtn").textContent = t("generateBtn");
+  document.getElementById("resetBtn").textContent = t("resetBtn");
+  document.getElementById("scholarOverlayTitle").textContent = t("scholarOverlayTitle");
+  document.getElementById("scholarNote").textContent = t("scholarNote");
+  document.getElementById("triadTitle").textContent = t("triadTitle");
+  document.getElementById("whereDef").textContent = t("whereDef");
+  document.getElementById("whoDef").textContent = t("whoDef");
+  document.getElementById("whatDef").textContent = t("whatDef");
+  document.getElementById("ruleLabel").textContent = t("ruleLabel");
+  document.getElementById("ruleText").textContent = t("ruleText");
+  document.getElementById("tabOverview").textContent = t("tabOverview");
+  document.getElementById("tabStructure").textContent = t("tabStructure");
+  document.getElementById("tabTriad").textContent = t("tabTriad");
+  document.getElementById("tabThemes").textContent = t("tabThemes");
+  document.getElementById("tabScholars").textContent = t("tabScholars");
+  document.getElementById("tabTeaching").textContent = t("tabTeaching");
+  document.getElementById("generatedTitle").textContent = t("generatedTitle");
+  document.getElementById("generatedPill").textContent = t("generatedPill");
+  document.getElementById("howTitle").textContent = t("howTitle");
+  document.getElementById("how1Title").textContent = t("how1Title");
+  document.getElementById("how1Text").textContent = t("how1Text");
+  document.getElementById("how2Title").textContent = t("how2Title");
+  document.getElementById("how2Text").textContent = t("how2Text");
+  document.getElementById("how3Title").textContent = t("how3Title");
+  document.getElementById("how3Text").textContent = t("how3Text");
 
-function renderBookList(){
-  const list = document.getElementById("bookList");
-  list.innerHTML = "";
+  const audience = document.getElementById("audience");
+  const audienceVal = audience.value || "";
+  audience.innerHTML = "";
+  ui[lang].audienceOptions.forEach(opt=>{
+    const o = document.createElement("option");
+    o.textContent = opt;
+    audience.appendChild(o);
+  });
+  audience.value = ui[lang].audienceOptions.includes(audienceVal) ? audienceVal : ui[lang].audienceOptions[1];
+
+  const mode = document.getElementById("mode");
+  const modeVal = mode.value || "";
+  mode.innerHTML = "";
+  ui[lang].modeOptions.forEach(opt=>{
+    const o = document.createElement("option");
+    o.textContent = opt;
+    mode.appendChild(o);
+  });
+  mode.value = ui[lang].modeOptions.includes(modeVal) ? modeVal : ui[lang].modeOptions[0];
+
+  const length = document.getElementById("length");
+  const lengthVal = length.value || "";
+  length.innerHTML = "";
+  ui[lang].lengthOptions.forEach(opt=>{
+    const o = document.createElement("option");
+    o.textContent = opt;
+    length.appendChild(o);
+  });
+  length.value = ui[lang].lengthOptions.includes(lengthVal) ? lengthVal : ui[lang].lengthOptions[1];
+}
+
+function renderBookButtons(){
+  const bookList = document.getElementById("bookList");
+  bookList.innerHTML = "";
   Object.keys(books).forEach(name=>{
-    const b = books[name];
+    const data = bookData(name);
     const btn = document.createElement("button");
     btn.className = "book-btn" + (name===currentBook ? " active":"");
-    btn.innerHTML = `<strong>${name}</strong><small>${lang==="en" ? b.questionEn : b.questionKo}</small>`;
+    btn.innerHTML = `<strong>${data.title}</strong><small>${data.question}</small>`;
     btn.onclick = ()=>{ currentBook = name; activeTab = "overview"; renderAll(); };
-    list.appendChild(btn);
+    bookList.appendChild(btn);
+  });
+}
+
+function renderScholarChips(){
+  const scholarChips = document.getElementById("scholarChips");
+  scholarChips.innerHTML = "";
+  Object.keys(scholarDescriptions[lang]).forEach(name=>{
+    const chip = document.createElement("button");
+    chip.className = "scholar-chip" + (activeScholars.has(name) ? " active" : "");
+    chip.textContent = name;
+    chip.title = scholarDescriptions[lang][name];
+    chip.onclick = ()=>{
+      if(activeScholars.has(name)) activeScholars.delete(name);
+      else activeScholars.add(name);
+      renderScholarChips();
+    };
+    scholarChips.appendChild(chip);
   });
 }
 
 function renderHero(){
-  const b = books[currentBook];
-  document.getElementById("bookTitle").textContent = currentBook;
-  document.getElementById("bookSummary").textContent = lang==="en" ? b.summaryEn : b.summaryKo;
-  const tl = document.getElementById("timeline");
-  tl.innerHTML = "";
-  b.timeline.forEach(item=>{
-    const span = document.createElement("span");
-    span.className = "pill";
-    span.textContent = item;
-    tl.appendChild(span);
+  const book = bookData(currentBook);
+  document.getElementById("bookTitle").textContent = book.title;
+  document.getElementById("bookQuestion").textContent = `${t("questionPrefix")} ${book.question}`;
+  document.getElementById("bookSummary").textContent = book.summary;
+  const timeline = document.getElementById("timeline");
+  timeline.innerHTML = "";
+  book.timeline.forEach(item=>{
+    const pill = document.createElement("span");
+    pill.className = "pill";
+    pill.textContent = item;
+    timeline.appendChild(pill);
   });
 }
 
-function renderTabs(){
+function renderTabContent(){
+  const book = bookData(currentBook);
+  const tabContent = document.getElementById("tabContent");
+
+  if(activeTab === "overview"){
+    tabContent.innerHTML = `
+      <div class="mini">
+        <h3>${t("tabOverview")}</h3>
+        <div class="output">${book.overview.trim()}</div>
+      </div>
+    `;
+  }
+
+  if(activeTab === "structure"){
+    tabContent.innerHTML = `
+      <div class="grid two">
+        <div class="mini">
+          <h3>${t("structureTitle")}</h3>
+          <ul>${book.structure.map(x=>`<li>${x}</li>`).join("")}</ul>
+        </div>
+        <div class="mini">
+          <h3>${t("functionTitle")}</h3>
+          <p>${book.summary}</p>
+          <p class="muted">${lang === "ko" ? "이 구조는 단순한 배열이 아니라 신학적 논리를 운반한다." : "This structure is not merely organizational. It carries theological argument."}</p>
+        </div>
+      </div>
+    `;
+  }
+
+  if(activeTab === "triad"){
+    tabContent.innerHTML = `
+      <div class="grid three">
+        <div class="mini">
+          <h3>WHERE</h3>
+          <p>${book.triad.where}</p>
+        </div>
+        <div class="mini">
+          <h3>WHO</h3>
+          <p>${book.triad.who}</p>
+        </div>
+        <div class="mini">
+          <h3>WHAT</h3>
+          <p>${book.triad.what}</p>
+        </div>
+      </div>
+      <div class="mini" style="margin-top:16px;">
+        <h3>${t("triadRuleTitle")}</h3>
+        <p>${t("triadRuleBody")}</p>
+      </div>
+    `;
+  }
+
+  if(activeTab === "themes"){
+    tabContent.innerHTML = `
+      <div class="mini">
+        <h3>${t("themesTitle")}</h3>
+        <ul>${book.themes.map(x=>`<li>${x}</li>`).join("")}</ul>
+      </div>
+    `;
+  }
+
+  if(activeTab === "scholars"){
+    tabContent.innerHTML = `
+      <div class="grid two">
+        ${Object.entries(book.scholars).map(([name,desc])=>`
+          <div class="mini">
+            <h3>${name}</h3>
+            <p>${desc}</p>
+          </div>
+        `).join("")}
+      </div>
+    `;
+  }
+
+  if(activeTab === "teaching"){
+    tabContent.innerHTML = `
+      <div class="grid two">
+        <div class="mini">
+          <h3>${t("discussionTitle")}</h3>
+          <ul>${book.teaching.map(x=>`<li>${x}</li>`).join("")}</ul>
+        </div>
+        <div class="mini">
+          <h3>${t("classroomTitle")}</h3>
+          <p>${t("classroomText")}</p>
+          <p class="muted">${t("classroomText2")}</p>
+        </div>
+      </div>
+    `;
+  }
+}
+
+function installTabs(){
   document.querySelectorAll(".tab").forEach(tab=>{
-    tab.classList.toggle("active", tab.dataset.tab===activeTab);
+    tab.classList.toggle("active", tab.dataset.tab === activeTab);
     tab.onclick = ()=>{
       activeTab = tab.dataset.tab;
-      renderTabs();
+      installTabs();
       renderTabContent();
     };
   });
 }
 
-function renderOverview(){
-  const b = books[currentBook];
-  return `
-    <div class="grid two">
-      <div class="mini">
-        <h3>${lang==="en" ? "Overview" : "개요"}</h3>
-        <p>${lang==="en" ? b.summaryEn : b.summaryKo}</p>
-        <p class="muted">${lang==="en"
-          ? "Read this book through the relation of location, identity, and vocation."
-          : "이 책을 위치, 정체성, 소명의 관계를 통해 읽으십시오."}</p>
-      </div>
-      <div class="mini">
-        <h3>${lang==="en" ? "Triadic Frame" : "삼중 틀"}</h3>
-        <p><strong>WHERE:</strong> ${lang==="en" ? b.triad.whereEn : b.triad.whereKo}</p>
-        <p><strong>WHO:</strong> ${lang==="en" ? b.triad.whoEn : b.triad.whoKo}</p>
-        <p><strong>WHAT:</strong> ${lang==="en" ? b.triad.whatEn : b.triad.whatKo}</p>
-      </div>
-    </div>
-  `;
+function listActiveScholars(book){
+  const selected = [...activeScholars].filter(s => book.scholars[s] || scholarDescriptions[lang][s]);
+  if(selected.length) return selected;
+  return ["Collins","Childs","Anderson","Brueggemann"];
 }
 
-function renderMatrix(){
-  const b = books[currentBook];
-  return `
-    <div class="mini">
-      <h3>${lang==="en" ? "Matrix Space" : "Matrix Space"}</h3>
-      <p>${lang==="en" ? b.matrixEn : b.matrixKo}</p>
-      <p class="muted">${lang==="en"
-        ? "Interpretation begins in the constitutive in-between, not from static closure."
-        : "해석은 고정된 폐쇄 상태가 아니라 구성적 사이 공간에서 시작한다."}</p>
-    </div>
-  `;
+function paragraphLength(length){
+  if((lang === "en" && length === "Short") || (lang === "ko" && length === "짧게")) return 1;
+  if((lang === "en" && length === "Medium") || (lang === "ko" && length === "중간")) return 2;
+  return 3;
 }
 
-function renderSeven(){
-  const rows = sevenByThree[lang].map(r=>`
-    <tr>
-      <td><strong>${r[0]}</strong></td>
-      <td>${r[1]}</td>
-      <td>${r[2]}</td>
-      <td>${r[3]}</td>
-    </tr>
-  `).join("");
-  return `
-    <div class="mini">
-      <h3>7×3 ${lang==="en" ? "Interpretive Matrix" : "해석 매트릭스"}</h3>
-      <table class="matrix-table">
-        <thead>
-          <tr>
-            <th>${lang==="en" ? "Narrative World" : "서사 세계"}</th>
-            <th>Emic</th>
-            <th>Matrix</th>
-            <th>Etic</th>
-          </tr>
-        </thead>
-        <tbody>${rows}</tbody>
-      </table>
-    </div>
-  `;
-}
-
-function renderCore(){
-  const b = books[currentBook];
-  const c = b.coreText;
-  return `
-    <div class="grid two">
-      <div class="mini">
-        <h3>${lang==="en" ? "Core Text" : "핵심 본문"}: ${c.ref}</h3>
-        <p><strong>${lang==="en" ? c.titleEn : c.titleKo}</strong></p>
-        <p><strong>${lang==="en" ? "Historical context" : "역사적 맥락"}:</strong> ${lang==="en" ? c.historicalEn : c.historicalKo}</p>
-        <p><strong>${lang==="en" ? "Literary context" : "문학적 맥락"}:</strong> ${lang==="en" ? c.literaryEn : c.literaryKo}</p>
-        <p><strong>${lang==="en" ? "Cultural context" : "문화적 맥락"}:</strong> ${lang==="en" ? c.culturalEn : c.culturalKo}</p>
-      </div>
-      <div class="mini">
-        <h3>${lang==="en" ? "MetaArchitect Reading" : "MetaArchitect 읽기"}</h3>
-        <p><strong>WHERE:</strong> ${lang==="en" ? b.triad.whereEn : b.triad.whereKo}</p>
-        <p><strong>WHO:</strong> ${lang==="en" ? b.triad.whoEn : b.triad.whoKo}</p>
-        <p><strong>WHAT:</strong> ${lang==="en" ? b.triad.whatEn : b.triad.whatKo}</p>
-      </div>
-    </div>
-  `;
-}
-
-function renderQuestions(){
-  const b = books[currentBook];
-  return `
-    <div class="grid two">
-      <div class="mini">
-        <h3>${lang==="en" ? "Exegetical Question" : "주해 질문"}</h3>
-        <p>${lang==="en" ? b.exegeticalEn : b.exegeticalKo}</p>
-      </div>
-      <div class="mini">
-        <h3>${lang==="en" ? "Hermeneutical Question" : "해석학 질문"}</h3>
-        <p>${lang==="en" ? b.hermeneuticalEn : b.hermeneuticalKo}</p>
-      </div>
-    </div>
-  `;
-}
-
-function renderQuiz(){
-  return `
-    <div class="mini">
-      <h3>${lang==="en" ? "7-Item Multiple Choice Quiz" : "7문항 객관식 퀴즈"}</h3>
-      <p class="score">${lang==="en" ? "Score" : "점수"}: ${score} / 7</p>
-      <div id="quizWrap"></div>
-    </div>
-  `;
-}
-
-function paintQuiz(){
-  const wrap = document.getElementById("quizWrap");
-  if(!wrap) return;
-  wrap.innerHTML = "";
-  quiz.forEach((q, idx)=>{
-    const box = document.createElement("div");
-    box.className = "mini";
-    box.style.marginBottom = "12px";
-    const qText = document.createElement("p");
-    qText.innerHTML = `<strong>${lang==="en" ? q.enQ : q.koQ}</strong>`;
-    box.appendChild(qText);
-
-    const opts = lang==="en" ? q.optionsEn : q.optionsKo;
-    opts.forEach((opt, i)=>{
-      const btn = document.createElement("button");
-      btn.className = "quiz-option";
-      btn.textContent = opt;
-      if(answered[idx] !== undefined){
-        if(i === q.answer) btn.classList.add("correct");
-        if(i === answered[idx] && i !== q.answer) btn.classList.add("wrong");
-        btn.disabled = true;
-      }
-      btn.onclick = ()=>{
-        answered[idx] = i;
-        if(i === q.answer) score++;
-        renderTabContent();
-      };
-      box.appendChild(btn);
-    });
-
-    if(answered[idx] !== undefined){
-      const exp = document.createElement("p");
-      exp.className = "muted";
-      exp.style.marginTop = "8px";
-      exp.textContent = lang==="en" ? q.expEn : q.expKo;
-      box.appendChild(exp);
+function generateOverview(book, audience, length){
+  const n = paragraphLength(length);
+  if(lang === "ko"){
+    let out = `${book.title}는 ${book.summary}\n\n`;
+    if(n >= 1){
+      out += `이 책의 핵심 질문은 “${book.question}”이다. 구조는 ${book.structure.join(" / ")}이며, 이 배열 자체가 신학적 논리를 운반한다.\n\n`;
     }
-    wrap.appendChild(box);
-  });
+    if(n >= 2){
+      out += `삼중 존재론의 관점에서 이 책은 이스라엘의 WHERE를 재배치하고, WHO를 재형성하며, WHAT의 소명 혹은 실패를 드러낸다. 따라서 이것은 단순 역사 기록이 아니라 언약적 공간 속 정체성 형성의 신학적 서사다.\n\n`;
+    }
+    if(n >= 3){
+      out += `${audience}에게 이 책을 가르칠 때는 사건 요약에 머물지 말고, 약속–붕괴–왕권–포로–재구성이라는 더 큰 역사서 흐름 속에 위치시켜 읽어야 한다.`;
+    }
+    return out;
+  }
+
+  let out = `${book.title} should be taught as ${book.summary.toLowerCase()}\n\n`;
+  if(n >= 1){
+    out += `At the level of overview, the book’s central question is: ${book.question} Its structure—${book.structure.join("; ")}—is part of its theological logic rather than a neutral arrangement.\n\n`;
+  }
+  if(n >= 2){
+    out += `Through a triadic lens, the book relocates Israel in a specific WHERE, reshapes WHO Israel is becoming, and clarifies WHAT vocation is opened, distorted, or judged. This makes the book more than history; it becomes a theological account of identity formation through covenantal space.\n\n`;
+  }
+  if(n >= 3){
+    out += `For ${audience.toLowerCase()}, the key teaching move is to resist reading the book as isolated narrative and place it inside the wider sequence from promise to collapse to post-exilic reconstitution.`;
+  }
+  return out;
 }
 
-function renderTabContent(){
-  const el = document.getElementById("tabContent");
-  if(activeTab==="overview") el.innerHTML = renderOverview();
-  if(activeTab==="matrix") el.innerHTML = renderMatrix();
-  if(activeTab==="seven") el.innerHTML = renderSeven();
-  if(activeTab==="core") el.innerHTML = renderCore();
-  if(activeTab==="questions") el.innerHTML = renderQuestions();
-  if(activeTab==="quiz") el.innerHTML = renderQuiz();
-  if(activeTab==="quiz") paintQuiz();
+function generateTriadicAnalysis(book, audience, length){
+  const n = paragraphLength(length);
+  if(lang === "ko"){
+    let out = `${book.title}의 삼중 분석\n\n`;
+    out += `WHERE: ${book.triad.where}\n`;
+    out += `WHO: ${book.triad.who}\n`;
+    out += `WHAT: ${book.triad.what}\n\n`;
+    if(n >= 1){
+      out += `핵심 규칙은 WHERE + WHAT이 WHO를 구성한다는 것이다. 정체성은 고정된 본질이 아니라 관계적 위치와 실행된 소명 속에서 형성된다.\n\n`;
+    }
+    if(n >= 2){
+      out += `${audience}에게 이 책을 가르칠 때 핵심 질문은 “무슨 일이 일어났는가?”가 아니라 “이 위치에서 어떤 백성이 형성되고 있으며, 어떤 실천이 그 정체성을 빚어내는가?”여야 한다.\n\n`;
+    }
+    if(n >= 3){
+      out += `효과적인 수업 적용은 학생들에게 이 책의 정렬 혹은 불정렬을 묻게 하는 것이다. 올바른 WHERE와 WHAT이 결합되는가, 아니면 둘 중 하나가 다른 하나를 왜곡하는가?`;
+    }
+    return out;
+  }
+
+  let out = `Triadic analysis of ${book.title}\n\n`;
+  out += `WHERE: ${book.triad.where}\nWHO: ${book.triad.who}\nWHAT: ${book.triad.what}\n\n`;
+  if(n >= 1){
+    out += `The governing claim is that WHERE + WHAT constitute WHO. Identity is formed through relational-spatial location and enacted vocation.\n\n`;
+  }
+  if(n >= 2){
+    out += `For ${audience.toLowerCase()}, the central interpretive question is not simply “What happened?” but “What kind of people are being formed in this location, and by these practices?”\n\n`;
+  }
+  if(n >= 3){
+    out += `A strong classroom exercise is to ask where the book presents alignment or misalignment between WHERE and WHAT, and how that shapes WHO.`;
+  }
+  return out;
+}
+
+function generateScholarSynthesis(book, audience, length){
+  const selected = listActiveScholars(book);
+  if(lang === "ko"){
+    let out = `${book.title}에 대한 선택된 학자 관점\n\n`;
+    selected.forEach(name=>{
+      const desc = book.scholars[name] || scholarDescriptions[lang][name] || "유익한 해석적 오버레이를 제공한다.";
+      out += `${name}: ${desc}\n\n`;
+    });
+    if(length !== "짧게"){
+      out += `이 학자들은 ${audience}이 ${book.title}를 단순 요약이 아니라 역사적, 정경적, 구조적, 신학적으로 읽도록 돕는다.`;
+    }
+    return out;
+  }
+
+  let out = `${book.title} through selected scholarly lenses\n\n`;
+  selected.forEach(name=>{
+    const desc = book.scholars[name] || scholarDescriptions[lang][name] || "This scholar provides a useful interpretive overlay.";
+    out += `${name}: ${desc}\n\n`;
+  });
+  if(length !== "Short"){
+    out += `Taken together, these voices help ${audience.toLowerCase()} read ${book.title} historically, canonically, structurally, and theologically rather than as a flat summary.`;
+  }
+  return out;
+}
+
+function generateLecture(book, audience, length){
+  if(lang === "ko"){
+    let out = `${book.title} 강의 프레임\n\n`;
+    out += `먼저 이 책의 중심 질문을 제시한다: ${book.question}\n\n`;
+    out += `그다음 구조를 따라간다: ${book.structure.join(" → ")}\n\n`;
+    out += `이후 삼중 틀로 해석한다.\n`;
+    out += `• WHERE: ${book.triad.where}\n`;
+    out += `• WHO: ${book.triad.who}\n`;
+    out += `• WHAT: ${book.triad.what}\n\n`;
+    out += `마지막으로 핵심 주제를 종합한다: ${book.themes.join(", ")}\n\n`;
+    if(length !== "짧게"){
+      out += `${audience}을 위해서는 이 책이 하나님 앞에서 이스라엘의 위치를 어떻게 재배치하며, 그 위치에서 어떤 정체성이 형성되는지를 반복적으로 강조해야 한다.\n\n`;
+    }
+    if(length === "길게"){
+      out += `결론에서는 이 책을 여호수아에서 역대기로 이어지는 더 큰 흐름 속에 위치시켜, 형성·붕괴·심판·재구성 중 어떤 역할을 수행하는지 보여 준다.`;
+    }
+    return out;
+  }
+
+  let out = `Lecture frame for ${book.title}\n\n`;
+  out += `Start with the book’s central question: ${book.question}\n\n`;
+  out += `Then move through the structure: ${book.structure.join(" → ")}.\n\n`;
+  out += `Next, teach the book through the triad:\n• WHERE: ${book.triad.where}\n• WHO: ${book.triad.who}\n• WHAT: ${book.triad.what}\n\n`;
+  out += `Finally, synthesize the major themes: ${book.themes.join(", ")}.\n\n`;
+  if(length !== "Short"){
+    out += `For ${audience.toLowerCase()}, the lecture should repeatedly return to covenantal location and identity formation.\n\n`;
+  }
+  if(length === "Long"){
+    out += `Conclude by placing the book into the larger sequence from Joshua through Chronicles.`;
+  }
+  return out;
+}
+
+function generateClassDiscussion(book, audience, length){
+  if(lang === "ko"){
+    let out = `${book.title} 토론 질문\n\n`;
+    book.teaching.forEach((q,i)=> out += `${i+1}. ${q}\n`);
+    out += `\n4. 이 책에서 이스라엘은 하나님 앞에 어디에 위치하는가?\n`;
+    out += `5. 어떤 행동이 이스라엘의 소명 혹은 실패를 규정하는가?\n`;
+    out += `6. 그 행동을 통해 어떤 공동체 정체성이 형성되는가?\n`;
+    if(length !== "짧게"){
+      out += `\n7. Collins, Childs, Anderson, Brueggemann 중 누가 이 책을 가장 다르게 읽게 만드는가?\n`;
+      out += `8. 이 책은 역사서 흐름에서 다음 책을 어떻게 준비하는가?`;
+    }
+    return out;
+  }
+
+  let out = `Discussion prompts for ${book.title}\n\n`;
+  book.teaching.forEach((q,i)=> out += `${i+1}. ${q}\n`);
+  out += `\n4. Where is Israel located before God in this book?\n5. What actions define Israel’s vocation or failure here?\n6. What kind of communal identity emerges from those actions?\n`;
+  if(length !== "Short"){
+    out += `\n7. How would Collins, Childs, Anderson, or Brueggemann press us to read this book differently?\n8. How does this book prepare for the next one in the sequence?`;
+  }
+  return out;
+}
+
+function generateQuiz(book, audience, length){
+  if(lang === "ko"){
+    let out = `${book.title} 평가 / 퀴즈\n\n`;
+    out += `A. 이 책의 세 가지 주요 구조를 쓰시오.\n`;
+    out += `B. 이 책의 핵심 신학적 질문을 쓰시오.\n`;
+    out += `C. 삼중 틀을 완성하시오.\n`;
+    out += `   WHERE: ________\n   WHO: ________\n   WHAT: ________\n\n`;
+    out += `D. “WHERE + WHAT이 WHO를 구성한다”는 원리를 ${book.title}에 적용해 설명하시오.\n`;
+    out += `E. 핵심 주제 두 가지와 관련 학자 한 명을 쓰시오.\n`;
+    if(length === "길게"){
+      out += `\nF. 이 책을 인접한 다른 한 책과 비교하고 신학적 전환을 설명하시오.`;
+    }
+    return out;
+  }
+
+  let out = `Assessment / quiz on ${book.title}\n\n`;
+  out += `A. Identify the three major parts of the book.\nB. State the book’s central theological question.\nC. Fill in the triad:\n   WHERE: ________\n   WHO: ________\n   WHAT: ________\n\n`;
+  out += `D. Explain the rule “WHERE + WHAT constitute WHO” using ${book.title}.\nE. Name two core themes and one scholar associated with the book.\n`;
+  if(length === "Long"){
+    out += `\nF. Compare this book with one adjacent book in the sequence and explain the theological transition.`;
+  }
+  return out;
+}
+
+function generateFormation(book, audience, length){
+  if(lang === "ko"){
+    let out = `${book.title} 형성 프롬프트\n\n`;
+    out += `학습자에게 이렇게 묻는다.\n`;
+    out += `지금 당신은 어디에 있는가?\n`;
+    out += `그 자리에서 당신은 어떤 사람이 되어 가고 있는가?\n`;
+    out += `어떤 실천이 그 정체성을 형성하고 있는가?\n\n`;
+    out += `그다음 ${book.title}와 연결한다: ${book.summary}\n\n`;
+    if(length !== "짧게"){
+      out += `WHERE와 WHAT 사이의 불정렬, 혹은 신실한 실천이 새로운 WHO를 형성하는 지점을 하나 적게 한다.\n\n`;
+    }
+    if(length === "길게"){
+      out += `마지막으로 이 책의 흐름(${book.timeline.join(" → ")})이 학습자 자신의 형성 단계와 어떻게 연결되는지 묻는다.`;
+    }
+    return out;
+  }
+
+  let out = `Formation prompt from ${book.title}\n\n`;
+  out += `Ask the learner:\nWhere are you?\nWho are you becoming there?\nWhat practices are forming that identity?\n\n`;
+  out += `Then connect that reflection to ${book.title}: ${book.summary}\n\n`;
+  if(length !== "Short"){
+    out += `Invite the learner to name one misalignment between WHERE and WHAT, or one place where faithful practice is generating a new WHO.\n\n`;
+  }
+  if(length === "Long"){
+    out += `Close by asking how the book’s movement (${book.timeline.join(" → ")}) illuminates the learner’s own stage of becoming.`;
+  }
+  return out;
+}
+
+function generateCustom(book, audience, length, prompt){
+  const selected = listActiveScholars(book);
+  if(lang === "ko"){
+    let out = `사용자 지정 응답\n\n프롬프트: ${prompt}\n\n`;
+    out += `${book.title}를 기본 틀로 삼아 먼저 삼중 진단을 제시한다.\n`;
+    out += `WHERE: ${book.triad.where}\nWHO: ${book.triad.who}\nWHAT: ${book.triad.what}\n\n`;
+    out += `그다음 다음 학자 관점을 적용한다: ${selected.join(", ")}\n\n`;
+    out += `활용할 핵심 주제: ${book.themes.join(", ")}\n\n`;
+    out += `${audience}을 위한 추천 응답 방향: `;
+    if(length === "짧게") out += `짧은 종합 단락과 핵심 통찰 3개.`;
+    if(length === "중간") out += `개요, 삼중 분석, 신학적 함의를 포함한 구조화된 설명.`;
+    if(length === "길게") out += `구조, 삼중 틀, 주제, 학자 통합, 인접 책 비교를 포함한 본격적 종합.`;
+    return out;
+  }
+
+  let out = `Custom response\n\nPrompt: ${prompt}\n\n`;
+  out += `Using ${book.title} as the primary frame, begin with triadic diagnosis:\nWHERE: ${book.triad.where}\nWHO: ${book.triad.who}\nWHAT: ${book.triad.what}\n\n`;
+  out += `Then interpret through these scholar overlays: ${selected.join(", ")}.\n\n`;
+  out += `Core themes to draw from: ${book.themes.join(", ")}.\n\n`;
+  out += `Suggested response direction for ${audience.toLowerCase()}: `;
+  if(length === "Short") out += `one concise synthesis paragraph and three insights.`;
+  if(length === "Medium") out += `a structured explanation with overview, triadic analysis, and theological implications.`;
+  if(length === "Long") out += `a full seminary-level synthesis with structure, triad, themes, scholar integration, and comparison to adjacent books.`;
+  return out;
 }
 
 function generateOutput(){
-  const b = books[currentBook];
+  const book = bookData(currentBook);
   const audience = document.getElementById("audience").value;
   const mode = document.getElementById("mode").value;
-  const custom = document.getElementById("customPrompt").value.trim();
+  const length = document.getElementById("length").value;
+  const customPrompt = document.getElementById("customPrompt").value.trim();
+
   let out = "";
-
-  if(custom){
-    out += lang==="en"
-      ? `Custom MetaArchitect response\n\nPrompt: ${custom}\n\n`
-      : `사용자 맞춤 MetaArchitect 응답\n\n프롬프트: ${custom}\n\n`;
+  if(customPrompt){
+    out = generateCustom(book, audience, length, customPrompt);
+  } else {
+    const is = (...names) => names.includes(mode);
+    if(is("Overview","개요")) out = generateOverview(book, audience, length);
+    else if(is("Lecture","강의")) out = generateLecture(book, audience, length);
+    else if(is("Triadic analysis","삼중 분석")) out = generateTriadicAnalysis(book, audience, length);
+    else if(is("Scholar synthesis","학자 종합")) out = generateScholarSynthesis(book, audience, length);
+    else if(is("Class discussion","수업 토론")) out = generateClassDiscussion(book, audience, length);
+    else if(is("Assessment / quiz","평가 / 퀴즈")) out = generateQuiz(book, audience, length);
+    else if(is("Formation prompt","형성 프롬프트")) out = generateFormation(book, audience, length);
   }
-
-  if(mode === "MetaArchitect synthesis"){
-    out += lang==="en"
-      ? `${currentBook} in MetaArchitect mode\n\n`
-      : `${currentBook} MetaArchitect 모드\n\n`;
-    out += `WHERE: ${lang==="en" ? b.triad.whereEn : b.triad.whereKo}\n`;
-    out += `WHO: ${lang==="en" ? b.triad.whoEn : b.triad.whoKo}\n`;
-    out += `WHAT: ${lang==="en" ? b.triad.whatEn : b.triad.whatKo}\n\n`;
-    out += lang==="en"
-      ? `Matrix Space: ${b.matrixEn}\n\nCore text: ${b.coreText.ref} — ${b.coreText.titleEn}\n`
-      : `Matrix Space: ${b.matrixKo}\n\n핵심 본문: ${b.coreText.ref} — ${b.coreText.titleKo}\n`;
-    out += lang==="en"
-      ? `Historical context: ${b.coreText.historicalEn}\nLiterary context: ${b.coreText.literaryEn}\nCultural context: ${b.coreText.culturalEn}\n\n`
-      : `역사적 맥락: ${b.coreText.historicalKo}\n문학적 맥락: ${b.coreText.literaryKo}\n문화적 맥락: ${b.coreText.culturalKo}\n\n`;
-    out += lang==="en"
-      ? `Exegetical question: ${b.exegeticalEn}\nHermeneutical question: ${b.hermeneuticalEn}\n\nAudience note: Shape the complexity for ${audience}.`
-      : `주해 질문: ${b.exegeticalKo}\n해석학 질문: ${b.hermeneuticalKo}\n\n대상 메모: ${audience}에 맞게 분석 깊이를 조절하십시오.`;
-  }
-
-  if(mode === "Overview"){
-    out += lang==="en"
-      ? `${currentBook} overview\n\n${b.summaryEn}\n\nCentral question: ${b.questionEn}`
-      : `${currentBook} 개요\n\n${b.summaryKo}\n\n중심 질문: ${b.questionKo}`;
-  }
-
-  if(mode === "Triadic analysis"){
-    out += `WHERE: ${lang==="en" ? b.triad.whereEn : b.triad.whereKo}\n`;
-    out += `WHO: ${lang==="en" ? b.triad.whoEn : b.triad.whoKo}\n`;
-    out += `WHAT: ${lang==="en" ? b.triad.whatEn : b.triad.whatKo}\n\n`;
-    out += lang==="en"
-      ? `Rule: WHERE + WHAT constitute WHO.`
-      : `규칙: WHERE + WHAT가 WHO를 구성한다.`;
-  }
-
-  if(mode === "7×3 matrix"){
-    out += lang==="en" ? `7×3 matrix for ${currentBook}\n\n` : `${currentBook}의 7×3 매트릭스\n\n`;
-    sevenByThree[lang].forEach(r=>{
-      out += `${r[0]} | Emic: ${r[1]} | Matrix: ${r[2]} | Etic: ${r[3]}\n\n`;
-    });
-  }
-
-  if(mode === "Core text analysis"){
-    const c = b.coreText;
-    out += `${c.ref} — ${lang==="en" ? c.titleEn : c.titleKo}\n\n`;
-    out += `${lang==="en" ? "Historical" : "역사"}: ${lang==="en" ? c.historicalEn : c.historicalKo}\n`;
-    out += `${lang==="en" ? "Literary" : "문학"}: ${lang==="en" ? c.literaryEn : c.literaryKo}\n`;
-    out += `${lang==="en" ? "Cultural" : "문화"}: ${lang==="en" ? c.culturalEn : c.culturalKo}\n`;
-  }
-
-  if(mode === "Questions"){
-    out += `${lang==="en" ? "Exegetical" : "주해"}: ${lang==="en" ? b.exegeticalEn : b.exegeticalKo}\n\n`;
-    out += `${lang==="en" ? "Hermeneutical" : "해석학"}: ${lang==="en" ? b.hermeneuticalEn : b.hermeneuticalKo}`;
-  }
-
-  if(mode === "Quiz"){
-    out += lang==="en" ? "Use the Quiz tab to take the 7-item English/Korean MC test." : "퀴즈 탭에서 영문/국문 7문항 객관식 테스트를 진행하세요.";
-  }
-
-  document.getElementById("generatedOutput").textContent = out || (lang==="en" ? "No output generated." : "생성된 출력이 없습니다.");
-}
-
-function resetApp(){
-  document.getElementById("audience").value = "Seminary students";
-  document.getElementById("mode").value = "MetaArchitect synthesis";
-  document.getElementById("customPrompt").value = "";
-  score = 0; answered = {};
-  document.getElementById("generatedOutput").textContent = lang==="en" ? "Choose a book and click “Generate Output.”" : "책을 선택하고 ‘출력 생성’을 누르세요.";
-  renderAll();
+  document.getElementById("generatedOutput").textContent = out;
 }
 
 function renderAll(){
-  renderBookList();
+  renderBookButtons();
+  renderScholarChips();
   renderHero();
-  renderTabs();
+  installTabs();
   renderTabContent();
 }
 
+document.getElementById("langEn").onclick = ()=> setLanguage("en");
+document.getElementById("langKo").onclick = ()=> setLanguage("ko");
 document.getElementById("generateBtn").onclick = generateOutput;
-document.getElementById("resetBtn").onclick = resetApp;
+document.getElementById("resetBtn").onclick = ()=>{
+  activeScholars = new Set(["Collins","Childs","Anderson","Brueggemann"]);
+  document.getElementById("customPrompt").value = "";
+  renderUI();
+  renderAll();
+  document.getElementById("generatedOutput").textContent = t("generatedDefault");
+};
 
+renderUI();
 renderAll();
+document.getElementById("generatedOutput").textContent = t("generatedDefault");
 </script>
 </body>
 </html>
