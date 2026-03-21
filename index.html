@@ -35,6 +35,27 @@
       min-height:100vh;
     }
 
+
+    /* ── STRUCTURE TAB ── */
+    .str-wrap{ display:flex;flex-direction:column;gap:20px; }
+    .str-section{ margin-bottom:0; }
+    .str-flow{ display:flex;flex-direction:column;align-items:flex-start;gap:0; }
+    .str-flow-node{ border:1.5px solid;border-radius:10px;padding:10px 16px;width:100%;max-width:640px;background:rgba(255,255,255,.02); }
+    .str-flow-ref{ font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;font-weight:600;margin-bottom:2px; }
+    .str-flow-label{ font-size:.9rem;font-weight:600;color:var(--text); }
+    .str-flow-arrow{ font-size:1.2rem;color:var(--muted);padding:2px 0 2px 18px; }
+    .str-section-row{ display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line); }
+    .str-section-row:last-child{ border-bottom:none; }
+    .str-section-num{ min-width:28px;height:28px;border-radius:50%;border:1.5px solid;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;flex-shrink:0;margin-top:2px; }
+    .str-section-body{ flex:1; }
+    .str-section-ref{ font-size:.8rem;color:var(--muted);margin-bottom:3px; }
+    .str-section-desc{ font-size:.86rem;color:var(--text);line-height:1.6; }
+    .str-chiasm{ display:flex;flex-direction:column;gap:6px; }
+    .str-chiasm-row{ display:flex;gap:14px;align-items:flex-start; }
+    .str-chiasm-label{ min-width:28px;font-size:.85rem;font-weight:700;color:var(--accent);flex-shrink:0;padding-top:1px; }
+    .str-chiasm-line{ font-size:.87rem;color:var(--text);line-height:1.5; }
+    .str-chiasm-center{ background:rgba(240,201,122,.06);padding:8px 10px;border-radius:8px;border:1px solid rgba(240,201,122,.2); }
+    
     /* ── FORMATION ENTRY MODAL ── */
     #entryModal{
       position:fixed;
@@ -708,6 +729,139 @@
       .sidebar,.main{ min-height:auto; }
       header{ position:static; }
     }
+
+    /* ── INTERACTIVE MCQ ── */
+    .mcq-option{
+      padding:9px 12px;
+      border:1px solid var(--line);
+      border-radius:10px;
+      background:rgba(255,255,255,.02);
+      color:var(--muted);
+      font-size:.88rem;
+      cursor:pointer;
+      transition:.18s;
+      user-select:none;
+    }
+    .mcq-option:hover{ border-color:var(--accent); color:var(--text); background:rgba(107,159,255,.07); }
+    .mcq-option.correct{ border-color:var(--ok); background:rgba(116,211,174,.12); color:var(--ok); font-weight:600; }
+    .mcq-option.wrong{ border-color:var(--danger); background:rgba(240,122,122,.10); color:var(--danger); text-decoration:line-through; }
+    .mcq-option.reveal{ border-color:var(--ok); background:rgba(116,211,174,.07); color:var(--ok); }
+    .mcq-option.disabled{ cursor:default; pointer-events:none; }
+    .mcq.answered .mcq-option:not(.correct):not(.wrong):not(.reveal){ opacity:.5; }
+    .mcq-result{ margin-top:8px; font-size:.82rem; font-weight:600; display:none; }
+    .mcq-result.show{ display:block; }
+    .mcq-result.ok{ color:var(--ok); }
+    .mcq-result.fail{ color:var(--danger); }
+
+    /* ── EDITABLE WORKSHEET ── */
+    .answer-box{
+      width:100%;
+      min-height:80px;
+      border:1px dashed var(--line);
+      border-radius:10px;
+      padding:11px;
+      color:var(--text);
+      background:rgba(255,255,255,.02);
+      font-size:.88rem;
+      font:inherit;
+      font-size:.88rem;
+      resize:vertical;
+      transition:.2s;
+    }
+    .answer-box.tall{ min-height:110px; }
+    .answer-box:focus{ outline:none; border-color:var(--accent); border-style:solid; background:rgba(107,159,255,.04); }
+    .answer-box::placeholder{ color:var(--muted); font-style:italic; }
+
+    /* ── INFOGRAPHIC V2 ── */
+    .info2-wrap{ display:grid; gap:14px; }
+    .info2-hero{ background:linear-gradient(135deg,rgba(107,159,255,.1) 0%,rgba(125,214,176,.06) 100%); border:1px solid rgba(107,159,255,.3); border-radius:18px; padding:20px; }
+    .info2-hero-title{ font-family:'Libre Baskerville',serif; font-size:1.8rem; margin:0 0 4px; }
+    .info2-hero-q{ color:var(--accent2); font-size:1.05rem; margin:0 0 8px; font-weight:600; }
+    .info2-hero-sum{ color:var(--muted); font-size:.9rem; line-height:1.6; margin:0 0 12px; }
+    .info2-stats-row{ display:flex; gap:10px; flex-wrap:wrap; }
+    .info2-stat-pill{ background:rgba(255,255,255,.05); border:1px solid var(--line); border-radius:999px; padding:5px 12px; font-size:.81rem; color:var(--text); }
+    .info2-stat-pill span{ color:var(--accent3); font-weight:700; }
+
+    .info2-timeline{ display:flex; align-items:center; gap:0; overflow-x:auto; padding:12px 0; }
+    .info2-tl-node{ display:flex; flex-direction:column; align-items:center; min-width:90px; }
+    .info2-tl-dot{ width:10px; height:10px; border-radius:50%; background:var(--accent); border:2px solid var(--accent); flex-shrink:0; }
+    .info2-tl-label{ font-size:.73rem; color:var(--muted); text-align:center; margin-top:5px; line-height:1.3; max-width:80px; }
+    .info2-tl-line{ flex:1; height:2px; background:var(--line); min-width:20px; }
+
+    .info2-triad{ display:grid; grid-template-columns:1fr 24px 1fr 24px 1fr; gap:0; align-items:stretch; }
+    .info2-triad-box{ border-radius:14px; padding:14px; }
+    .info2-triad-box.where{ background:rgba(107,159,255,.09); border:1px solid rgba(107,159,255,.3); }
+    .info2-triad-box.who{ background:rgba(125,214,176,.09); border:1px solid rgba(125,214,176,.3); }
+    .info2-triad-box.what{ background:rgba(240,201,122,.09); border:1px solid rgba(240,201,122,.3); }
+    .info2-triad-arrow{ display:flex; align-items:center; justify-content:center; color:var(--muted); font-size:1.1rem; }
+    .info2-triad-label{ font-size:.72rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase; margin-bottom:5px; }
+    .info2-triad-box.where .info2-triad-label{ color:var(--where-color); }
+    .info2-triad-box.who .info2-triad-label{ color:var(--who-color); }
+    .info2-triad-box.what .info2-triad-label{ color:var(--what-color); }
+    .info2-triad-text{ color:var(--muted); font-size:.84rem; line-height:1.5; }
+
+    .info2-events-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:10px; }
+    .info2-event-card{ background:rgba(255,255,255,.02); border:1px solid var(--line); border-radius:12px; padding:11px; }
+    .info2-event-num{ font-size:.7rem; font-weight:800; letter-spacing:.08em; color:var(--accent3); text-transform:uppercase; margin-bottom:4px; }
+    .info2-event-title{ font-size:.88rem; font-weight:600; color:var(--text); margin-bottom:3px; }
+    .info2-event-desc{ font-size:.8rem; color:var(--muted); line-height:1.45; }
+
+    .info2-verse-box{ background:linear-gradient(135deg,rgba(240,201,122,.07),rgba(107,159,255,.05)); border:1px solid rgba(240,201,122,.3); border-radius:14px; padding:14px; text-align:center; }
+    .info2-verse-text{ font-family:'Libre Baskerville',serif; font-size:1rem; color:var(--accent3); line-height:1.6; font-style:italic; }
+
+    .info2-scholars-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:8px; }
+    .info2-scholar-card{ background:rgba(255,255,255,.02); border:1px solid var(--line); border-radius:10px; padding:10px; }
+    .info2-scholar-name{ font-size:.82rem; font-weight:700; color:var(--accent2); margin-bottom:3px; }
+    .info2-scholar-note{ font-size:.79rem; color:var(--muted); line-height:1.45; }
+
+    .info2-core-grid{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .info2-core-card{ background:rgba(255,255,255,.02); border:1px solid var(--line); border-radius:12px; padding:12px; }
+    .info2-core-day{ font-size:.73rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); margin-bottom:4px; }
+    .info2-core-ref{ font-size:.95rem; font-weight:700; color:var(--text); margin-bottom:5px; }
+    .info2-core-why{ font-size:.82rem; color:var(--muted); line-height:1.45; margin-bottom:6px; }
+    .info2-core-q{ font-size:.8rem; color:var(--text); line-height:1.5; padding-left:8px; border-left:2px solid var(--accent3); }
+
+    .info2-theology-band{ display:flex; gap:8px; flex-wrap:wrap; }
+    .info2-theo-chip{ background:rgba(107,159,255,.08); border:1px solid rgba(107,159,255,.2); border-radius:999px; padding:5px 11px; font-size:.8rem; color:var(--text); }
+
+    /* ── SLIDES V2 ── */
+    .slide-v2{ min-height:420px; border-radius:20px; overflow:hidden; border:1px solid var(--line); display:flex; flex-direction:column; }
+    .slide-v2-bar{ height:5px; }
+    .slide-v2-bar.overview{ background:linear-gradient(90deg,var(--accent),var(--accent2)); }
+    .slide-v2-bar.literary{ background:linear-gradient(90deg,var(--accent2),#4ecdc4); }
+    .slide-v2-bar.structure{ background:linear-gradient(90deg,var(--accent3),#f7b731); }
+    .slide-v2-bar.covenant{ background:linear-gradient(90deg,var(--danger),#ff6b9d); }
+    .slide-v2-bar.manuscript{ background:linear-gradient(90deg,var(--accent),#a8edea); }
+    .slide-v2-bar.themes{ background:linear-gradient(90deg,var(--accent2),var(--accent3)); }
+    .slide-v2-bar.triad{ background:linear-gradient(90deg,var(--where-color),var(--who-color),var(--what-color)); }
+    .slide-v2-bar.coretexts{ background:linear-gradient(90deg,#667eea,#764ba2); }
+    .slide-v2-bar.workflow{ background:linear-gradient(90deg,#f093fb,#f5576c); }
+    .slide-v2-bar.scholars{ background:linear-gradient(90deg,var(--accent2),var(--ok)); }
+    .slide-v2-inner{ flex:1; background:linear-gradient(160deg,#12213d 0%,#0a1220 100%); padding:24px; display:flex; flex-direction:column; }
+    .slide-v2-eyebrow{ display:flex; align-items:center; gap:8px; margin-bottom:14px; }
+    .slide-v2-num{ font-size:.72rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); }
+    .slide-v2-category{ font-size:.72rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; padding:3px 9px; border-radius:999px; background:rgba(107,159,255,.15); color:var(--accent); }
+    .slide-v2-title{ font-family:'Libre Baskerville',serif; font-size:1.5rem; line-height:1.2; margin:0 0 16px; color:var(--text); }
+    .slide-v2-body{ flex:1; font-size:.9rem; line-height:1.7; color:var(--muted); }
+    .slide-v2-body strong{ color:var(--text); }
+    .slide-v2-body .highlight{ color:var(--accent3); font-weight:600; }
+    .slide-v2-body .where-text{ color:var(--where-color); }
+    .slide-v2-body .who-text{ color:var(--who-color); }
+    .slide-v2-body .what-text{ color:var(--what-color); }
+    .slide-v2-list{ list-style:none; padding:0; margin:0; display:grid; gap:7px; }
+    .slide-v2-list li{ display:flex; gap:8px; align-items:flex-start; }
+    .slide-v2-list li::before{ content:"▸"; color:var(--accent); flex-shrink:0; margin-top:2px; }
+    .slide-v2-two{ display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:8px; }
+    .slide-v2-col{ background:rgba(255,255,255,.03); border:1px solid var(--line); border-radius:12px; padding:12px; }
+    .slide-v2-col-label{ font-size:.75rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; margin-bottom:6px; }
+    .slide-v2-triad{ display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; margin-top:10px; }
+    .slide-v2-triad-box{ border-radius:10px; padding:10px; }
+    .slide-v2-triad-box.w{ background:rgba(107,159,255,.1); border:1px solid rgba(107,159,255,.25); }
+    .slide-v2-triad-box.h{ background:rgba(125,214,176,.1); border:1px solid rgba(125,214,176,.25); }
+    .slide-v2-triad-box.t{ background:rgba(240,201,122,.1); border:1px solid rgba(240,201,122,.25); }
+    .slide-v2-scholars{ display:grid; gap:7px; margin-top:8px; }
+    .slide-v2-scholar{ background:rgba(255,255,255,.03); border-radius:9px; padding:9px 11px; font-size:.85rem; }
+    .slide-v2-scholar strong{ color:var(--accent2); }
   </style>
 </head>
 <body>
@@ -1142,7 +1296,16 @@ const books = {
       overview:`Joshua is not merely a conquest narrative. It is a theological book of promise fulfillment. The promised land becomes concretely entered, distributed, and interpreted as covenantal inheritance. The deeper concern of the book is whether Israel can become the kind of people who can inhabit gifted space faithfully.`,
       literary:{ author:"Traditional: Joshua. Modern scholarly view: Deuteronomistic shaping from later hands.", date:"Traditional setting after Moses. Final literary shaping often placed in the monarchic or exilic period.", historical:"Conquest / settlement traditions in relation to the land promise.", chapters:"24 chapters", verses:"658 verses", structure:"1–12 conquest; 13–21 allotment; 22–24 covenant renewal", genre:"Former Prophets / theological history", canonical:"First book of the Former Prophets" },
       structure:["Joshua 1–12: Conquest","Joshua 13–21: Distribution of the land","Joshua 22–24: Covenant renewal and farewell discourse"],
-      manuscript:[{ title:"Introduction", body:"Joshua should be read as the book in which the promise of land becomes embodied historical reality. Yet the real issue is not only entry into the land, but whether the people can inhabit it as a covenant people." },{ title:"Promise and Space", body:"The land is not merely territory. It is covenantal space. It is inherited, not seized in a purely secular sense. It becomes the arena in which divine promise, memory, obedience, and communal ordering converge." },{ title:"Crossing, Conquest, and Allotment", body:"The Jordan crossing functions as a reconfigured exodus moment. Jericho and Ai dramatize the contrast between obedience and breach. The allotments show that promise becomes socially ordered inheritance, not abstract gift." },{ title:"Covenant Renewal", body:"The book ends with covenant decision because arrival is not completion. Possession of the land does not secure covenant fidelity. Therefore Joshua closes with a pressing question: who will Israel be in the gifted space?" }],
+      manuscript:[
+        { title:"Opening Frame — Where Are You?", body:"The question framing Joshua is not military but spatial and relational: אַיֶּכָּה — 'Where are you?' God's first question to Adam (Gen 3:9) is not geographical curiosity but a summons to reckoning with location. Joshua is Israel's collective answer: from the margins of Moab, through the Jordan threshold, into covenantal space. The movement is not merely conquest; it is WHERE-formation. The Hebrew Bible places Joshua first among the Former Prophets because what happens here is not reportage but theological evaluation: does Israel inhabit its location faithfully?" },
+        { title:"Name Theology — Hoshea → Yehoshua → Iēsous", body:"The name change from הוֹשֵׁעַ (Hoshea, 'salvation') to יְהוֹשֻׁעַ (Yehoshua, 'YHWH is salvation') in Num 13:16 is programmatic. Victory is not generic rescue but YHWH-sourced deliverance. When the LXX renders both Joshua and Jesus as Ἰησοῦς, it is not accident. Heb 4:8–10 makes the typology explicit: Joshua brought a land-rest that was partial and temporary; the Yehoshua of the NT brings the rest the land only prefigured. Collins notes this typology is implicit in the text's own naming logic, not merely imposed from outside." },
+        { title:"Jordan Crossing as Reconfigured Exodus (3–4)", body:"The Jordan crossing is architected as a second Exodus. The ark precedes the people as the pillar preceded Israel at the sea. Twelve stones are removed from the riverbed — one per tribe — and set at Gilgal as a memorial: the future child asks 'What do these stones mean?' (4:6). Brueggemann notes the structure is pedagogical and political: covenant memory is always embodied in physical sign. This crossing is not just entry; it is a re-enactment of identity — a people who walk through death on dry ground because YHWH precedes them." },
+        { title:"Jericho, Herem, and Rahab — Grace at the Margins (6)", body:"The fall of Jericho is liturgical warfare: six days of circumambulation, seven priests with trumpets, obedient silence. The חֵרֶם (herem) theology raises profound ethical questions that Collins refuses to smooth over: the text describes what was done; it does not prescribe transferable norm. Against this, Rahab's confession of YHWH's sovereignty (2:9–11) surpasses any Israelite voice in the chapter. Her scarlet cord echoes Passover blood. Her integration into Matthew 1:5 (→ Boaz → David → Jesus) is the text's own statement on the scope of covenant inclusion: margin-crossing grace." },
+        { title:"Achan and Communal Covenant Breach (7–8)", body:"The Ai narrative is the dark mirror of Jericho. Achan conceals herem material under his tent; Israel suffers immediate defeat. The text forces an uncomfortable question: how does one person's act corrupt the entire community's covenant standing? The answer is spatial — herem material cannot coexist in covenant space. The ethical problem is unresolved: Achan's family is destroyed with him (7:24), which tensions Deut 24:16 explicitly. Josh 8 then shows that obedience re-opens military creativity: ambush succeeds where frontal assault failed. Disobedience closes strategic possibility; covenant re-entry opens it." },
+        { title:"Nahalah Theology — Inheritance, Not Seizure (13–21)", body:"Thirteen chapters of land distribution are theological argument, not administrative appendix. The key word is נַחֲלָה (nahalah) — inherited portion, covenant gift. Lev 25:23 frames it: 'The land is mine; you are strangers and sojourners.' Tribal allotments by lot (18:6, 10) signal divine arrangement, not human negotiation. The Levites receive no territory — 'YHWH is their inheritance' (13:14) — instead receive 48 cities throughout Israel, embedding Torah-keeping in Israel's spatial body. Six cities of refuge (ch. 20) institutionalize covenant justice: asylum for the unintentional killer, protection from blood-vengeance, communal discernment before judgment." },
+        { title:"The Altar Crisis — Separation Toward Proximity (22)", body:"When Eastern tribes build an altar after returning home (22:10), Western tribes interpret it as apostasy and prepare for war. Crisis resolves through dialogue: the altar is a memorial witness, not a competing site. Structurally: spatial ambiguity (WHERE is this altar?) threatened to destabilize identity (WHO are these people?). The resolution — dialogue over war, clarification over assumption — demonstrates separation-for-proximity, not separation-for-exclusion. Brueggemann reads this as a microcosm of the whole book: what holds a geographically distributed covenant people together?" },
+        { title:"Shechem Covenant — Arrival Is Not Completion (23–24)", body:"The book's climax is not a conquest tally but Joshua's pressing question at Shechem: 'Choose this day whom you will serve' (24:15). After recounting Israel's covenantal history from Terah to the present, Joshua frames the land gift not as achievement but as test. He pushes back on the people's quick commitment: 'You cannot serve YHWH; he is a holy God' (24:19). This is sobriety, not pessimism. The book ends with unresolved tension: Israel is in the land; the covenant question remains open. Anderson: 'Joshua gives land; only covenant fidelity can keep it.'" }
+      ],
       triad:{ where:"Israel moves from wilderness into inherited land.", who:"Israel becomes a covenant people tested in settled inheritance.", what:"Israel is called to receive, remember, distribute, and obey within the gift of the land." },
       themes:["Promise fulfillment","Land as covenantal inheritance","Memory and identity","Obedience and victory","Distribution, justice, and ordered inhabitation","Covenant renewal and decision"],
       scholars:{ Collins:"Joshua preserves historical memory but presents it as theological narrative, not neutral reportage.", Childs:"Joshua functions canonically as fulfillment and warning within the larger scriptural shape.", Anderson:"Joshua is the first major historical enactment of Deuteronomic blessing.", Brueggemann:"Its structure itself is theological: gift, arrangement, and covenantal response.", Coogan:"Useful for historical-literary framing and introductory orientation." },
@@ -1157,7 +1320,16 @@ const books = {
       overview:`여호수아는 단순한 정복 서사가 아니라 약속 성취의 신학적 책이다. 약속된 땅은 실제로 진입되고, 분배되며, 언약적 기업으로 해석된다. 핵심 문제는 단지 땅에 들어가는 것이 아니라, 이스라엘이 그 공간을 신실하게 거주할 수 있는 백성이 되는가이다.`,
       literary:{ author:"전통적: 여호수아. 현대 학계: 후기 신명기계 편집이 반영된 형성.", date:"전통적으로는 모세 이후 시대. 최종 문학 형성은 왕정기 혹은 포로기 전후로 보는 견해가 많음.", historical:"땅 정복 / 정착 전승과 언약 약속의 실현.", chapters:"24장", verses:"658절", structure:"1–12 정복; 13–21 분배; 22–24 언약 갱신", genre:"전기 예언서 / 신학적 역사", canonical:"전기 예언서의 첫 책" },
       structure:["여호수아 1–12장: 정복","여호수아 13–21장: 땅 분배","여호수아 22–24장: 언약 갱신과 고별 담화"],
-      manuscript:[{ title:"서론", body:"여호수아는 땅의 약속이 역사 속 현실이 되는 책으로 읽혀야 한다. 그러나 진짜 문제는 땅에 들어가는 것 자체보다, 그 안에서 언약 백성으로 살아갈 수 있는가에 있다." },{ title:"약속과 공간", body:"땅은 단순한 영토가 아니라 언약적 공간이다. 그것은 세속적 소유가 아니라 기업으로 주어진다. 따라서 약속, 기억, 순종, 공동체 질서가 이 공간 안에서 만난다." },{ title:"도하, 정복, 분배", body:"요단 도하는 새로운 출애굽의 재구성이다. 여리고와 아이는 순종과 불순종의 대비를 보여 준다. 땅 분배는 약속이 추상 개념이 아니라 사회적으로 조직된 기업이 된다는 사실을 보여 준다." },{ title:"언약 갱신", body:"이 책이 언약 결단으로 끝나는 이유는, 도착이 곧 완성이 아니기 때문이다. 땅의 소유가 자동으로 언약 신실함을 보장하지 않는다. 그래서 여호수아는 누가 될 것인가라는 질문으로 닫힌다." }],
+      manuscript:[
+        { title:"오프닝 프레임 — 당신은 어디에 있습니까?", body:"여호수아를 여는 질문은 군사적이 아니라 공간적·관계적이다. 하나님이 아담에게 던진 첫 질문 אַיֶּכָּה ('당신은 어디에 있습니까?', 창 3:9)는 지리적 호기심이 아니라 위치에 대한 소환이다. 여호수아는 이 질문에 대한 이스라엘의 집단적 대답이다: 모압 평지 주변부에서, 요단강 문턱을 통해, 언약 공간으로. 이 운동은 단순한 정복이 아니라 WHERE-형성(identity formation through space)이다. 히브리 성경이 여호수아를 전기 예언서 첫 머리에 놓는 이유는 이 책이 역사 기록이 아니라 신학적 평가이기 때문이다." },
+        { title:"이름 신학 — 호세아 → 여호수아 → 이에수스", body:"민수기 13:16에서 이름이 הוֹשֵׁעַ(호세아, '구원')에서 יְהוֹשֻׁעַ(여호수아, '여호와는 구원이시다')로 바뀌는 것은 신학적 선언이다. 승리는 일반적 구조가 아니라 여호와에게서 나오는 구원이다. 70인역이 여호수아와 예수를 모두 Ἰησοῦς로 번역한 것은 우연이 아니다. 히브리서 4:8–10은 예표론을 명시한다: 여호수아는 일시적·부분적 안식을 주었고, 신약의 예수는 땅이 예표한 완전한 안식을 준다. Collins는 이 예표론이 외부에서 부과된 것이 아니라 텍스트 자체의 이름 논리 안에 내재해 있다고 본다." },
+        { title:"요단 도하 — 재구성된 출애굽 (3–4장)", body:"요단 도하는 두 번째 출애굽으로 설계되었다. 언약궤가 홍해 앞의 구름 기둥처럼 백성 앞을 인도한다. 강바닥에서 열두 돌을 가져와 길갈에 세운다 — 미래 세대의 질문 '이 돌들이 무엇입니까?'(4:6)에 대한 대답이다. Brueggemann은 이 구조가 교육적·정치적이라고 말한다: 언약 기억은 항상 물리적 표지로 몸에 새겨진다. 도하는 단순한 입성이 아니라 정체성 재현이다 — 여호와가 앞서 가시기에 마른 땅 위를 걸어 죽음을 통과하는 백성." },
+        { title:"여리고, 헤렘, 라합 — 주변부의 은혜 (6장)", body:"여리고 함락은 예배적 전쟁이다: 6일 동안의 행진, 일곱 제사장의 나팔, 침묵의 순종. חֵרֶם(헤렘) 신학은 Collins가 완화하기를 거부하는 심각한 윤리 문제를 제기한다: 텍스트는 무엇이 행해졌는지 묘사하지, 이식 가능한 규범을 규정하지 않는다. 이 배경 앞에서 라합의 서사(2장)가 구조적으로 빛난다: 가나안 여인이 여호와의 주권에 대해 어떤 이스라엘 목소리보다 더 나은 고백을 한다(2:9–11). 그녀의 붉은 줄은 유월절 피를 메아리친다. 마태복음 1:5에서 그녀가 메시아 계보에 통합되는 것은 텍스트 자체가 언약 포함의 범위에 대해 하는 발언이다." },
+        { title:"아간과 공동체 언약 파괴 (7–8장)", body:"아이 서사는 여리고의 어두운 거울이다. 아간이 헤렘 물건을 장막 아래 숨기자 이스라엘은 즉각 패배한다. 텍스트는 불편한 질문을 강요한다: 한 사람의 죄가 어떻게 공동체 전체의 언약 지위를 손상시키는가? 답은 공간적이다 — 헤렘 물건은 언약 공간에 공존할 수 없다. 윤리 문제는 미해결 상태다: 아간의 가족도 함께 죽임 당하며(7:24), 이는 신명기 24:16과 긴장을 이룬다. 여호수아 8장은 순종이 군사적 창의성을 다시 열어준다는 것을 보여 준다: 매복 전술이 성공한다. 불순종이 가능성을 닫고, 언약 재진입이 그것을 다시 연다." },
+        { title:"나할라 신학 — 정복이 아닌 기업 (13–21장)", body:"열세 장에 걸친 땅 분배는 행정 부록이 아니라 신학적 논증이다. 핵심 단어는 נַחֲלָה(나할라) — 상속된 몫, 언약 선물이다. 레위기 25:23이 틀을 제공한다: '땅은 다 내 것이라; 너희는 나그네요 동거자이다.' 제비뽑기에 의한 분배(18:6, 10)는 신적 배정을 의미한다. 레위 지파는 영토를 받지 않고 '여호와가 그들의 기업'(13:14)이 되며, 이스라엘 전역에 48개 성읍을 받아 토라 가르침이 이스라엘의 공간 몸 안에 내재되게 한다. 여섯 도피성(20장)은 언약 정의를 제도화한다." },
+        { title:"제단 위기 — 근접을 위한 분리 (22장)", body:"동쪽 지파들이 귀향 후 제단을 쌓자(22:10) 서쪽 지파들은 이를 배교로 해석하고 전쟁을 준비한다. 대화를 통해 위기가 해소된다: 제단은 경쟁적 예배 장소가 아니라 기념 증거다. 구조적으로: 공간적 모호성(이 제단은 어디에 속하는가? WHERE)이 정체성(이들은 누구인가? WHO)을 위협했다. 해결책 — 전쟁 대신 대화, 가정 대신 명확화 — 은 올바른 문법을 보여 준다: 배제를 위한 분리가 아니라 근접을 위한 분리. Brueggemann은 이 에피소드를 책 전체의 축소판으로 읽는다." },
+        { title:"세겜 언약 — 도착은 완성이 아니다 (23–24장)", body:"책의 클라이맥스는 정복 집계가 아니라 세겜에서 여호수아가 던지는 질문이다: '오늘 너희가 섬길 자를 택하라'(24:15). 데라로부터 현재까지 이스라엘의 언약 역사 전체를 요약한 후, 여호수아는 땅 선물을 성취가 아닌 시험으로 자리잡는다. 그는 백성의 빠른 헌신에 반박한다: '너희는 여호와를 섬기지 못할 것이라; 그는 거룩하신 하나님이시다'(24:19). 이것은 비관론이 아니라 냉정함이다. 책은 미해결 긴장으로 끝난다: 이스라엘은 땅에 있고, 언약 질문은 열려 있다. Anderson: '여호수아는 땅을 주지만, 오직 언약 신실함만이 그것을 지킬 수 있다.'" }
+      ],
       triad:{ where:"이스라엘은 광야에서 기업으로 주어진 땅으로 이동한다.", who:"이스라엘은 정착된 기업 안에서 시험받는 언약 백성이 된다.", what:"이스라엘은 선물로 주어진 땅 안에서 받고, 기억하고, 분배하고, 순종하도록 부름받는다." },
       themes:["약속 성취","언약적 기업으로서의 땅","기억과 정체성","순종과 승리","분배, 정의, 질서 있는 거주","언약 갱신과 결단"],
       scholars:{ Collins:"여호수아는 역사 기억을 보존하지만 중립적 보고가 아니라 신학적 서사로 제시한다.", Childs:"여호수아는 성경 전체 안에서 성취와 경고의 기능을 수행한다.", Anderson:"여호수아는 신명기적 축복이 역사 안에서 크게 구현된 사례다.", Brueggemann:"구조 자체가 신학이다: 선물, 배열, 언약적 응답.", Coogan:"역사적·문학적 입문 틀을 제공한다." },
@@ -1174,7 +1346,16 @@ const books = {
       overview:`Judges is the dark sequel to Joshua. Israel remains in the land physically, yet covenant life collapses. The book is not a celebration of heroic leaders, but a narrative of disintegration. It shows that external settlement does not guarantee faithful identity.`,
       literary:{ author:"Traditional: Samuel. Modern scholarly view: later Deuteronomistic compilation and shaping.", date:"Events reflect pre-monarchic Israel; final literary formation likely later.", historical:"Era between conquest/settlement and monarchy.", chapters:"21 chapters", verses:"618 verses", structure:"1:1–3:6 introduction; 3:7–16:31 judge cycles; 17–21 epilogue", genre:"Former Prophets / theological history", canonical:"Second book of the Former Prophets" },
       structure:["Judges 1:1–3:6: Introduction and theological frame","Judges 3:7–16:31: Cycles of judges","Judges 17–21: Religious and social breakdown"],
-      manuscript:[{ title:"Introduction", body:"Judges narrates the collapse of covenant life within the land itself. The book is not interested in celebrating charismatic figures, but in exposing how deeply disordered Israel becomes." },{ title:"Cycle and Intensification", body:"The recurring pattern of sin, oppression, cry, deliverance, and relapse is not static repetition. It becomes morally darker with each turn. The point is not merely recurrence, but deterioration." },{ title:"Flawed Deliverers", body:"Deborah, Gideon, Jephthah, and Samson all reveal something of divine rescue and human instability. Deliverance does not automatically equal mature covenantal leadership." },{ title:"No King Refrain", body:"The repeated refrain that everyone did what was right in their own eyes is both social description and theological judgment. The land is occupied, but covenantal coherence has collapsed." }],
+      manuscript:[
+        { title:"Opening Frame — The Collapse of the Land", body:"Joshua ended with Israel's covenant commitment at Shechem (Josh 24:31). Judges opens with the same generation dying and the next generation not knowing YHWH (2:10). The structural transition is not accidental: it exposes the fragility of covenant inheritance across generations. The Deuteronomistic frame (1:1–3:6) introduces the theological logic before the narratives begin: Israel will be tested by remaining nations; each cycle of apostasy deepens the disorder. Anderson: 'Judges is the negative historical embodiment of Deuteronomic warning.'" },
+        { title:"The Five-Stage Cycle — Deterioration, Not Repetition", body:"The recurring pattern (sin → oppression → cry → deliverance → relapse) is not static repetition but a spiral downward. Each cycle is morally darker: the deliverers become more ambiguous, the oppression more severe, the relapse more pronounced. Brueggemann insists: 'Its literary structure is the argument — deterioration is structural, not incidental.' The cycle is not a teaching device about human fickleness in general; it is the specific anatomy of covenantal amnesia — 'they did not know YHWH' (2:10)." },
+        { title:"Deborah and Barak — Power, Gender, and Shame Transfer (4–5)", body:"Deborah is the only female judge and prophet in the book; she administers justice under a palm tree while Barak commands the army. When Barak refuses to go without her (4:8), the honor transfer is explicit: 'The road you are taking will not lead to your glory, for YHWH will sell Sisera into the hand of a woman' (4:9). The woman is not Deborah but Jael — a Kenite, outside the covenant community — who drives a tent peg through Sisera's temple. The victory is complete; the glory goes to the margins. Deborah's song (ch. 5) is one of the oldest Hebrew texts, encoding the event as communal liturgy." },
+        { title:"Gideon's Arc — From Reluctance to Ephod (6–8)", body:"Gideon begins as the most reluctant judge: threshing wheat in a winepress to hide from Midian, challenging the angel's greeting with theological protest (6:13: 'If YHWH is with us, why has all this happened?'). After victory he refuses the kingship (8:23: 'YHWH shall rule over you') — a theologically orthodox moment. But then he makes an ephod from battle plunder and places it in Ophrah, where 'all Israel prostituted themselves to it' (8:27). The structural irony is precise: Gideon's greatest theological statement (no human king) is immediately followed by his greatest structural failure (idol worship). Success without covenant accountability produces its own apostasy." },
+        { title:"Jephthah's Vow — The Unnamed Daughter (11)", body:"Jephthah, son of a prostitute, rises to judge Israel through social exclusion and military necessity. His vow before battle — 'whatever comes through my door first, I will offer as a burnt offering' (11:31) — is theologically reckless. His daughter comes out first. The text narrates the fulfillment with devastating restraint; it does not editorialize. She asks only for two months to 'bewail her virginity' on the mountains with her companions. An annual mourning ritual persists in Israel (11:40). Collins refuses to sanitize: this is a text that names the cost of rash vows within disordered covenant space. The unnamed daughter becomes the Margin Voice of the entire Jephthah section." },
+        { title:"Samson — Nazirite Undone (13–16)", body:"Samson is set apart from birth (13:5: 'a nazirite to God from the matrix'). His entire narrative is the systematic unraveling of that consecration: he touches the carcass of a lion (honey from the dead), eats and drinks at a Philistine feast, marries outside the covenant, visits a prostitute. Each episode violates nazirite boundary. Even the famous riddle ('out of the eater, something to eat; out of the strong, something sweet') encodes impurity at the center of the story. Yet YHWH uses Samson despite and through his failures. Childs: 'The late judge narratives expose the seriousness of Israel's theological breakdown.' Samson kills more Philistines in his death than in his life — a pattern the book treats without resolution." },
+        { title:"The Epilogue — Worst Reserved for Last (17–21)", body:"The two epilogue narratives (Micah's idol, 17–18; the Levite's concubine, 19–21) are placed after the judge cycles deliberately. They contain no judge; there is no deliverer. Micah establishes his own shrine with a hired Levite (18:20); the tribe of Dan steals the idol and the priest. The Gibeah narrative (19–21) features the gang rape and murder of the Levite's concubine — an event so shocking that Israel responds with civil war. The final verse: 'In those days there was no king in Israel; everyone did what was right in their own eyes' (21:25). Brueggemann: this is not a propaganda piece for monarchy — it is an anatomy of Matrix Space collapse when covenant fails to structure common life." },
+        { title:"Theological Verdict — Structural Arrangement Names the Problem", body:"Judges does not primarily expose individual moral failure; it exposes structural arrangement failure. The question is not 'why did Gideon sin?' but 'what structural conditions produce ephod-apostasy after victory?' The answer: absence of intergenerational covenant transmission (2:10), incomplete spatial separation from Canaanite practice (1:21–36), and leadership models that deliver without forming. The BĀDAL principle (separation-for-proximity) was never institutionalized after Joshua. Israel occupied the land without maintaining the holiness-boundary that alone could generate sustained covenant life. Webb: the book's pessimism is architecturally precise." }
+      ],
       triad:{ where:"Israel remains physically in the land, but becomes relationally dislocated before God.", who:"Israel becomes fragmented, unstable, morally incoherent, and self-directed.", what:"Israel abandons covenant vocation and replaces it with reactive survival, syncretism, and self-rule." },
       themes:["The sin-deliverance cycle","Downward moral intensification","Flawed leadership","Religious and social breakdown","The kingship question","The collapse of covenant coherence"],
       scholars:{ Collins:"Judges reflects pre-monarchic instability while complicating any simplistic hope that monarchy itself will solve everything.", Childs:"The late judge narratives expose the seriousness of Israel's theological breakdown.", Anderson:"Judges is the negative historical embodiment of Deuteronomic warning.", Brueggemann:"Its literary structure is the argument: deterioration is structural, not incidental.", "Barry Webb":"Especially strong for literary and theological interpretation of the book." },
@@ -1189,7 +1370,16 @@ const books = {
       overview:`사사기는 여호수아의 어두운 후속편이다. 이스라엘은 물리적으로는 땅 안에 있지만 언약적 삶은 붕괴한다.`,
       literary:{ author:"전통적: 사무엘. 현대 학계: 후기 신명기계 편집과 형성.", date:"사건은 왕정 이전 시대를 반영하나, 최종 문학 형성은 그 이후로 보는 견해가 많음.", historical:"정복 / 정착 이후와 왕정 사이의 시대.", chapters:"21장", verses:"618절", structure:"1:1–3:6 서론; 3:7–16:31 사사 순환; 17–21 에필로그", genre:"전기 예언서 / 신학적 역사", canonical:"전기 예언서의 두 번째 책" },
       structure:["사사기 1:1–3:6: 서론과 신학적 틀","사사기 3:7–16:31: 사사들의 순환","사사기 17–21장: 종교적·사회적 붕괴"],
-      manuscript:[{ title:"서론", body:"사사기는 땅 안에서 언약적 삶이 무너지는 과정을 서술한다." },{ title:"순환과 심화", body:"죄, 압제, 부르짖음, 구원, 재타락의 반복은 단순한 순환이 아니다. 매 반복마다 상황은 더 어두워진다." },{ title:"결함 있는 구원자들", body:"드보라, 기드온, 입다, 삼손은 하나님의 구원을 어느 정도 드러내지만 동시에 인간 지도력의 불안정을 드러낸다." },{ title:"왕이 없으므로", body:"'각기 자기 소견에 옳은 대로'라는 반복은 사회 묘사이면서 신학적 심판이다." }],
+      manuscript:[
+        { title:"오프닝 프레임 — 땅 안에서의 붕괴", body:"여호수아는 세겜 언약으로 끝났다(수 24:31). 사사기는 그 세대가 죽고 다음 세대가 '여호와를 알지 못하며'(2:10)로 시작한다. 이 구조적 전환은 우연이 아니다: 언약 유산이 세대 간에 얼마나 취약한지를 노출한다. 신명기계 서론(1:1–3:6)은 서사들이 시작되기 전에 신학적 논리를 제시한다: 이스라엘은 남겨진 민족들에 의해 시험받을 것이며, 배교의 매 순환마다 무질서는 더 깊어진다. Anderson: '사사기는 신명기 신학 경고의 부정적 역사적 예증이다.'" },
+        { title:"5단계 순환 — 반복이 아닌 악화", body:"반복 패턴(죄 → 압제 → 부르짖음 → 구원 → 재타락)은 단순한 반복이 아니라 하향 나선이다. 매 순환마다 도덕적으로 더 어두워진다: 사사들은 더 모호해지고, 압제는 더 심해지며, 재타락은 더 심각해진다. Brueggemann: '그 문학 구조가 곧 논증이다 — 악화는 우발적이 아니라 구조적이다.' 이 순환은 일반적 인간 변덕에 관한 교훈 장치가 아니라 언약적 망각의 해부다 — '여호와를 알지 못하며'(2:10)." },
+        { title:"드보라와 바락 — 권력, 성별, 수치 이전 (4–5장)", body:"드보라는 책에서 유일한 여성 사사이자 여선지자다. 바락이 그녀 없이 가기를 거부하자(4:8) 명예 이전이 명시된다: '당신이 가는 길에서 영광은 네게 돌아오지 않을 것이다. 여호와께서 시스라를 여자의 손에 넘기실 것이다'(4:9). 그 여자는 드보라가 아니라 야엘 — 겐 족속, 언약 공동체 밖 — 로서 시스라의 관자놀이에 장막 말뚝을 박는다. 승리는 완전하고 영광은 주변부로 간다. 드보라의 노래(5장)는 히브리 성경에서 가장 오래된 텍스트 중 하나로, 이 사건을 공동체 예전으로 인코딩한다." },
+        { title:"기드온의 호 — 소심함에서 에봇까지 (6–8장)", body:"기드온은 가장 주저하는 사사로 시작한다: 미디안을 피해 포도주 틀에서 밀을 타작하며 천사의 인사에 신학적 항의로 대응한다(6:13: '여호와가 우리와 함께 계시면 어찌 이런 일이 일어났습니까?'). 승리 후 왕권을 거부하는 그의 말은 신학적으로 정통이다(8:23: '여호와께서 너희를 다스리시리라'). 그런 다음 그는 전리품으로 에봇을 만들어 오브라에 두고, '온 이스라엘이 그것을 음란하게 섬겼다'(8:27). 구조적 아이러니가 정확하다: 기드온의 최대 신학적 발언(인간 왕 불필요)이 즉각 그의 최대 구조적 실패(우상 숭배)로 이어진다." },
+        { title:"입다의 서원 — 이름 없는 딸 (11장)", body:"기생의 아들 입다는 사회적 배제를 통해 이스라엘의 사사가 된다. 전투 전 서원 — '어떤 것이든 내 문을 처음 나오는 것을 번제로 드리겠다'(11:31) — 은 신학적으로 무모하다. 그의 딸이 먼저 나온다. 텍스트는 실행을 잔인한 절제로 서술하며 논평하지 않는다. 딸은 단지 두 달 동안 동무들과 산에서 '자신의 처녀됨을 슬퍼할' 시간을 청한다. 이스라엘에 연례 애도 의식이 이어진다(11:40). Collins는 완화를 거부한다: 이것은 무질서한 언약 공간 안에서 무모한 서원의 대가를 명명하는 텍스트다." },
+        { title:"삼손 — 나실인 해체 (13–16장)", body:"삼손은 출생 때부터 구별된다(13:5: '모태에서부터 하나님의 나실인'). 그의 서사 전체는 그 봉헌의 체계적 해체다: 사자 사체 만지기(죽은 것에서 꿀), 블레셋 잔치에서 먹고 마시기, 언약 밖 결혼, 기생 방문. 매 에피소드가 나실인 경계를 위반한다. 유명한 수수께끼('먹는 자에게서 먹는 것이, 강한 자에게서 단 것이')조차 이야기 중심에 부정함을 인코딩한다. 그럼에도 여호와는 삼손을 통해 역사하신다. Childs: '후기 사사 서사들은 이스라엘 신학적 붕괴의 심각성을 노출한다.'" },
+        { title:"에필로그 — 최악은 마지막에 (17–21장)", body:"두 에필로그 서사(미가의 우상 17–18장; 레위인의 첩 19–21장)는 사사 순환 이후 의도적으로 배치된다. 사사가 없고, 구원자가 없다. 미가는 고용된 레위인과 함께 자신만의 신당을 세우고(18:20) 단 지파가 우상과 제사장을 훔친다. 기브아 서사(19–21장)는 레위인 첩에 대한 집단 강간과 살인을 담고 있다 — 이스라엘이 내전으로 반응할 만큼 충격적인 사건. 마지막 구절: '그 때에 이스라엘에 왕이 없으므로 각기 자기의 소견에 옳은 대로 행하였더라'(21:25)." },
+        { title:"신학적 평결 — 구조적 배열이 문제를 명명한다", body:"사사기는 개인 도덕 실패를 주로 노출하는 것이 아니라 구조적 배열 실패를 노출한다. 질문은 '왜 기드온이 죄를 지었는가?'가 아니라 '어떤 구조적 조건이 승리 후 에봇 배교를 낳는가?'다. 답: 세대 간 언약 전수 부재(2:10), 가나안 관행으로부터의 불완전한 공간적 분리(1:21–36), 형성 없이 구원만 하는 지도력 모델. 여호수아 이후 בָּדַל 원칙(근접을 위한 분리)이 결코 제도화되지 않았다. 이스라엘은 땅을 점령했지만 지속적 언약 생활을 생성할 수 있는 거룩함 경계를 유지하지 못했다." }
+      ],
       triad:{ where:"이스라엘은 물리적으로는 땅에 머물지만 하나님 앞에서는 관계적으로 이탈한다.", who:"이스라엘은 분열되고, 불안정하며, 도덕적으로 해체되고, 자기 지향적인 공동체가 된다.", what:"이스라엘은 언약적 소명을 버리고 반응적 생존, 혼합주의, 자기 통치로 대체한다." },
       themes:["죄–구원 순환","점진적 도덕 하강","불완전한 지도력","종교적·사회적 붕괴","왕권의 질문","언약적 일관성의 붕괴"],
       scholars:{ Collins:"사사기는 왕정 이전의 불안정을 보여 주면서도 왕정이 모든 것을 해결할 것이라는 단순한 희망을 경계하게 한다.", Childs:"후반부 사사 이야기는 이스라엘의 신학적 붕괴의 심각성을 드러낸다.", Anderson:"사사기는 신명기적 경고의 부정적 역사 구현이다.", Brueggemann:"문학 구조 자체가 논증이다.", "Barry Webb":"이 책의 문학적·신학적 해석에 탁월하다." },
@@ -1206,7 +1396,16 @@ const books = {
       overview:`Samuel is the great transition book. It moves from tribal instability into monarchy, but refuses to romanticize either side. The central issue is not merely whether Israel should have a king, but what kind of rule can remain faithful under God.`,
       literary:{ author:"Traditional: Samuel, Gad, Nathan. Modern scholarly view: layered tradition shaped over time.", date:"Events belong to the rise of monarchy; final form likely later than the events themselves.", historical:"Transition from judges to monarchy.", chapters:"55 chapters (1 Samuel 31 + 2 Samuel 24)", verses:"1,506 verses", structure:"1 Sam 1–7 Samuel; 8–15 Saul; 16–31 David rises; 2 Sam 1–10 David established; 11–20 fracture; 21–24 appendix", genre:"Former Prophets / theological royal narrative", canonical:"Third major section in the Former Prophets sequence" },
       structure:["1 Samuel 1–7: Samuel's rise and the fading of the judges","1 Samuel 8–15: Request for a king and Saul's failure","1 Samuel 16 – 2 Samuel 10: David's rise and consolidation","2 Samuel 11–20: David's sin and royal fracture","2 Samuel 21–24: Concluding materials"],
-      manuscript:[{ title:"Introduction", body:"Samuel narrates the political and theological transition from judges to monarchy. Yet the text never treats monarchy as a simple solution. It remains morally and theologically contested from the beginning." },{ title:"The Request for a King", body:"Israel's request for a king reveals political desire, insecurity, and theological tension. The request becomes the field in which divine kingship and human rule are tested." },{ title:"Saul and David", body:"Saul's instability and David's rise are not merely contrasting personality studies. They are competing visions of kingship, obedience, responsiveness, and covenantal vocation." },{ title:"Davidic Covenant and Fracture", body:"2 Samuel 7 anchors the future in a royal promise, yet the later narrative shows that even the chosen king is not the final answer. Promise and fracture coexist." }],
+      manuscript:[
+        { title:"Opening Frame — Hannah's Prayer as Structural Key (1 Sam 1–2)", body:"The book of Samuel opens not with political history but with a barren woman praying in the tabernacle. Hannah's prayer (1 Sam 2:1–10) is the theological lens for everything that follows: 'The bows of the mighty are broken, but the weak are girded with strength... YHWH kills and makes alive; he brings down to Sheol and raises up' (2:4, 6). This is not a private devotional; it is a structural manifesto. The reversal logic — the weak raised, the strong brought low — will govern Samuel's anointing of David over Saul, Nathan's judgment of David, and ultimately the entire monarchy theology. Brueggemann calls Hannah's song the 'most politically dangerous text in the Hebrew Bible.'" },
+        { title:"The Transition Book — From Judges to Monarchy", body:"Samuel occupies the structural hinge between the judge period (decentralized, charismatic, no hereditary succession) and the monarchy (centralized, institutionalized, hereditary). Collins insists: 'Samuel-Saul-David is a single narrative arc, not two separate books.' The text never treats monarchy as a clean solution. 1 Samuel 8:7 is unambiguous: the request for a king is 'rejection of YHWH as king.' Yet 2 Samuel 7 presents YHWH establishing David's dynasty with unconditional promise. Both statements are in the canon. The tension is not resolved; it is held as the field in which Israel's political theology must be worked out." },
+        { title:"The King Demand — 'The Way of the King' (1 Sam 8)", body:"The request for a king (8:5: 'Give us a king to judge us like all the nations') triggers Samuel's warning about 'the way of the king' (8:10–18): military conscription, agricultural exploitation, taking daughters for perfume-making, taking the best of fields and vineyards, ultimately making Israel his slaves. This is not simply a critique of human kingship in general; it is a prophetic anatomy of state power when that power is not structured by covenant. Brueggemann: 'Samuel's warning is a specification of what unchecked political power does to people — it extracts and accumulates.' Yet YHWH says: 'Obey their voice' (8:22). The contradiction is the field." },
+        { title:"Saul's Two Disobediences — Structure of Rejection (1 Sam 13, 15)", body:"Saul's rejection occurs in two stages. In 1 Sam 13, he offers the burnt offering himself when Samuel delays — a pragmatic decision under military pressure. In 1 Sam 15, he preserves the Amalekite king Agag and the best livestock 'to sacrifice to YHWH' (15:15). Samuel's response is foundational for biblical theology: 'To obey is better than sacrifice; to listen better than the fat of rams' (15:22). The structural argument: Saul is not rejected for one dramatic sin but for a pattern of substituting ritual performance for obedient listening. The Hebrew שָׁמַע (shema) — to hear, to obey — appears throughout both chapters as the criterion Saul repeatedly fails." },
+        { title:"David's Rise — The Abigail Episode as Counter-King (1 Sam 25)", body:"The Abigail episode (1 Sam 25) is a microcosm of Davidic kingship at its best. Nabal (whose name means 'fool') refuses to provision David's men. Abigail intercepts David, who is riding out in murderous anger, and speaks the most theologically dense speech in the book: 'YHWH will certainly make my lord a sure house... the lives of your enemies he will sling out as from the hollow of a sling' (25:28–29). She speaks prophetically; she acts wisely; she prevents David from bloodguilt. Her speech persuades. Brueggemann reads Abigail as embodying the wisdom David himself does not yet have — she models the kind of leadership the Davidic covenant will require." },
+        { title:"The Davidic Covenant — Architectural Center (2 Sam 7)", body:"2 Samuel 7 is the theological center of the entire Deuteronomistic History. After David expresses his desire to build a temple, YHWH reverses the terms: 'Are you going to build me a house? I will build you a house' (7:5, 11). The promise is unconditional in a way Sinai was not: 'Your house and your kingdom shall be established forever before me; your throne shall be established forever' (7:16). Collins notes this creates a theological problem: the Sinai covenant was conditional on obedience; the Davidic covenant appears unconditional. The tension between these two covenantal logics (conditional/unconditional) is never resolved in Samuel. It becomes the generative problem for all subsequent prophetic theology." },
+        { title:"David's Sin and Nathan's Parable (2 Sam 11–12)", body:"2 Samuel 11 begins: 'In the spring of the year, when kings go out to battle, David sent Joab...and David remained in Jerusalem' (11:1). The WHERE displacement is total: David is not WHERE kings should be. The Bathsheba-Uriah sequence is narrated with devastating conciseness — seven rapid clauses, three in Hebrew verse, to describe an adultery and arranged murder. Nathan's parable (12:1–7) produces the most famous verdict in wisdom literature: 'You are the man' (12:7). The sin is not merely personal; it is structural. Power without covenant accountability becomes Extractive — David does to Uriah what Samuel warned 'the way of the king' would do to Israel. The rest of 2 Samuel narrates the covenant fracture that follows." },
+        { title:"Promise and Fracture — The Book's Unresolved Tension", body:"Samuel holds two things together without reconciling them: YHWH's unconditional promise to David (2 Sam 7) and the cascading consequence of David's sin (2 Sam 11–20: Amnon, Tamar, Absalom, Sheba's rebellion). The appendix (2 Sam 21–24) contains David's great psalm ('YHWH is my rock and my fortress,' 22:2–3) alongside the horrifying story of the seven sons of Saul handed over to the Gibeonites (21:1–14). This is not editorial carelessness; it is the book's final argument: the royal promise is real, and human royalty is radically insufficient. The monarchy needed is not human monarchy at its best; it is something the human monarchy itself points beyond." }
+      ],
       triad:{ where:"Israel moves from decentralized tribal instability into centralized monarchy.", who:"Israel becomes a people renegotiating identity under divine kingship and human kingship.", what:"Israel must discern what faithful rule looks like under God rather than merely seeking political order." },
       themes:["The return of prophetic speech","The ambiguity of monarchy","Saul and David contrasted","The Davidic covenant","Royal failure and covenant promise","Institution versus obedience"],
       scholars:{ Collins:"Samuel preserves layered traditions while sustaining a coherent theological tension around kingship.", Childs:"The Davidic covenant becomes a canonical hinge for later scriptural hope.", Anderson:"The book stages the shift from older leadership forms to kingship within covenant logic.", Brueggemann:"The monarchy question is fundamentally theological, not merely political.", McCarter:"Especially strong on text-critical and narrative detail in Samuel." },
@@ -1221,7 +1420,16 @@ const books = {
       overview:`사무엘은 위대한 전환의 책이다. 부족적 불안정에서 왕정으로 이동하지만 어느 한쪽도 낭만화하지 않는다.`,
       literary:{ author:"전통적: 사무엘, 갓, 나단. 현대 학계: 다층 전승이 후기 형태로 형성됨.", date:"사건은 왕정의 시작에 속하나 최종 본문은 그 이후에 형성된 것으로 봄.", historical:"사사 시대에서 왕정으로의 전환.", chapters:"55장 (사무엘상 31 + 사무엘하 24)", verses:"1,506절", structure:"삼상 1–7 사무엘; 8–15 사울; 16–31 다윗 부상; 삼하 1–10 다윗 확립; 11–20 균열; 21–24 부록", genre:"전기 예언서 / 신학적 왕권 서사", canonical:"전기 예언서 흐름의 세 번째 주요 단위" },
       structure:["사무엘상 1–7장: 사무엘의 부상과 사사 시대의 퇴장","사무엘상 8–15장: 왕 요청과 사울의 실패","사무엘상 16장 – 사무엘하 10장: 다윗의 부상과 확립","사무엘하 11–20장: 다윗의 죄와 왕권의 균열","사무엘하 21–24장: 결론부"],
-      manuscript:[{ title:"서론", body:"사무엘은 사사 시대에서 왕정으로의 정치적·신학적 전환을 서술한다." },{ title:"왕 요청", body:"왕 요청은 정치적 욕망, 불안, 신학적 긴장을 드러낸다." },{ title:"사울과 다윗", body:"사울의 불안정성과 다윗의 부상은 단순한 성격 비교가 아니다." },{ title:"다윗 언약과 균열", body:"사무엘하 7장은 왕권 신학과 미래 소망의 중심이지만, 이후 서사는 선택된 왕조조차 최종 답이 아님을 드러낸다." }],
+      manuscript:[
+        { title:"오프닝 프레임 — 구조적 열쇠로서의 한나의 기도 (삼상 1–2장)", body:"사무엘은 정치 역사가 아니라 성소에서 기도하는 불임 여성으로 시작한다. 한나의 기도(삼상 2:1–10)는 이후 모든 것을 위한 신학적 렌즈다: '용사의 활이 꺾였으나 약한 자는 힘으로 띠를 띠며... 여호와께서는 죽이기도 하시고 살리기도 하시며 음부에 내리게도 하시고 올리기도 하시도다'(2:4, 6). 이것은 개인 경건이 아니라 구조적 선언이다. 반전 논리 — 약한 자 들림, 강한 자 낮아짐 — 는 사울 위의 다윗 기름부음, 나단의 다윗 심판, 궁극적으로 왕권 신학 전체를 지배한다. Brueggemann은 한나의 노래를 '히브리 성경에서 정치적으로 가장 위험한 텍스트'라 부른다." },
+        { title:"전환의 책 — 사사에서 왕정으로", body:"사무엘은 사사 시대(분산, 카리스마적, 세습 없음)와 왕정(집중, 제도화, 세습) 사이의 구조적 경첩을 차지한다. Collins는 주장한다: '사무엘-사울-다윗은 두 권이 아니라 단일 서사 아크다.' 텍스트는 왕정을 깔끔한 해결책으로 결코 다루지 않는다. 삼상 8:7은 명확하다: 왕을 요청하는 것은 '여호와를 왕으로 거부하는 것'이다. 그러나 삼하 7장은 여호와가 다윗 왕조를 무조건적 약속으로 세우는 것을 제시한다. 두 진술 모두 정경 안에 있다. 긴장은 해소되지 않는다; 그것은 이스라엘의 정치 신학이 전개되어야 할 장으로 유지된다." },
+        { title:"왕 요청 — '왕의 방식' (삼상 8장)", body:"왕 요청(8:5: '열방과 같이 우리에게 왕을 세워 우리를 다스리게 하소서')은 사무엘이 '왕의 방식'(8:10–18)에 대해 경고하게 만든다: 군사 징발, 농업 착취, 딸들을 향수 제조에 취함, 가장 좋은 밭과 포도원 취함, 궁극적으로 이스라엘을 노예로 삼기. 이것은 일반적 인간 왕권 비판이 아니라 언약으로 구조화되지 않을 때 국가 권력이 사람들에게 하는 것에 대한 예언자적 해부다. Brueggemann: '사무엘의 경고는 무제한적 정치 권력이 사람들에게 하는 것의 명세서다.' 그러나 여호와는 말씀하신다: '그들의 말을 들으라'(8:22)." },
+        { title:"사울의 두 불순종 — 거부의 구조 (삼상 13, 15장)", body:"사울의 거부는 두 단계로 일어난다. 삼상 13장에서 그는 사무엘이 지체하자 군사적 압박 아래 자신이 번제를 드린다. 삼상 15장에서 그는 아말렉 왕 아각과 최선의 가축을 '여호와께 제사하려고'(15:15) 보존한다. 사무엘의 응답은 성경 신학의 기초다: '순종이 제사보다 낫고 듣는 것이 숫양의 기름보다 낫다'(15:22). 구조적 논증: 사울은 하나의 극적 죄가 아니라 순종적 듣기 대신 제의 수행을 대체하는 패턴으로 거부된다. 히브리어 שָׁמַע(샤마) — 듣다, 순종하다 — 가 두 장에 걸쳐 사울이 반복적으로 실패하는 기준으로 등장한다." },
+        { title:"다윗의 부상 — 아비가일 에피소드 (삼상 25장)", body:"아비가일 에피소드(삼상 25장)는 다윗 왕권의 최선을 보여주는 미시 우주다. 나발(이름의 뜻: '어리석은 자')이 다윗의 부하들을 위한 양식 제공을 거부한다. 아비가일이 살인적 분노로 출발하는 다윗을 가로막고 책에서 가장 신학적으로 밀도 있는 연설을 한다: '여호와께서 내 주를 위하여 반드시 견고한 집을 세우실 것이라... 내 주의 원수들의 생명은 물매 구멍에서 돌을 던짐 같이 하실 것이라'(25:28–29). 그녀는 예언자적으로 말하고 지혜롭게 행동하며 다윗이 피를 흘리는 것을 막는다. Brueggemann: 아비가일은 다윗 자신이 아직 갖지 못한 지혜를 구현한다." },
+        { title:"다윗 언약 — 구조적 중심 (삼하 7장)", body:"사무엘하 7장은 신명기계 역사서 전체의 신학적 중심이다. 다윗이 성전 건축 소원을 표현하자 여호와는 조건들을 뒤집는다: '네가 나를 위하여 집을 건축하겠느냐? 내가 너를 위하여 집을 세우겠다'(7:5, 11). 약속은 시나이가 그렇지 않았던 방식으로 무조건적이다: '네 집과 네 나라가 내 앞에서 영원히 보전되고 네 왕위가 영원히 견고하리라'(7:16). Collins: 이것은 신학적 문제를 만든다 — 시나이 언약은 순종에 조건부였고, 다윗 언약은 무조건적으로 보인다. 이 두 언약 논리(조건부/무조건부)의 긴장은 사무엘에서 해소되지 않는다." },
+        { title:"다윗의 죄와 나단의 비유 (삼하 11–12장)", body:"사무엘하 11장은 시작한다: '왕들이 출전할 때가 되어 봄에 요압이 나아갔으나... 다윗은 예루살렘에 머물러 있더라'(11:1). WHERE 이탈이 전면적이다: 다윗은 왕들이 있어야 할 WHERE에 없다. 밧세바-우리야 연속은 파괴적 간결함으로 서술된다. 나단의 비유(12:1–7)는 지혜 문학에서 가장 유명한 판결을 낳는다: '당신이 그 사람이라'(12:7). 죄는 단순히 개인적인 것이 아니라 구조적이다. 언약적 책임 없는 권력은 착취적이 된다 — 다윗이 우리야에게 한 것은 사무엘이 '왕의 방식'이 이스라엘에게 할 것이라고 경고한 것과 같다." },
+        { title:"약속과 균열 — 책의 미해결 긴장", body:"사무엘은 두 가지를 화해시키지 않고 함께 붙든다: 여호와의 다윗에 대한 무조건적 약속(삼하 7장)과 다윗의 죄의 연쇄적 결과(삼하 11–20장: 암논, 다말, 압살롬, 세바의 반란). 부록(삼하 21–24장)은 다윗의 위대한 시편('여호와는 나의 반석이시며,' 22:2–3)과 함께 사울의 일곱 아들을 기브온 사람들에게 넘기는 섬뜩한 이야기(21:1–14)를 담고 있다. 이것은 편집 부주의가 아니라 책의 최종 논증이다: 왕권 약속은 실재하고, 인간 왕권은 근본적으로 불충분하다. 필요한 왕권은 최선의 인간 왕권이 아니라 인간 왕권 자체가 가리키는 그 너머다." }
+      ],
       triad:{ where:"이스라엘은 분산된 부족적 불안정에서 중앙집권적 왕정으로 이동한다.", who:"이스라엘은 하나님의 왕권과 인간 왕권 사이에서 정체성을 재협상하는 백성이 된다.", what:"이스라엘은 단지 정치 질서를 얻는 것이 아니라 하나님 아래서 신실한 통치가 무엇인지 분별해야 한다." },
       themes:["예언적 말씀의 회복","왕정의 양가성","사울과 다윗의 대조","다윗 언약","왕권의 실패와 언약의 약속","제도와 순종의 긴장"],
       scholars:{ Collins:"사무엘은 다층적 전승을 보존하면서도 왕권을 둘러싼 신학적 긴장을 일관되게 유지한다.", Childs:"다윗 언약은 이후 성경적 소망의 정경적 축이 된다.", Anderson:"이 책은 옛 지도력 형태에서 왕정으로의 이동을 언약 논리 안에서 전개한다.", Brueggemann:"왕정의 질문은 정치적이라기보다 근본적으로 신학적이다.", McCarter:"사무엘 본문과 서사 세부에 특히 강하다." },
@@ -1238,7 +1446,16 @@ const books = {
       overview:`Kings begins in magnificence and ends in catastrophe. It is a theological explanation of why the people lost land, temple, city, and monarchy. The book insists that sacred institutions cannot preserve covenant identity when lived vocation has become disordered.`,
       literary:{ author:"Traditional: Jeremiah. Modern scholarly view: Deuteronomistic historians/editors.", date:"Final form likely exilic or shortly after the exile.", historical:"From Solomon through the fall of Samaria and Jerusalem.", chapters:"47 chapters (1 Kings 22 + 2 Kings 25)", verses:"1,536 verses", structure:"1 Kgs 1–11 Solomon; 12–22 divided kingdom begins; 2 Kgs 1–17 northern collapse; 18–25 Judah and exile", genre:"Former Prophets / theological royal history", canonical:"Culminating monarchy and exile book in the Former Prophets" },
       structure:["1 Kings 1–11: Solomon, temple, and internal fracture","1 Kings 12 – 2 Kings 17: Divided kingdom and northern collapse","2 Kings 18–25: Judah's final years, failed reform, and exile"],
-      manuscript:[{ title:"Introduction", body:"Kings traces the movement from brilliance to collapse. It is not merely interested in dynastic sequence, but in the theological logic of loss." },{ title:"Solomon and Division", body:"Solomon's reign begins at a high point of wisdom and temple grandeur, yet his compromises already anticipate fracture. Division follows." },{ title:"Prophetic Contest and Structural Sin", body:"The prophetic material names, interrupts, and judges the political-religious order. Sin becomes communal and structural." },{ title:"Reform and Exile", body:"Even serious reform cannot easily reverse long-embedded distortion. The book ends in exile because wrong practice has made inhabitation unsustainable, even if a small residue of hope remains." }],
+      manuscript:[
+        { title:"Opening Frame — Why Did the Eternal Promise End in Exile?", body:"Kings begins with the Davidic covenant (2 Sam 7:16: 'Your throne shall be established forever') and ends with 586 BCE — Jerusalem burned, temple destroyed, Davidic king in Babylonian prison. The book's governing question is theological, not historical: how does an eternal promise produce exile? Brueggemann: 'One question — Why exile? One answer — repeated covenant unfaithfulness.' Collins: 'Kings uses the Deuteronomic standard (centralized worship, no idolatry) to evaluate every king.' Martin Noth identified Kings as the culminating volume of the Deuteronomistic History — the theological retrospective written to explain Babylon to survivors." },
+        { title:"Solomon's Three Deuteronomy 17 Violations", body:"Deuteronomy 17:16–17 restricts the king from three things: multiplying horses (especially from Egypt), multiplying wives, and multiplying gold/silver. Solomon violates all three with explicit numerical precision: 1 Kings 10:14 reports 666 talents of gold per year; 10:26 lists 1,400 chariots and 12,000 horses ('from Egypt and Kue'); 11:3 lists 700 wives and 300 concubines. These are not incidental biographical details — they are the structural diagnosis of Solomon's failure. His wisdom (1 Kgs 3–4) and temple-building (1 Kgs 5–8) are real; his covenant violations are equally real. The compression: unstructured accumulation cannot maintain covenant space, however brilliant the administrator." },
+        { title:"Kingdom Division — Structural Sin Made Institutional (1 Kgs 12)", body:"Rehoboam's response to the northern tribes' request for lighter taxation (12:14: 'My father disciplined you with whips; I will discipline you with scorpions') is one of the most consequential speech acts in the Hebrew Bible. Collins notes: it is the young counselors' advice against the elders' counsel — the rejection of formational wisdom in favor of power demonstration. Jeroboam's counter-establishment of golden calves at Bethel and Dan ('these are your gods who brought you up from Egypt,' 12:28) creates what the book will call 'the sin of Jeroboam' — a phrase that recurs twenty-one times as the diagnostic formula for every northern king. Institutional sin outlasts the individuals who established it." },
+        { title:"Elijah at Carmel — Prophetic Contest (1 Kgs 18)", body:"The Carmel confrontation (1 Kgs 18) is staged as a direct contest between YHWH and Baal under Ahab and Jezebel's patronage. Elijah's design is theatrical: 450 Baal prophets versus one prophet of YHWH. The Baal prophets perform all day (18:29: 'no voice; no one answered; no one paid attention'). Elijah drenches the altar three times — making the impossible fire more impossible — and prays a single brief prayer: 'Let it be known today that you are God in Israel and that I am your servant' (18:36). The fire falls. But the structural problem (Ahab, Jezebel, Baal worship at institutional level) is not solved by a miracle. The prophetic confrontation exposes, but cannot by itself restructure, embedded apostasy." },
+        { title:"Elijah at Horeb — The Still Small Voice (1 Kgs 19)", body:"After Carmel's victory Elijah flees to Beersheba and asks to die: 'It is enough; now, YHWH, take away my life' (19:4). The angel provides food twice — 'the journey is too great for you' (19:7) — and Elijah walks forty days to Horeb. There YHWH does not appear in the great wind (רוּחַ גְּדוֹלָה), the earthquake, or the fire. He speaks in the קוֹל דְּמָמָה דַקָּה — the sound of fine silence, the still small voice. Brueggemann reads Horeb as the re-encounter with the foundational theophany: Moses received Torah here; Elijah receives recommission. The structural lesson: prophetic ministry does not end at burnout; it is re-issued from the same mountain where it began." },
+        { title:"Northern Collapse — Theological Autopsy (2 Kgs 17)", body:"2 Kings 17 is the most extensive theological autopsy in the Hebrew Bible. After Assyria destroys Samaria (722 BCE), the text does not narrate military events but provides an extended explanation: 'This happened because the people of Israel sinned against YHWH... they feared other gods... they did not listen' (17:7–8, 12–14). The repetition is deliberate: ten reasons are given in seventeen verses. Collins: 'The Northern Kingdom's collapse is not a historical accident but the theological demonstration of what covenant violation produces.' The king list for the North is entirely negative — every single northern king 'walked in the way of Jeroboam.'" },
+        { title:"Josiah's Reform — Why It Could Not Stop the Exile (2 Kgs 22–23)", body:"Josiah's reform (2 Kgs 22–23) is the most comprehensive reform in the Hebrew Bible: Temple repairs reveal a lost Torah scroll; Josiah tears his garments; prophetess Huldah speaks YHWH's word; a Passover is celebrated unlike any since the judges (23:22). Yet the reform cannot reverse the exile. 2 Kings 23:26: 'Still YHWH did not turn from the burning of his great wrath, because of all the provocations with which Manasseh had provoked him.' Manasseh (55 years, 2 Kgs 21) represents what Brueggemann calls 'accumulated structural distortion' — sin so deeply embedded in institutional practice that individual reform, however sincere, cannot dismantle it. The question for formation: what does this mean for communities where structural distortion predates any current individual?" },
+        { title:"Jehoiachin Released — A Residue of Hope (2 Kgs 25:27–30)", body:"The final four verses of Kings are among the most debated in the Hebrew Bible. Jehoiachin, imprisoned in Babylon thirty-seven years, is released by Evil-Merodach in 562 BCE: 'He spoke kindly to him and gave him a seat above the seats of the kings who were with him in Babylon' (25:28). This is not restoration; the Davidic dynasty is not re-established. But it is a residue: the Davidic line survives. The covenant is not dead. Collins: 'Kings ends not with death but with a small opening — the Davidic promise is still in the world.' Childs: 'The canonical function of this ending is to refuse closure — it invites the reader into the question of what the promise means for a people who are not yet home.'" }
+      ],
       triad:{ where:"Israel moves from secure inheritance toward disinheritance and exile.", who:"Israel becomes a judged covenant people whose identity is exposed in infidelity.", what:"Israel fails persistently in worship, justice, covenant loyalty, and righteous kingship." },
       themes:["Deuteronomic evaluation of kings","Idolatry and worship distortion","Prophetic contestation","Structural sin","Limits of reform","Residual hope in Jehoiachin"],
       scholars:{ Collins:"Exile is interpreted as cumulative covenant infidelity rather than accidental political defeat.", Childs:"The ending remains open enough to sustain canonical hope.", Anderson:"Kings is the historical outworking of Deuteronomic warning.", Brueggemann:"Reform is real but cannot automatically reverse deep structural distortion.", "Cogan / Tadmor":"Indispensable for historical and redactional framing." },
@@ -1253,7 +1470,16 @@ const books = {
       overview:`열왕기는 장엄함으로 시작하여 파국으로 끝난다. 이 책은 왜 백성이 땅과 성전과 성읍과 왕권을 잃게 되었는지를 설명하는 신학적 해석이다.`,
       literary:{ author:"전통적: 예레미야. 현대 학계: 신명기계 역사가 / 편집자들.", date:"최종 형태는 포로기 혹은 그 직후로 보는 견해가 많음.", historical:"솔로몬 시대부터 사마리아와 예루살렘의 멸망까지.", chapters:"47장 (열왕기상 22 + 열왕기하 25)", verses:"1,536절", structure:"왕상 1–11 솔로몬; 12–22 분열 시작; 왕하 1–17 북왕국 붕괴; 18–25 유다와 포로", genre:"전기 예언서 / 신학적 왕권 역사", canonical:"전기 예언서에서 왕정과 포로를 집약하는 책" },
       structure:["열왕기상 1–11장: 솔로몬, 성전, 내적 균열","열왕기상 12장 – 열왕기하 17장: 분열 왕국과 북왕국 붕괴","열왕기하 18–25장: 유다의 마지막 시대, 실패한 개혁, 포로"],
-      manuscript:[{ title:"서론", body:"열왕기는 찬란함에서 붕괴로의 이동을 추적한다." },{ title:"솔로몬과 분열", body:"솔로몬의 통치는 지혜와 성전의 정점에서 시작하지만, 그의 타협은 이미 균열을 예고한다." },{ title:"예언자적 대항과 구조적 죄", body:"예언자 본문은 정치-종교 질서를 지적하고, 중단시키며, 심판한다." },{ title:"개혁과 포로", body:"진지한 개혁도 오랜 왜곡을 쉽게 되돌리지 못한다. 책은 포로로 끝나지만 작은 희망의 잔재를 남긴다." }],
+      manuscript:[
+        { title:"오프닝 프레임 — 영원한 약속이 어떻게 포로로 끝났는가?", body:"열왕기는 다윗 언약(삼하 7:16: '네 왕위가 영원히 견고하리라')으로 시작하여 586 BCE — 예루살렘 소각, 성전 파괴, 다윗 왕이 바빌론 감옥에 — 로 끝난다. 이 책의 지배적 질문은 역사적이 아니라 신학적이다: 영원한 약속이 어떻게 포로를 낳는가? Brueggemann: '하나의 질문 — 왜 포로인가? 하나의 답 — 반복된 언약 불충성.' Collins: '열왕기는 신명기적 기준(예배 중앙화, 우상숭배 금지)으로 모든 왕을 평가한다.' Martin Noth는 열왕기를 신명기계 역사서의 정점으로 확인했다." },
+        { title:"솔로몬의 신명기 17장 세 가지 위반", body:"신명기 17:16–17은 왕이 세 가지를 금한다: 말 증식(특히 이집트에서), 아내 증식, 금은 증식. 솔로몬은 세 가지 모두를 명시적 숫자로 위반한다: 왕상 10:14은 연간 666달란트 금을 보고하고; 10:26은 병거 1,400대와 말 12,000마리('이집트와 그에서')를 열거하며; 11:3은 700명 아내와 300명 첩을 열거한다. 이것들은 우발적 전기적 세부사항이 아니라 솔로몬의 실패에 대한 구조적 진단이다. 그의 지혜(왕상 3–4장)와 성전 건축(왕상 5–8장)은 실재한다; 그의 언약 위반도 마찬가지다. 제한 없는 축적은 언약 공간을 유지할 수 없다." },
+        { title:"왕국 분열 — 구조적 죄의 제도화 (왕상 12장)", body:"르호보암이 세금 경감 요청에 응한 방식(12:14: '내 아버지는 채찍으로 징계했지만 나는 전갈로 하겠다')은 히브리 성경에서 가장 결과적인 발화 행위 중 하나다. Collins: 장로들의 조언 대신 젊은 고문들의 말을 택하는 것 — 형성적 지혜 대신 권력 과시를 선택하는 것이다. 여로보암의 벧엘과 단에 금송아지 세우기('이것이 너희를 이집트에서 인도한 신들이다,' 12:28)는 책이 '여로보암의 죄'라 부르는 것을 만든다 — 모든 북왕국 왕에 대한 진단 공식으로 21번 반복되는 구절. 제도적 죄는 그것을 세운 개인들보다 오래 지속된다." },
+        { title:"갈멜 산의 엘리야 — 예언자적 대결 (왕상 18장)", body:"갈멜 대결(왕상 18장)은 아합과 이세벨의 후원 아래 여호와와 바알 사이의 직접 대결로 연출된다. 엘리야의 설계는 극적이다: 바알 선지자 450명 대 여호와의 선지자 한 명. 바알 선지자들은 온종일 수행한다(18:29: '아무 소리도 없고 응답하는 자도 없고 돌아보는 자도 없더라'). 엘리야는 제단에 물을 세 번 붓고 — 불가능한 불을 더 불가능하게 만들고 — 짧은 기도 하나를 드린다: '이스라엘에 하나님이 계심과 내가 주의 종임을 오늘 알게 하옵소서'(18:36). 불이 내린다. 그러나 구조적 문제(제도적 수준의 아합, 이세벨, 바알 숭배)는 기적으로 해결되지 않는다." },
+        { title:"호렙의 엘리야 — 세미한 소리 (왕상 19장)", body:"갈멜 승리 후 엘리야는 브엘세바로 도주하여 죽기를 구한다: '충분합니다; 지금 내 생명을 거두소서'(19:4). 천사가 두 번 음식을 제공하고 — '당신의 길이 너무 멀다'(19:7) — 엘리야는 사십 일을 걸어 호렙에 이른다. 거기서 여호와는 큰 바람(רוּחַ גְּדוֹלָה)도, 지진도, 불도 아닌 קוֹל דְּמָמָה דַקָּה — 세미한 소리 — 에 나타나신다. Brueggemann: 호렙은 근본적 신현(神現)과의 재만남이다. 모세가 여기서 토라를 받았고; 엘리야는 재파송을 받는다. 예언자적 사역은 탈진으로 끝나지 않는다; 그것이 시작된 같은 산에서 다시 발행된다." },
+        { title:"북왕국 붕괴 — 신학적 부검 (왕하 17장)", body:"열왕기하 17장은 히브리 성경에서 가장 광범위한 신학적 부검이다. 앗수르가 사마리아를 파괴한 후(722 BCE), 텍스트는 군사 사건이 아니라 확장된 설명을 제공한다: '이스라엘 자손이 여호와 그들의 하나님께 범죄하여... 다른 신들을 두려워하며... 듣지 아니하였다'(17:7–8, 12–14). 반복은 의도적이다: 17절 안에 10가지 이유가 제시된다. Collins: '북왕국의 붕괴는 역사적 우연이 아니라 언약 위반이 낳는 것의 신학적 증명이다.' 북왕국 왕 목록은 전부 부정적이다 — 모든 북왕국 왕이 '여로보암의 길로 행했다.'" },
+        { title:"요시야 개혁 — 왜 포로를 막지 못했는가 (왕하 22–23장)", body:"요시야의 개혁(왕하 22–23장)은 히브리 성경에서 가장 포괄적인 개혁이다: 성전 수리 중 잃어버린 토라 두루마리 발견; 요시야가 옷을 찢음; 여선지자 훌다가 여호와의 말씀을 선포함; 사사 시대 이후 어떤 것보다 위대한 유월절 거행(23:22). 그러나 개혁은 포로를 막을 수 없다. 왕하 23:26: '그럼에도 여호와께서 므낫세가 여호와를 격노하게 한 모든 일로 말미암아 그 맹렬한 진노를 돌이키지 아니하셨더라.' 므낫세(55년 통치, 왕하 21장)는 Brueggemann이 '누적된 구조적 왜곡'이라 부르는 것을 대표한다 — 제도적 관행에 너무 깊이 내재되어 개인 개혁이, 아무리 진실해도, 해체할 수 없는 죄." },
+        { title:"여호야긴 석방 — 희망의 잔재 (왕하 25:27–30)", body:"열왕기의 마지막 네 구절은 히브리 성경에서 가장 많이 논의되는 구절들 중 하나다. 37년간 바빌론에 투옥된 여호야긴이 562 BCE에 에윌므로닥에 의해 석방된다: '그에게 좋게 말하고 바빌론에 그와 함께 있는 왕들의 자리보다 그의 자리를 위에 놓고'(25:28). 이것은 회복이 아니다; 다윗 왕조는 재수립되지 않는다. 그러나 잔재가 있다: 다윗 가계가 살아남는다. 언약은 죽지 않았다. Collins: '열왕기는 죽음이 아니라 작은 개방으로 끝난다 — 다윗 약속은 여전히 세상에 있다.' Childs: '이 결말의 정경적 기능은 폐쇄를 거부하는 것이다.'" }
+      ],
       triad:{ where:"이스라엘은 안정된 기업에서 박탈과 포로로 이동한다.", who:"이스라엘은 불신실함 속에서 정체성이 드러나는 심판받는 언약 백성이 된다.", what:"이스라엘은 예배, 정의, 언약 충성, 의로운 왕권에서 지속적으로 실패한다." },
       themes:["신명기적 왕 평가","우상숭배와 예배 왜곡","예언자적 대항","구조적 죄","개혁의 한계","여호야긴 안에 남은 희망"],
       scholars:{ Collins:"포로는 우연한 정치 패배가 아니라 누적된 언약 불충성의 결과로 해석된다.", Childs:"결말은 정경적 희망을 유지할 만큼 열려 있다.", Anderson:"열왕기는 신명기적 경고의 역사적 실현이다.", Brueggemann:"개혁은 실제적이지만 깊은 구조적 왜곡을 자동으로 되돌릴 수는 없다.", "Cogan / Tadmor":"역사적·편집사적 틀에 필수적이다." },
@@ -1270,7 +1496,16 @@ const books = {
       overview:`Chronicles is not redundant history. It is restorative historiography. It retells much of the same past as Samuel and Kings, but for a different community and with a different purpose. Its central question is post-exilic identity: how can a shattered people become itself again?`,
       literary:{ author:"Traditional: Ezra. Modern scholarly view: the Chronicler.", date:"Often dated c. 400–300 BCE.", historical:"Post-exilic community looking back on Israel's past.", chapters:"65 chapters (1 Chronicles 29 + 2 Chronicles 36)", verses:"1,765 verses", structure:"1 Chr 1–9 genealogies; 10–29 David; 2 Chr 1–9 Solomon; 10–36 Judah and return horizon", genre:"Post-exilic theological historiography", canonical:"Concluding historical work in the Hebrew canon / Writings" },
       structure:["1 Chronicles 1–9: Genealogies","1 Chronicles 10–29: David","2 Chronicles 1–9: Solomon","2 Chronicles 10–36: Judah and the path toward return"],
-      manuscript:[{ title:"Introduction", body:"Chronicles retells Israel's past in order to form a post-exilic people. It is not redundant repetition, but restorative memory for communal identity." },{ title:"Genealogy and Identity", body:"The genealogies are not ornamental. They answer the question of who the people are after disruption. The past becomes a map of belonging." },{ title:"David, Solomon, and Temple", body:"The Chronicler re-presents the royal tradition with intensified emphasis on worship, temple, ordering, and communal coherence. This is theological curation for restoration." },{ title:"Hope after Collapse", body:"Chronicles does not deny the catastrophe of the past. It re-narrates that past so that the post-exilic community can imagine continuity, repentance, and renewed vocation." }],
+      manuscript:[
+        { title:"Opening Frame — Same History, Different Question", body:"Kings ends: 'Judah was carried away from its land' (2 Kgs 25:21). Chronicles ends: 'Whoever is among you of all his people — may YHWH his God be with him. Let him go up' (2 Chr 36:23). Same history; entirely different ending. The difference is not factual but perspectival: Kings asks 'Why did exile happen?' (prophetic retrospective, c. 560 BCE); Chronicles asks 'Who are we now, after exile?' (priestly reconstruction, c. 400–300 BCE). Collins: 'Chronicles is not redundant history; it is therapeutic re-narration for a community in identity crisis.' The Chronicler selects, omits, and re-sequences events not to deceive but to form." },
+        { title:"The Identity Crisis of the Post-Exilic Community", body:"By the time Chronicles was written, the post-exilic community had lost almost everything that structured identity: no independent state (Persian province), no Davidic king (governor rule), no glorious temple (the rebuilt temple was 'like nothing' by comparison, Ezra 3:12), no unified 'all Israel.' The question driving Chronicles is existential: 'Are we still the people of YHWH?' The Chronicler's answer is threefold: genealogically (you are connected to Adam, to Abraham, to all twelve tribes), liturgically (the temple and its worship define your center), covenantally (the Davidic promise was never revoked). Each of these answers is structurally embedded in the book's architecture." },
+        { title:"Nine Chapters of Genealogy — Who Are You After Disruption?", body:"1 Chronicles 1–9 is nine chapters of genealogical lists that most readers skip. The Chronicler does not skip them; they are the book's foundation. The genealogies begin with Adam (1:1) — connecting post-exilic Israel to the entire human story, not just the covenant narrowly defined. They move through Abraham to all twelve tribes, including the Northern Kingdom tribes the Chronicler does not otherwise narrate. The structural argument: even the disrupted, scattered, post-exilic community has an unbroken chain of identity. You cannot be genealogically erased. Brueggemann: 'The genealogies are political theology — a claim about who belongs to the community that exile cannot sever.'" },
+        { title:"The Chronicler's David — Temple Architect, Not Warrior", body:"In Samuel-Kings, David is the great warrior-king whose most defining moment is adultery and murder. In Chronicles, the Bathsheba-Uriah narrative disappears entirely. The Chronicler's David is focused almost exclusively on temple preparation: acquiring materials, organizing Levitical orders, composing psalms, transferring the ark. The question is not whether the Chronicler is 'whitewashing' David (he is), but why. The post-exilic community needs a founding figure for worship, not a warning example for royal ethics. Theologically: the Chronicler is doing canonical curation — selecting the David who serves the community's present formation need. This is hermeneutics as formation, not falsification." },
+        { title:"Immediate Retribution — Chronicles' Distinctive Theology", body:"Kings uses a cumulative, long-arc judgment theology: Manasseh's sin (2 Kgs 21) explains exile decades later. Chronicles uses immediate retribution: sin is followed promptly by punishment; repentance is followed promptly by restoration. This is most visible in Manasseh's narrative: in Kings (2 Kgs 21) he is purely evil with no repentance; in Chronicles (2 Chr 33:12–13) he repents in captivity and YHWH restores him. The Chronicler's theological need: to demonstrate that return (עלה, 'go up') is genuinely possible for those who repent now. The framework is: wrong structural arrangement → suffering → repentance → restoration. This is formation architecture, not naive optimism." },
+        { title:"Josiah's Reform in Chronicles vs. Kings — What the Chronicler Changes", body:"Both Kings and Chronicles narrate Josiah's reform, but with a crucial difference in sequence. In Kings (2 Kgs 22), the Torah scroll is discovered during temple repairs and triggers the reform. In Chronicles (2 Chr 34), Josiah begins seeking YHWH at age sixteen, begins reform at twenty, and the Torah scroll is discovered mid-reform at twenty-six. The Chronicler resequences the events to make personal piety precede institutional reform. The structural argument: genuine restoration begins with individual orientation (WHO before WHAT), not with accidental institutional discovery. This is the Chronicler's clearest statement about formation sequence — WHERE-WHO-WHAT is irreversible." },
+        { title:"The Temple as Matrix Space — Structural Center of Chronicles", body:"The temple in Chronicles is not merely a religious institution; it is the structural center of communal identity. 1 Chronicles 22–29 dedicates seven chapters to David's temple preparation before Solomon actually builds it. 2 Chronicles 1–9 devotes nine chapters to Solomon's temple construction and dedication. Solomon's dedication prayer (2 Chr 6–7) frames the temple as the space toward which all prayer is oriented — from exile, from battle, from any WHERE. The temple is the spatial anchor of the covenant. When 2 Chr 7:14 says 'if my people... humble themselves and pray and seek my face,' it is addressing the post-exilic community directly: the rebuilt, modest temple is still the Matrix Space where YHWH meets Israel." },
+        { title:"The Final Invitation — 'Let Him Go Up' (2 Chr 36:23)", body:"The final verse of Chronicles is unique in the Hebrew Bible: it is an open invitation. Cyrus of Persia is quoted: 'YHWH the God of heaven has given me all the kingdoms of the earth, and he has charged me to build him a house at Jerusalem. Whoever is among you of all his people — may YHWH his God be with him. Let him go up (עלה).' This is deliberately left incomplete — the Hebrew text ends mid-sentence in many manuscripts. The post-exilic community is being addressed across time: you are invited to ascend (עלה), to make the return journey, to rebuild. The Chronicler refuses to narrate the return; that story is still being written. The ending is formation architecture: it summons the reader into the unfinished story rather than providing closure." }
+      ],
       triad:{ where:"The community exists in fragile post-exilic reorientation and partial restoration.", who:"The community is being re-narrated as a worshiping people with covenantal continuity.", what:"The community is called to rebuild identity through genealogy, temple, liturgy, memory, and ordered worship." },
       themes:["Genealogy as identity","Temple centrality","David and Solomon recast","Selective memory for communal repair","Repentance and hope","Return as invitation"],
       scholars:{ Collins:"Chronicles provides post-exilic identity through memory, cult, and continuity.", Childs:"Its canonical role is to reopen possibility rather than merely repeat failure.", Anderson:"It reassembles the community around worship and memory.", Brueggemann:"The text repurposes the past as a resource for hope.", "Japhet / Williamson":"Essential for serious interpretation of Chronicler theology." },
@@ -1285,7 +1520,16 @@ const books = {
       overview:`역대기는 중복된 역사가 아니다. 이것은 회복적 역사 서술이다.`,
       literary:{ author:"전통적: 에스라. 현대 학계: '역대기 저자(Chronicler)'로 이해.", date:"대체로 기원전 400–300년경으로 봄.", historical:"포로 후 공동체가 이스라엘의 과거를 되돌아보는 상황.", chapters:"65장 (역대상 29 + 역대하 36)", verses:"1,765절", structure:"대상 1–9 족보; 10–29 다윗; 대하 1–9 솔로몬; 10–36 유다와 귀환 지평", genre:"포로 후 신학적 역사 서술", canonical:"히브리 성경 / 성문서의 마지막 역사적 작업" },
       structure:["역대상 1–9장: 족보","역대상 10–29장: 다윗","역대하 1–9장: 솔로몬","역대하 10–36장: 유다와 귀환으로 향하는 길"],
-      manuscript:[{ title:"서론", body:"역대기는 포로 후 공동체를 형성하기 위해 이스라엘의 과거를 다시 서술한다." },{ title:"족보와 정체성", body:"족보는 장식이 아니다. 그것은 단절 이후 공동체가 누구인지를 대답한다." },{ title:"다윗, 솔로몬, 성전", body:"역대기 저자는 왕권 전승을 예배, 성전, 질서, 공동체 일치에 더 강하게 연결하여 다시 제시한다." },{ title:"붕괴 이후의 희망", body:"역대기는 과거의 재난을 부정하지 않는다. 오히려 그 과거를 다시 서술하여 포로 후 공동체가 연속성, 회개, 새 소명을 상상할 수 있게 만든다." }],
+      manuscript:[
+        { title:"오프닝 프레임 — 같은 역사, 다른 질문", body:"열왕기는 끝난다: '유다가 그들의 땅에서 사로잡혀 갔더라'(왕하 25:21). 역대기는 끝난다: '이 모든 백성 중에 그의 하나님 여호와께서 함께 하시기를 원하는 자는 다 올라갈지어다'(대하 36:23). 같은 역사; 완전히 다른 결말. 차이는 사실적이 아니라 관점적이다: 열왕기는 '왜 포로가 일어났는가?'를 묻고(예언자적 소급, c. 560 BCE); 역대기는 '포로 이후 우리는 누구인가?'를 묻는다(제사장적 재건, c. 400–300 BCE). Collins: '역대기는 반복적 역사가 아니라 정체성 위기에 처한 공동체를 위한 치유적 재서술이다.'" },
+        { title:"포로 후 공동체의 정체성 위기", body:"역대기가 기록될 때 포로 후 공동체는 정체성을 구조화했던 거의 모든 것을 잃었다: 독립 국가 없음(페르시아 속국), 다윗 왕 없음(총독 통치), 화려한 성전 없음(재건 성전은 '아무것도 아닌 것'으로 비쳤다, 에 3:12), 통일된 '온 이스라엘' 없음. 역대기를 이끄는 질문은 실존적이다: '우리는 여전히 여호와의 백성인가?' 역대기 저자의 삼중 답변: 계보적으로(아담에서 아브라함에서 열두 지파까지 연결됨), 예전적으로(성전과 그 예배가 중심을 정의함), 언약적으로(다윗 약속은 결코 취소되지 않았음). 이 세 답변 각각이 책의 구조 안에 내재되어 있다." },
+        { title:"아홉 장의 족보 — 단절 이후 당신은 누구인가?", body:"역대상 1–9장은 대부분의 독자들이 건너뛰는 아홉 장의 족보 목록이다. 역대기 저자는 건너뛰지 않는다; 그것들이 책의 기초다. 족보는 아담(1:1)으로 시작한다 — 포로 후 이스라엘을 좁게 정의된 언약이 아닌 전체 인간 이야기와 연결한다. 아브라함을 거쳐 열두 지파 전체로 이어지며, 역대기 저자가 달리 서술하지 않는 북왕국 지파들을 포함한다. 구조적 논증: 혼란되고 흩어진 포로 후 공동체도 끊어지지 않은 정체성 사슬을 갖는다. 계보적으로 지워질 수 없다. Brueggemann: '족보는 정치 신학이다.'" },
+        { title:"역대기의 다윗 — 전사가 아닌 성전 건축가", body:"사무엘-열왕기에서 다윗은 위대한 전사 왕으로, 그의 가장 결정적 순간은 간통과 살인이다. 역대기에서 밧세바-우리야 서사는 완전히 사라진다. 역대기의 다윗은 거의 독점적으로 성전 준비에 집중한다: 재료 확보, 레위 질서 조직, 시편 작곡, 언약궤 이전. 역대기 저자가 다윗을 '미화'하고 있는지의 문제가 아니라(그렇다), 왜 그러는가의 문제다. 포로 후 공동체는 왕권 윤리를 위한 경고 예시가 아니라 예배를 위한 창립 인물이 필요하다. 신학적으로: 역대기 저자는 정경적 큐레이션을 수행하고 있다 — 공동체의 현재 형성 필요를 섬기는 다윗을 선택한다." },
+        { title:"즉각적 응보 — 역대기의 독특한 신학", body:"열왕기는 누적된 장기적 심판 신학을 사용한다: 므낫세의 죄(왕하 21장)가 수십 년 후 포로를 설명한다. 역대기는 즉각적 응보를 사용한다: 죄는 신속하게 형벌이 따르고; 회개는 신속하게 회복이 따른다. 이것은 므낫세 서사에서 가장 잘 드러난다: 열왕기(왕하 21장)에서 그는 회개 없이 순전히 악하고; 역대기(대하 33:12–13)에서 그는 포로 중에 회개하고 여호와가 그를 회복시킨다. 역대기 저자의 신학적 필요: 지금 회개하는 자들에게 귀환(עלה, '올라가다')이 진정으로 가능함을 증명하는 것이다. 구조: 잘못된 배열 → 고난 → 회개 → 회복." },
+        { title:"역대기 대 열왕기의 요시야 개혁 — 무엇이 달라졌는가", body:"열왕기와 역대기 모두 요시야 개혁을 서술하지만 순서에서 결정적 차이가 있다. 열왕기(왕하 22장)에서 성전 수리 중 토라 두루마리가 발견되어 개혁을 촉발한다. 역대기(대하 34장)에서 요시야는 16세에 여호와를 찾기 시작하고, 20세에 개혁을 시작하며, 26세에 개혁 중간에 토라 두루마리가 발견된다. 역대기 저자는 개인 경건이 제도 개혁보다 먼저 오도록 사건들을 재순서화한다. 구조적 논증: 진정한 회복은 개인 방향 설정(WHAT 이전의 WHO)으로 시작하지, 우발적 제도 발견으로 시작하지 않는다. 이것은 형성 순서에 대한 역대기 저자의 가장 명확한 진술이다." },
+        { title:"성전 — 매트릭스 공간으로서 (역대기의 구조적 중심)", body:"역대기에서 성전은 단순한 종교 기관이 아니라 공동체 정체성의 구조적 중심이다. 역대상 22–29장은 솔로몬이 실제로 짓기 전에 다윗의 성전 준비에 일곱 장을 할애한다. 역대하 1–9장은 솔로몬의 성전 건축과 봉헌에 아홉 장을 할애한다. 솔로몬의 봉헌 기도(대하 6–7장)는 성전을 모든 기도가 향하는 공간으로 틀짓는다 — 포로에서, 전투에서, 어떤 WHERE에서든. 대하 7:14이 '내 이름으로 일컫는 내 백성이 스스로 낮추고 기도하여 내 얼굴을 구하면'이라고 말할 때 포로 후 공동체를 직접 향하고 있다." },
+        { title:"최종 초대 — '올라갈지어다' (대하 36:23)", body:"역대기의 마지막 구절은 히브리 성경에서 독특하다: 열린 초대다. 페르시아 고레스가 인용된다: '하나님 여호와께서 천하 만국을 내게 주셨고 나에게 명령하여 유다 예루살렘에 성전을 건축하라 하셨나니 이 모든 백성 중에 그의 하나님 여호와께서 함께 하시기를 원하는 자는 다 올라갈지어다.' 이것은 의도적으로 미완성으로 남겨진다 — 히브리 텍스트는 많은 사본에서 문장 중간에 끝난다. 포로 후 공동체가 시간을 넘어 향해 있다: 올라가고(עלה), 귀환 여정을 시작하고, 재건하도록 초대된다. 역대기 저자는 귀환 서술을 거부한다; 그 이야기는 아직 쓰이고 있다. 이 결말은 형성 건축이다: 닫힘을 제공하는 대신 독자를 미완성 이야기로 부른다." }
+      ],
       triad:{ where:"공동체는 연약한 포로 후 재지향과 부분적 회복 속에 존재한다.", who:"공동체는 언약적 연속성을 지닌 예배하는 백성으로 다시 서술된다.", what:"공동체는 족보, 성전, 전례, 기억, 질서 있는 예배를 통해 정체성을 재건하도록 부름받는다." },
       themes:["정체성으로서의 족보","성전 중심성","다윗과 솔로몬의 재구성","공동체 수선을 위한 선택적 기억","회개와 희망","귀환으로의 초대"],
       scholars:{ Collins:"역대기는 기억, 제의, 연속성을 통해 포로 후 공동체의 정체성을 제공한다.", Childs:"이 책의 정경적 역할은 실패를 반복하는 것이 아니라 가능성을 다시 여는 데 있다.", Anderson:"공동체를 예배와 기억 중심으로 다시 모은다.", Brueggemann:"과거를 희망의 자원으로 재목적화한다.", "Japhet / Williamson":"역대기 신학의 진지한 해석에 필수적이다." },
@@ -1316,9 +1560,399 @@ const wholeQuiz = {
   ]
 };
 
+
+// ─── STRUCTURE DETAIL DATA ───
+const structureDetail = {
+  Joshua: {
+    en: {
+      sections: [
+        { ref:"1:1–18", label:"Commissioning", desc:"Joshua receives the divine mandate and Deuteronomic charge: 'Be strong and courageous.' The covenant Torah is the guide for conquest." },
+        { ref:"2:1–24", label:"Rahab — Grace Before Conquest", desc:"Two spies enter Jericho; Rahab hides them and confesses YHWH's supremacy. The scarlet thread prefigures covenant rescue." },
+        { ref:"3:1–5:12", label:"Jordan Crossing & Circumcision", desc:"A reconfigured exodus: ark precedes, waters stand, twelve memorial stones are set. Gilgal circumcision renews covenant identity." },
+        { ref:"5:13–12:24", label:"Conquest Campaigns", desc:"Liturgical warfare at Jericho; Achan's breach at Ai; southern and northern campaigns. All victory is framed as YHWH's act." },
+        { ref:"13:1–21:45", label:"Land Distribution (Nahalah)", desc:"Thirteen chapters of tribal allotments. Nahalah theology: land as covenant inheritance, not military possession. Levites receive cities; six refuge cities established." },
+        { ref:"22:1–34", label:"Eastern Tribes' Altar Crisis", desc:"The Jordan altar misunderstanding tests inter-tribal covenant solidarity. Resolution through dialogue prefigures the book's closing question." },
+        { ref:"23:1–24:33", label:"Shechem Covenant — Choose This Day", desc:"Joshua's farewell speeches press the covenant decision. 'Choose this day whom you will serve' (24:15). Arrival is not completion." }
+      ],
+      chiasm: {
+        label: "Chiastic Arch: Promise → Breach → Renewal",
+        lines: [
+          { a:"A", text:"Commissioning: Torah given for the land (1)" },
+          { a:"B", text:"Crossing: Threshold passage, identity re-formed (3–4)" },
+          { a:"C", text:"Jericho: Obedience → victory / Rahab included (6)" },
+          { a:"X", text:"ACHAN: Covenant breach, defeat, judgment (7)", center:true },
+          { a:"C′", text:"Ai: Obedience restored → victory (8)" },
+          { a:"B′", text:"Allotment: Covenant space arranged, tribes placed (13–21)" },
+          { a:"A′", text:"Shechem: Torah renewed — choose YHWH (24)" }
+        ]
+      }
+    },
+    ko: {
+      sections: [
+        { ref:"1:1–18", label:"위임", desc:"여호수아가 신적 명령과 신명기계 권고를 받는다: '강하고 담대하라.' 언약 토라가 정복의 지침이다." },
+        { ref:"2:1–24", label:"라합 — 정복 이전의 은혜", desc:"두 정탐꾼이 여리고에 들어가고, 라합이 그들을 숨기며 여호와의 주권을 고백한다. 붉은 줄이 언약적 구원을 예표한다." },
+        { ref:"3:1–5:12", label:"요단 도하와 할례", desc:"재구성된 출애굽: 언약궤가 앞서고, 물이 멈추고, 열두 기념 돌이 세워진다. 길갈 할례가 언약 정체성을 새롭게 한다." },
+        { ref:"5:13–12:24", label:"정복 캠페인", desc:"여리고의 예배적 전쟁; 아이에서의 아간 파괴; 남부와 북부 캠페인. 모든 승리는 여호와의 행위로 틀지어진다." },
+        { ref:"13:1–21:45", label:"땅 분배 (나할라)", desc:"열세 장에 걸친 지파별 분배. 나할라 신학: 군사적 소유가 아닌 언약 기업으로서의 땅. 레위인은 성읍을 받고; 여섯 도피성이 세워진다." },
+        { ref:"22:1–34", label:"동쪽 지파의 제단 위기", desc:"요단 제단 오해가 지파 간 언약 연대를 시험한다. 대화를 통한 해결이 책의 마지막 질문을 예시한다." },
+        { ref:"23:1–24:33", label:"세겜 언약 — 오늘 선택하라", desc:"여호수아의 고별 연설이 언약 결단을 촉구한다. '오늘 너희가 섬길 자를 택하라'(24:15). 도착은 완성이 아니다." }
+      ],
+      chiasm: {
+        label: "교차 구조: 약속 → 파괴 → 갱신",
+        lines: [
+          { a:"A", text:"위임: 땅을 위한 토라 수여 (1장)" },
+          { a:"B", text:"도하: 문턱 통과, 정체성 재형성 (3–4장)" },
+          { a:"C", text:"여리고: 순종 → 승리 / 라합 포함 (6장)" },
+          { a:"X", text:"아간: 언약 파괴, 패배, 심판 (7장)", center:true },
+          { a:"C′", text:"아이: 순종 회복 → 승리 (8장)" },
+          { a:"B′", text:"분배: 언약 공간 배열, 지파 배치 (13–21장)" },
+          { a:"A′", text:"세겜: 토라 갱신 — 여호와를 선택하라 (24장)" }
+        ]
+      }
+    }
+  },
+  Judges: {
+    en: {
+      sections: [
+        { ref:"1:1–2:5", label:"Incomplete Conquest", desc:"Immediate failure after Joshua: tribe after tribe fails to drive out the inhabitants. The land is possessed but not cleansed." },
+        { ref:"2:6–3:6", label:"Theological Framework", desc:"The Deuteronomistic introduction explains the cycle in advance: apostasy → oppression → cry → deliverance → relapse, with each round worse." },
+        { ref:"3:7–5:31", label:"Early Judges: Othniel, Ehud, Deborah", desc:"The pattern established: Othniel (paradigmatic), Ehud (trickster), Deborah/Barak/Jael (gender reversal). Victory belongs to the margins." },
+        { ref:"6:1–8:35", label:"Gideon — Reluctance to Ephod", desc:"The most theologically complex judge: starts in a winepress, refuses kingship, makes an idolatrous ephod. Success without covenant accountability corrupts." },
+        { ref:"10:6–12:7", label:"Jephthah — The Vow", desc:"Son of a prostitute, leader by exclusion, rash vow, unnamed daughter. The cycle's darkest turn; the margin voice is the one who dies." },
+        { ref:"13:1–16:31", label:"Samson — Nazirite Undone", desc:"Seven violations of nazirite vow. Consecrated from the matrix; systematically desecrated. Kills more in death than life. No resolution." },
+        { ref:"17:1–21:25", label:"Epilogue — Total Structural Collapse", desc:"No judge, no deliverer. Micah's shrine. Gibeah gang rape. Civil war. Four repetitions of 'no king in Israel; everyone did what was right in their own eyes.'" }
+      ],
+      chiasm: {
+        label: "Downward Spiral: Each Section Darker",
+        lines: [
+          { a:"A", text:"Theological frame: cycle explained (2:6–3:6)" },
+          { a:"B", text:"Early judges: pattern established, partial order (3:7–5:31)" },
+          { a:"C", text:"Gideon: victory → ephod apostasy (6–8)" },
+          { a:"X", text:"Abimelech interlude: aborted monarchy (9)", center:true },
+          { a:"C′", text:"Jephthah: victory → daughter sacrificed (10–12)" },
+          { a:"B′", text:"Samson: nazirite gifted → nazirite destroyed (13–16)" },
+          { a:"A′", text:"Epilogue: all framework collapsed (17–21)" }
+        ]
+      }
+    },
+    ko: {
+      sections: [
+        { ref:"1:1–2:5", label:"불완전한 정복", desc:"여호수아 이후 즉각적 실패: 지파마다 주민들을 몰아내지 못한다. 땅은 점령되었지만 정결케 되지 않았다." },
+        { ref:"2:6–3:6", label:"신학적 틀", desc:"신명기계 서론이 순환을 미리 설명한다: 배교 → 압제 → 부르짖음 → 구원 → 재타락, 매 회전마다 더 악화." },
+        { ref:"3:7–5:31", label:"초기 사사들: 옷니엘, 에훗, 드보라", desc:"패턴 확립: 옷니엘(패러다임), 에훗(책략가), 드보라/바락/야엘(성별 역전). 승리는 주변부에 속한다." },
+        { ref:"6:1–8:35", label:"기드온 — 소심함에서 에봇까지", desc:"가장 신학적으로 복잡한 사사: 포도주 틀에서 시작, 왕권 거부, 우상적 에봇 제작. 언약적 책임 없는 성공은 부패한다." },
+        { ref:"10:6–12:7", label:"입다 — 서원", desc:"기생의 아들, 배제로 지도자 됨, 무모한 서원, 이름 없는 딸. 순환의 가장 어두운 전환; 주변부 목소리는 죽는 자다." },
+        { ref:"13:1–16:31", label:"삼손 — 나실인 해체", desc:"나실인 서원의 일곱 가지 위반. 모태에서 봉헌됨; 체계적으로 더럽혀짐. 생전보다 죽음에서 더 많이 죽임. 해결 없음." },
+        { ref:"17:1–21:25", label:"에필로그 — 완전한 구조적 붕괴", desc:"사사 없음, 구원자 없음. 미가의 신당. 기브아 집단 강간. 내전. '왕이 없으므로 각기 자기 소견에 옳은 대로'가 네 번 반복." }
+      ],
+      chiasm: {
+        label: "하향 나선: 매 단락이 더 어두워진다",
+        lines: [
+          { a:"A", text:"신학적 틀: 순환 설명 (2:6–3:6)" },
+          { a:"B", text:"초기 사사들: 패턴 확립, 부분적 질서 (3:7–5:31)" },
+          { a:"C", text:"기드온: 승리 → 에봇 배교 (6–8장)" },
+          { a:"X", text:"아비멜렉 막간: 중단된 왕정 (9장)", center:true },
+          { a:"C′", text:"입다: 승리 → 딸 희생 (10–12장)" },
+          { a:"B′", text:"삼손: 나실인 선물 → 나실인 파괴 (13–16장)" },
+          { a:"A′", text:"에필로그: 모든 틀 붕괴 (17–21장)" }
+        ]
+      }
+    }
+  },
+  Samuel: {
+    en: {
+      sections: [
+        { ref:"1 Sam 1–7", label:"Samuel: The Last Judge", desc:"Hannah's prayer; Samuel's call at Shiloh; Eli's house judged; Philistine ark cycle; Samuel as judge and prophet. Theocratic period closing." },
+        { ref:"1 Sam 8–12", label:"Saul: Request and Anointing", desc:"The king demand (8:7: 'they have rejected me'); Samuel's 'way of the king' warning; Saul anointed; covenant renewal at Gilgal." },
+        { ref:"1 Sam 13–15", label:"Saul: Two Disobediences", desc:"Burnt offering usurpation (13); Amalekite herem violation (15). 'To obey is better than sacrifice' (15:22). Rejection announced." },
+        { ref:"1 Sam 16–31", label:"David Rises, Saul Falls", desc:"David anointed secretly; Goliath; Jonathan's covenant; Saul's pursuit; David spares Saul twice; Abigail; Saul's death." },
+        { ref:"2 Sam 1–10", label:"David Established", desc:"Lamentation over Saul/Jonathan; David anointed king of Judah, then all Israel; Jerusalem captured; ark brought up; Davidic covenant (ch. 7)." },
+        { ref:"2 Sam 11–20", label:"David's Sin and Fracture", desc:"Bathsheba/Uriah; Nathan's parable ('You are the man'); Amnon/Tamar; Absalom's revolt; Sheba's rebellion. Promise and fracture coexist." },
+        { ref:"2 Sam 21–24", label:"Appendix: Poem and Census", desc:"Gibeonites/Saul's sons; David's great psalm (22); Mighty Warriors list; census and plague. The book ends without full resolution." }
+      ],
+      chiasm: {
+        label: "Royal Theology: Gift and Fracture",
+        lines: [
+          { a:"A", text:"Hannah's prayer: the weak raised, the strong brought low (1 Sam 1–2)" },
+          { a:"B", text:"Samuel judges Israel; theocracy functions (1 Sam 3–7)" },
+          { a:"C", text:"Saul: king requested, anointed, disobedient, rejected (1 Sam 8–15)" },
+          { a:"X", text:"Davidic Covenant: 'Your throne established forever' (2 Sam 7)", center:true },
+          { a:"C′", text:"David: anointed, established, sinful, fractured (1 Sam 16 – 2 Sam 20)" },
+          { a:"B′", text:"Covenant survives despite failure (2 Sam 21–24)" },
+          { a:"A′", text:"David's psalm: same reversal logic as Hannah (2 Sam 22)" }
+        ]
+      }
+    },
+    ko: {
+      sections: [
+        { ref:"삼상 1–7장", label:"사무엘: 마지막 사사", desc:"한나의 기도; 실로에서 사무엘의 부름; 엘리 가문 심판; 블레셋 언약궤 순환; 사사이자 선지자로서의 사무엘. 신정 시대가 닫힌다." },
+        { ref:"삼상 8–12장", label:"사울: 요청과 기름부음", desc:"왕 요청(8:7: '그들이 나를 버렸다'); 사무엘의 '왕의 방식' 경고; 사울 기름부음; 길갈에서 언약 갱신." },
+        { ref:"삼상 13–15장", label:"사울: 두 불순종", desc:"번제 찬탈(13장); 아말렉 헤렘 위반(15장). '순종이 제사보다 낫다'(15:22). 거부 선포." },
+        { ref:"삼상 16–31장", label:"다윗 부상, 사울 몰락", desc:"다윗 은밀한 기름부음; 골리앗; 요나단의 언약; 사울의 추격; 다윗이 사울을 두 번 살림; 아비가일; 사울의 죽음." },
+        { ref:"삼하 1–10장", label:"다윗 확립", desc:"사울/요나단 애가; 다윗이 유다 왕, 후에 온 이스라엘 왕으로 기름부음; 예루살렘 점령; 언약궤 이전; 다윗 언약(7장)." },
+        { ref:"삼하 11–20장", label:"다윗의 죄와 균열", desc:"밧세바/우리야; 나단의 비유('당신이 그 사람이라'); 암논/다말; 압살롬의 반란; 세바의 반란. 약속과 균열이 공존한다." },
+        { ref:"삼하 21–24장", label:"부록: 시편과 인구조사", desc:"기브온 사람들/사울의 아들들; 다윗의 위대한 시편(22장); 용사 목록; 인구조사와 재앙. 완전한 해결 없이 끝난다." }
+      ],
+      chiasm: {
+        label: "왕권 신학: 선물과 균열",
+        lines: [
+          { a:"A", text:"한나의 기도: 약한 자 들림, 강한 자 낮아짐 (삼상 1–2장)" },
+          { a:"B", text:"사무엘이 이스라엘을 재판함; 신정정치 작동 (삼상 3–7장)" },
+          { a:"C", text:"사울: 왕 요청, 기름부음, 불순종, 거부 (삼상 8–15장)" },
+          { a:"X", text:"다윗 언약: '네 왕위가 영원히 견고하리라' (삼하 7장)", center:true },
+          { a:"C′", text:"다윗: 기름부음, 확립, 죄, 균열 (삼상 16 – 삼하 20장)" },
+          { a:"B′", text:"언약은 실패에도 살아남는다 (삼하 21–24장)" },
+          { a:"A′", text:"다윗의 시편: 한나와 같은 역전 논리 (삼하 22장)" }
+        ]
+      }
+    }
+  },
+  Kings: {
+    en: {
+      sections: [
+        { ref:"1 Kgs 1–2", label:"Succession Struggle", desc:"Adonijah vs. Solomon; Bathsheba and Nathan intervene; Solomon secures the throne with bloodguilt. Power politics from the start." },
+        { ref:"1 Kgs 3–10", label:"Solomon's Glory", desc:"Wisdom dream at Gibeon; temple construction (5–8); dedication prayer; Queen of Sheba; 666 talents of gold; horses from Egypt. Peak and preparation for fall." },
+        { ref:"1 Kgs 11", label:"Solomon's Three Violations", desc:"Deut 17 violated: 700 wives, 300 concubines, horses from Egypt, 666 talents of gold. Heart turned after foreign gods. Fracture announced." },
+        { ref:"1 Kgs 12–16", label:"Kingdom Division & Jeroboam's Sin", desc:"Rehoboam's scorpion-whip speech; ten tribes to Jeroboam; golden calves at Bethel and Dan ('sin of Jeroboam' formula: ×21 in Kings)." },
+        { ref:"1 Kgs 17–2 Kgs 13", label:"Prophetic Cycle: Elijah and Elisha", desc:"Elijah vs. Ahab/Jezebel; Carmel contest; Horeb theophany; Naboth's vineyard; translation; Elisha's ministry; Jehu's purge." },
+        { ref:"2 Kgs 14–17", label:"Northern Collapse (722 BCE)", desc:"2 Kgs 17: theological autopsy — ten reasons given for Samaria's fall. 'They did not obey.' Assyria resettles the land." },
+        { ref:"2 Kgs 18–25", label:"Judah's Final Years and Exile", desc:"Hezekiah's faithful reform; Manasseh's 55-year apostasy (irrevocable); Josiah's comprehensive reform (too late); Jerusalem falls 586 BCE; Jehoiachin released — residual hope." }
+      ],
+      chiasm: {
+        label: "Covenant Arc: Gift → Violation → Judgment → Residual Hope",
+        lines: [
+          { a:"A", text:"Davidic promise: 'throne established forever' (2 Sam 7 carried into Kings)" },
+          { a:"B", text:"Solomon's glory: wisdom, temple, honor (1 Kgs 3–10)" },
+          { a:"C", text:"Solomon's violation: Deut 17 × 3 (1 Kgs 11)" },
+          { a:"X", text:"Division: Jeroboam's sin institutionalized (1 Kgs 12)", center:true },
+          { a:"C′", text:"Prophetic interruption: Elijah/Elisha contest the system (1 Kgs 17–2 Kgs 13)" },
+          { a:"B′", text:"Northern collapse: covenant logic demonstrated (2 Kgs 17)" },
+          { a:"A′", text:"Jehoiachin released: Davidic promise survives exile (2 Kgs 25:27–30)" }
+        ]
+      }
+    },
+    ko: {
+      sections: [
+        { ref:"왕상 1–2장", label:"왕위 계승 투쟁", desc:"아도니야 대 솔로몬; 밧세바와 나단의 개입; 솔로몬이 피의 죄책으로 왕좌를 확보. 처음부터 권력 정치." },
+        { ref:"왕상 3–10장", label:"솔로몬의 영광", desc:"기브온의 지혜 꿈; 성전 건축(5–8장); 봉헌 기도; 스바 여왕; 금 666달란트; 이집트 말. 정점과 몰락 준비." },
+        { ref:"왕상 11장", label:"솔로몬의 세 가지 위반", desc:"신명기 17장 위반: 아내 700명, 첩 300명, 이집트 말, 금 666달란트. 마음이 이방 신들을 따름. 균열 선포." },
+        { ref:"왕상 12–16장", label:"왕국 분열과 여로보암의 죄", desc:"르호보암의 전갈-채찍 연설; 열 지파가 여로보암에게 감; 벧엘과 단의 금송아지('여로보암의 죄' 공식: 열왕기에 ×21 반복)." },
+        { ref:"왕상 17장–왕하 13장", label:"예언자 순환: 엘리야와 엘리사", desc:"엘리야 대 아합/이세벨; 갈멜 대결; 호렙 신현; 나봇의 포도원; 승천; 엘리사 사역; 예후의 숙청." },
+        { ref:"왕하 14–17장", label:"북왕국 붕괴 (722 BCE)", desc:"왕하 17장: 신학적 부검 — 사마리아 멸망에 대한 10가지 이유. '그들이 순종하지 않았다.' 앗수르가 땅을 재정착." },
+        { ref:"왕하 18–25장", label:"유다의 마지막 시대와 포로", desc:"히스기야의 신실한 개혁; 므낫세의 55년 배교(돌이킬 수 없음); 요시야의 포괄적 개혁(너무 늦음); 예루살렘 586 BCE 멸망; 여호야긴 석방 — 잔여 희망." }
+      ],
+      chiasm: {
+        label: "언약 호: 선물 → 위반 → 심판 → 잔여 희망",
+        lines: [
+          { a:"A", text:"다윗 약속: '왕위가 영원히 견고하리라'(삼하 7장, 열왕기로 이어짐)" },
+          { a:"B", text:"솔로몬의 영광: 지혜, 성전, 명예 (왕상 3–10장)" },
+          { a:"C", text:"솔로몬의 위반: 신명기 17장 × 3 (왕상 11장)" },
+          { a:"X", text:"분열: 여로보암의 죄 제도화 (왕상 12장)", center:true },
+          { a:"C′", text:"예언자적 중단: 엘리야/엘리사가 체제에 대항 (왕상 17–왕하 13장)" },
+          { a:"B′", text:"북왕국 붕괴: 언약 논리 증명 (왕하 17장)" },
+          { a:"A′", text:"여호야긴 석방: 다윗 약속이 포로에서 살아남음 (왕하 25:27–30)" }
+        ]
+      }
+    }
+  },
+  Chronicles: {
+    en: {
+      sections: [
+        { ref:"1 Chr 1–9", label:"Genealogies (Adam to the Return)", desc:"Nine chapters from Adam to the post-exilic community. Structural claim: you are genealogically unbroken. The past maps belonging after disruption." },
+        { ref:"1 Chr 10", label:"Saul's Death — Negative Foil", desc:"Saul dies for unfaithfulness. The Chronicler uses Saul as the negative foil to launch David, not as a complex figure in his own right." },
+        { ref:"1 Chr 11–29", label:"David the Temple Architect", desc:"All of David's reign focused on temple preparation: materials, musicians, Levitical orders, plans delivered to Solomon. No Bathsheba; no Absalom. Selective formation memory." },
+        { ref:"2 Chr 1–9", label:"Solomon's Temple — Center of Israel's Cosmos", desc:"Construction, dedication, prayer (6–7), YHWH's answer ('If my people humble themselves... 7:14'). Queen of Sheba. The temple establishes Israel's spatial identity." },
+        { ref:"2 Chr 10–28", label:"Judah's Kings — Immediate Retribution", desc:"Each king evaluated with immediate consequence: Asa's faithful start → faithless end; Jehoshaphat; Hezekiah's model reign; Manasseh repents in captivity. Retribution is prompt." },
+        { ref:"2 Chr 29–32", label:"Hezekiah's Reform — Model Restoration", desc:"Temple reopened, priests re-consecrated, Passover celebrated. Greatest Passover since Solomon. Assyrian threat defeated. The Chronicler's model of what restoration looks like." },
+        { ref:"2 Chr 33–36", label:"Manasseh's Repentance and the Final Invitation", desc:"Manasseh repents in captivity (unique to Chronicles); Josiah's reform; Jerusalem falls; Cyrus decree: 'Let him go up.' Open ending; the community is invited into the unfinished story." }
+      ],
+      chiasm: {
+        label: "Restorative Arc: From Adam to 'Go Up'",
+        lines: [
+          { a:"A", text:"Genealogies: Adam to post-exilic identity (1 Chr 1–9)" },
+          { a:"B", text:"David: covenant promise and temple preparation (1 Chr 11–29)" },
+          { a:"C", text:"Solomon: temple built and dedicated (2 Chr 1–9)" },
+          { a:"X", text:"7:14 — 'If my people humble themselves': the formation key", center:true },
+          { a:"C′", text:"Judah's kings: temple-centered judgment (2 Chr 10–28)" },
+          { a:"B′", text:"Hezekiah: covenant promise and temple restored (2 Chr 29–32)" },
+          { a:"A′", text:"Cyrus: 'Let him go up' — open invitation back to the beginning (2 Chr 36:23)" }
+        ]
+      }
+    },
+    ko: {
+      sections: [
+        { ref:"대상 1–9장", label:"족보 (아담에서 귀환까지)", desc:"아담에서 포로 후 공동체까지 아홉 장. 구조적 주장: 당신은 계보적으로 단절되지 않았다. 과거가 단절 이후 소속의 지도를 만든다." },
+        { ref:"대상 10장", label:"사울의 죽음 — 부정적 대비", desc:"사울이 불신실함으로 죽는다. 역대기 저자는 사울을 복잡한 인물이 아닌 다윗을 시작하기 위한 부정적 대비로 사용한다." },
+        { ref:"대상 11–29장", label:"성전 건축가 다윗", desc:"다윗의 통치 전체가 성전 준비에 집중: 재료, 음악가, 레위 질서, 솔로몬에게 전달된 계획. 밧세바 없음; 압살롬 없음. 선택적 형성 기억." },
+        { ref:"대하 1–9장", label:"솔로몬의 성전 — 이스라엘 우주의 중심", desc:"건축, 봉헌, 기도(6–7장), 여호와의 답변('내 백성이 스스로 낮추면... 7:14'). 스바 여왕. 성전이 이스라엘의 공간적 정체성을 확립한다." },
+        { ref:"대하 10–28장", label:"유다 왕들 — 즉각적 응보", desc:"각 왕이 즉각적 결과로 평가됨: 아사의 신실한 시작 → 신실하지 않은 끝; 여호사밧; 히스기야의 모범적 통치; 므낫세가 포로 중 회개. 응보는 신속하다." },
+        { ref:"대하 29–32장", label:"히스기야 개혁 — 모범적 회복", desc:"성전 재개, 제사장 재봉헌, 유월절 거행. 솔로몬 이후 가장 위대한 유월절. 앗수르 위협 격퇴. 역대기 저자의 회복 모델." },
+        { ref:"대하 33–36장", label:"므낫세의 회개와 최종 초대", desc:"므낫세가 포로 중 회개함(역대기 고유); 요시야 개혁; 예루살렘 함락; 고레스 칙령: '올라갈지어다.' 열린 결말; 공동체가 미완성 이야기로 초대된다." }
+      ],
+      chiasm: {
+        label: "회복 호: 아담에서 '올라가라'까지",
+        lines: [
+          { a:"A", text:"족보: 아담에서 포로 후 정체성까지 (대상 1–9장)" },
+          { a:"B", text:"다윗: 언약 약속과 성전 준비 (대상 11–29장)" },
+          { a:"C", text:"솔로몬: 성전 건축과 봉헌 (대하 1–9장)" },
+          { a:"X", text:"7:14 — '내 백성이 스스로 낮추면': 형성의 열쇠", center:true },
+          { a:"C′", text:"유다 왕들: 성전 중심 심판 (대하 10–28장)" },
+          { a:"B′", text:"히스기야: 언약 약속과 성전 회복 (대하 29–32장)" },
+          { a:"A′", text:"고레스: '올라갈지어다' — 처음으로 돌아가는 열린 초대 (대하 36:23)" }
+        ]
+      }
+    }
+  }
+};
+
+// ─── MANUSCRIPT HIGHLIGHTS (from actual lecture manuscripts) ───
+const manuscriptHighlights = {
+  Joshua:{
+    en:{
+      keyVerse:'"Be strong and courageous" (Josh 1:9)',
+      stats:["24 chapters","658 verses","~1405–1350 BCE events","c.40 years preceding in wilderness"],
+      keyEvents:[
+        {num:"01",title:"Jordan Crossing (2–4)",desc:"The twelve stones memorialize WHERE Israel crossed. Spatial memory before identity."},
+        {num:"02",title:"Jericho Falls (ch.6)",desc:"Rahab's scarlet cord survives the wall. The outsider becomes inside the covenant space."},
+        {num:"03",title:"Achan's Sin (ch.7)",desc:"Individual הֶרֶם violation collapses corporate momentum. Sin in the camp."},
+        {num:"04",title:"Shechem Covenant (ch.24)",desc:"'Choose this day whom you will serve.' Covenant is not automatic — it is chosen."}
+      ],
+      keyFigures:["Joshua (Hoshea → Yehoshua → Iēsous, Heb 4:8–10)","Rahab — the etic insider","Achan — the emic betrayer","Caleb — the faithful remnant"],
+      keyTheology:["Nahalah = covenant inheritance, not military conquest","Cities of refuge = asylum inside covenant structure","Joshua typology: true rest is not the land — Heb 4:8"],
+      keyVerseFull:'"Be strong and courageous…\nfor the LORD your God will be with you." (Josh 1:9)'
+    },
+    ko:{
+      keyVerse:'"강하고 담대하라" (수 1:9)',
+      stats:["24장","658절","기원전 약 1405–1350년 사건","광야 40년 이후"],
+      keyEvents:[
+        {num:"01",title:"요단강 도하 (2–4장)",desc:"열두 돌은 이스라엘이 건넌 공간을 기억한다. 정체성 이전에 공간적 기억."},
+        {num:"02",title:"여리고 함락 (6장)",desc:"라합의 붉은 줄은 성벽이 무너진 후에도 살아 남는다. 외부인이 언약 공간 안으로 들어온다."},
+        {num:"03",title:"아간의 죄 (7장)",desc:"개인의 헤렘 위반이 공동체적 운동을 무너뜨린다."},
+        {num:"04",title:"세겜 언약 (24장)",desc:'"오늘 섬길 자를 택하라." 언약은 자동이 아니다 — 선택된다.'}
+      ],
+      keyFigures:["여호수아 (호세아 → 여호수아 → Iēsous, 히 4:8–10)","라합 — 에틱 내부인","아간 — 에믹 배반자","갈렙 — 신실한 남은 자"],
+      keyTheology:["나할라 = 군사적 정복이 아닌 언약적 기업","도피성 = 언약 구조 안의 피난처","여호수아 표상: 진정한 안식은 땅이 아님 — 히 4:8"],
+      keyVerseFull:'"강하고 담대하라…\n주 너의 하나님이 너와 함께 하리라." (수 1:9)'
+    }
+  },
+  Judges:{
+    en:{
+      keyVerse:'"In those days there was no king in Israel. Everyone did what was right in his own eyes." (Judg 21:25)',
+      stats:["21 chapters","618 verses","c.1200–1020 BCE events","Period of declining order"],
+      keyEvents:[
+        {num:"01",title:"Deborah/Barak (4–5)",desc:"A woman prophet-judge leads military victory. Song of Deborah = oldest poetry in HB."},
+        {num:"02",title:"Gideon's Arc (6–8)",desc:"Call at winepress → Baal altar → fleece → 300 men → victory → ephod failure."},
+        {num:"03",title:"Jephthah's Vow (11)",desc:"Rash vow costs his daughter. Jotham's fable exposes the violence of illegitimate rule (Abimelech)."},
+        {num:"04",title:"Samson (13–16)",desc:"Nazirite from birth. Delilah. Gaza. Betrayal. The cycle of strength without wisdom."}
+      ],
+      keyFigures:["Deborah — prophet, judge, warrior-poet","Gideon — gifted deliverer, structural failure","Jephthah — grievous vow","Samson — Nazirite undone by location"],
+      keyTheology:["5-Stage Cycle: Sin → Judgment → Cry → Deliverer → Worse sin","Each cycle descends — no recovery, only acceleration","Jotham's fable (9:7–15): thornbush kingship = violent rule"],
+      keyVerseFull:'"In those days there was no king in Israel.\nEveryone did what was right in his own eyes." (Judg 21:25)'
+    },
+    ko:{
+      keyVerse:'"그 때에 이스라엘에 왕이 없었으므로 사람이 각기 자기 소견에 옳은 대로 행하였더라" (삿 21:25)',
+      stats:["21장","618절","기원전 약 1200–1020년 사건","질서 하락의 시기"],
+      keyEvents:[
+        {num:"01",title:"드보라/바락 (4–5장)",desc:"여성 선지자-사사가 군사적 승리를 이끈다. 드보라의 노래 = 히브리 성경에서 가장 오래된 시."},
+        {num:"02",title:"기드온 이야기 (6–8장)",desc:"포도주 틀 소명 → 바알 제단 → 양털 → 300명 → 승리 → 에봇의 실패."},
+        {num:"03",title:"입다의 서원 (11장)",desc:"무모한 서원이 딸을 희생시킨다. 요담의 우화는 불법 통치의 폭력성을 폭로한다."},
+        {num:"04",title:"삼손 (13–16장)",desc:"태어나면서부터 나실인. 들릴라. 가사. 배신. 지혜 없는 힘의 순환."}
+      ],
+      keyFigures:["드보라 — 선지자, 사사, 전사-시인","기드온 — 재능 있는 구원자, 구조적 실패","입다 — 비통한 서원","삼손 — 위치에 의해 무너진 나실인"],
+      keyTheology:["5단계 순환: 죄→심판→부르짖음→구원자→더 나쁜 죄","각 순환은 하강한다 — 회복이 아닌 가속","요담의 우화 (9:7–15): 가시나무 왕권 = 폭력적 지배"],
+      keyVerseFull:'"그 때에 이스라엘에 왕이 없었으므로\n사람이 각기 자기 소견에 옳은 대로 행하였더라." (삿 21:25)'
+    }
+  },
+  Samuel:{
+    en:{
+      keyVerse:'"To obey is better than sacrifice, and to listen than the fat of rams." (1 Sam 15:22)',
+      stats:["55 chapters","1,506 verses","c.1050–970 BCE events","Transition from judges to monarchy"],
+      keyEvents:[
+        {num:"01",title:"Hannah's Prayer (1–2)",desc:"The barren matrix opens. Hannah's song anticipates Mary's Magnificat. WHERE precedes WHO."},
+        {num:"02",title:"Israel Demands a King (8)",desc:"'King = rejecting God' (8:7). 'The way of the king' (8:10–18) — a prophetic warning structure."},
+        {num:"03",title:"Saul's 2 Disobediences (13,15)",desc:"Presumptuous sacrifice (ch.13). Sparing Agag (ch.15). 'Obedience better than sacrifice' (15:22)."},
+        {num:"04",title:"Davidic Covenant (2 Sam 7)",desc:"God reverses David's plan. Promise of a house. The arc opens — not resolved, only inaugurated."}
+      ],
+      keyFigures:["Samuel — last judge, first prophet","Saul — institutional failure, incomplete obedience","David — chosen king, moral fracture","Nathan — prophetic voice to power"],
+      keyTheology:["King = rejecting YHWH as king (1 Sam 8:7)","Bathsheba-Uriah → Nathan's parable (2 Sam 12)","Davidic Covenant (2 Sam 7) — promise + fracture coexist","Ark narrative: not a talisman — presence cannot be manipulated"],
+      keyVerseFull:'"To obey is better than sacrifice,\nand to listen than the fat of rams." (1 Sam 15:22)'
+    },
+    ko:{
+      keyVerse:'"순종이 제사보다 낫고 듣는 것이 숫양의 기름보다 낫다" (삼상 15:22)',
+      stats:["55장","1,506절","기원전 약 1050–970년 사건","사사에서 왕정으로의 전환"],
+      keyEvents:[
+        {num:"01",title:"한나의 기도 (1–2장)",desc:"닫힌 매트릭스이 열린다. 한나의 노래는 마리아의 마그니피카트를 예고한다."},
+        {num:"02",title:"이스라엘의 왕 요청 (8장)",desc:'"왕 = 하나님 거부" (8:7). "왕의 방식" (8:10–18) — 예언적 경고 구조.'},
+        {num:"03",title:"사울의 두 불순종 (13,15장)",desc:"제멋대로 제사 (13장). 아각을 살려둠 (15장). '순종이 제사보다 낫다' (15:22)."},
+        {num:"04",title:"다윗 언약 (삼하 7장)",desc:"하나님이 다윗의 계획을 뒤집는다. 집의 약속. 아크가 열린다 — 해결이 아닌 개시."}
+      ],
+      keyFigures:["사무엘 — 마지막 사사, 첫 선지자","사울 — 제도적 실패, 불완전한 순종","다윗 — 택하신 왕, 도덕적 균열","나단 — 권력을 향한 예언적 목소리"],
+      keyTheology:["왕 = 야훼 왕권 거부 (삼상 8:7)","밧세바-우리아 → 나단의 비유 (삼하 12장)","다윗 언약 (삼하 7) — 약속과 균열의 공존","언약궤 서사: 부적이 아님 — 임재는 조작될 수 없다"],
+      keyVerseFull:'"순종이 제사보다 낫고\n듣는 것이 숫양의 기름보다 낫다." (삼상 15:22)'
+    }
+  },
+  Kings:{
+    en:{
+      keyVerse:'"He released Jehoiachin from prison…and spoke kindly to him." (2 Kgs 25:27–28)',
+      stats:["47 chapters","1,536 verses","c.970–560 BCE events","Solomon to exile — 400 years"],
+      keyEvents:[
+        {num:"01",title:"Solomon's Glory & Fall",desc:"666 talents of gold/year. 700 wives. 7 years to build the temple. Deut 17 — all three violated."},
+        {num:"02",title:"Kingdom Split (1 Kgs 12)",desc:"Rehoboam's arrogance. Jeroboam's golden calves at Dan and Bethel. Political rupture = cultic distortion."},
+        {num:"03",title:"Elijah: Carmel & Horeb (18–19)",desc:"450 prophets of Baal. Fire. Drought ends. Then — cave, whisper, commission. Burnout is not apostasy."},
+        {num:"04",title:"Fall & Residual Hope",desc:"Northern fall: 722 BCE. Jerusalem: 586 BCE. Jehoiachin's release (25:27–30) = σκηνή fragment."}
+      ],
+      keyFigures:["Solomon — wisdom curdling into apostasy","Elijah — confrontation at Carmel and collapse at Horeb","Josiah — reform too late to stop structural collapse","Jehoiachin — σκηνή fragment of residual hope"],
+      keyTheology:["Deut 17: horses (v.16), wives (v.17a), gold (v.17b) — Solomon violates all three","Structural sin cannot be reversed by individual reform","Exile as covenant consequence, not divine abandonment","Jehoiachin's release = the door has not been sealed"],
+      keyVerseFull:'"He released Jehoiachin from prison…\nand spoke kindly to him." (2 Kgs 25:27–28)'
+    },
+    ko:{
+      keyVerse:'"여호야긴을 감옥에서 석방하고…그를 친절히 대우했다" (왕하 25:27–28)',
+      stats:["47장","1,536절","기원전 약 970–560년 사건","솔로몬에서 포로까지 — 400년"],
+      keyEvents:[
+        {num:"01",title:"솔로몬의 영광과 타락",desc:"연간 금 666달란트. 아내 700명. 성전 건축 7년. 신 17장 — 세 가지 모두 위반."},
+        {num:"02",title:"왕국 분열 (왕상 12장)",desc:"르호보암의 오만. 여로보암의 단과 벧엘 금송아지. 정치적 파열 = 제의적 왜곡."},
+        {num:"03",title:"엘리야: 갈멜과 호렙 (18–19장)",desc:"바알 선지자 450명. 불. 가뭄 끝. 그 후 — 동굴, 세미한 음성, 소명 재부여."},
+        {num:"04",title:"멸망과 남은 소망",desc:"북왕국 멸망: 기원전 722년. 예루살렘: 기원전 586년. 여호야긴 석방 (25:27–30) = σκηνή 파편."}
+      ],
+      keyFigures:["솔로몬 — 지혜가 배교로 변질","엘리야 — 갈멜의 대결과 호렙의 탈진","요시야 — 구조적 붕괴를 막기에 너무 늦은 개혁","여호야긴 — 남은 소망의 σκηνή 파편"],
+      keyTheology:["신 17장: 말(16절), 아내(17절a), 금(17절b) — 솔로몬이 세 가지 모두 위반","구조적 죄는 개인적 개혁으로 되돌릴 수 없다","포로 = 언약의 결과, 하나님의 포기가 아님","여호야긴 석방 = 문이 완전히 닫히지 않았다"],
+      keyVerseFull:'"여호야긴을 감옥에서 석방하고…\n그를 친절히 대우했다." (왕하 25:27–28)'
+    }
+  },
+  Chronicles:{
+    en:{
+      keyVerse:'"Whoever is among you of all his people, may the LORD his God be with him. Let him go up." (2 Chr 36:23)',
+      stats:["65 chapters","1,765 verses","c.400–300 BCE composition","Post-exilic context"],
+      keyEvents:[
+        {num:"01",title:"Genealogies (1 Chr 1–9)",desc:"9 chapters. Adam → post-exilic community. Genealogy = identity after rupture. WHO requires WHERE."},
+        {num:"02",title:"Manasseh Repents (2 Chr 33)",desc:"Kings: Manasseh is the 'point of no return.' Chronicles: he repents and is restored. Immediate retribution theology."},
+        {num:"03",title:"Josiah's Reform (2 Chr 34)",desc:"Chronicles presents reform as genuine. The temple is still the center — now as restored possibility."},
+        {num:"04",title:"Return Invited (2 Chr 36:23)",desc:'"Let him go up." עלה. The scroll closes with an open door — the most eschatological moment in the Historical Books.'}
+      ],
+      keyFigures:["David — worship organizer, not warrior (soldiers not mentioned)","Solomon — temple builder only, dark history omitted","Manasseh — repentance reverses even extreme apostasy","Cyrus — imperial agent of divine return invitation"],
+      keyTheology:["Kings vs Chronicles: prophetic (judgment-history) vs priestly (restorative historiography)","Immediate retribution: sin and consequence within a generation","Post-exilic question: 'After exile, who are we now?'","עלה = go up to Jerusalem = open invitation to return"],
+      keyVerseFull:'"Whoever is among you of all his people,\nmay the LORD his God be with him. Let him go up." (2 Chr 36:23)'
+    },
+    ko:{
+      keyVerse:'"주 그의 하나님이 그와 함께 하시기를 원하노라. 그는 올라갈지어다." (대하 36:23)',
+      stats:["65장","1,765절","기원전 약 400–300년 저작","포로 후 배경"],
+      keyEvents:[
+        {num:"01",title:"족보 (대상 1–9장)",desc:"9장. 아담 → 포로 후 공동체. 족보 = 단절 이후 정체성. WHO는 WHERE를 필요로 한다."},
+        {num:"02",title:"므낫세의 회개 (대하 33장)",desc:"열왕기: 므낫세 = '돌이킬 수 없는 지점.' 역대기: 그는 회개하고 회복된다. 즉각적 보응 신학."},
+        {num:"03",title:"요시야의 개혁 (대하 34장)",desc:"역대기는 개혁을 진지한 것으로 제시한다. 성전은 여전히 중심 — 이제 회복된 가능성으로."},
+        {num:"04",title:"귀환 초대 (대하 36:23)",desc:'"그는 올라갈지어다." עלה. 두루마리는 열린 문으로 닫힌다 — 역사서에서 가장 종말론적 순간.'}
+      ],
+      keyFigures:["다윗 — 전사가 아닌 예배 조직자 (군사 기록 삭제)","솔로몬 — 성전 건축자만, 어두운 역사 생략","므낫세 — 회개는 극단적 배교도 되돌린다","고레스 — 신적 귀환 초대의 제국적 도구"],
+      keyTheology:["열왕기 vs 역대기: 예언적(심판 역사) vs 제사장적(회복적 역사 서술)","즉각적 보응: 죄와 결과가 한 세대 안에","포로 후 질문: '포로 이후 우리는 누구인가?'","עלה = 예루살렘으로 올라가라 = 귀환의 열린 초대"],
+      keyVerseFull:'"주 그의 하나님이 그와 함께 하시기를 원하노라.\n그는 올라갈지어다." (대하 36:23)'
+    }
+  }
+};
+
 // ─── HELPERS ───
 function t(k){ return ui[lang][k] || k; }
 function bd(name){ return books[name][lang]; }
+function mh(name){ return manuscriptHighlights[name][lang]; }
 
 // ─── ENTRY MODAL ───
 function initEntryModal(){
@@ -1535,13 +2169,61 @@ function renderTabContent(){
     </div></div>`;
   }
   else if(activeTab==="structure"){
-    tc.innerHTML = `<div class="grid two">
-      <div class="mini"><h3>${t("structureTitle")}</h3><ul>${book.structure.map(x=>`<li>${x}</li>`).join("")}</ul></div>
-      <div class="mini"><h3>${t("functionTitle")}</h3><p>${book.summary}</p>
-        ${book.covenantArc?`<p style="margin-top:10px;font-size:.85rem;color:var(--muted)"><strong>${t("covenantArcLabel")}:</strong> ${book.covenantArc.note}</p>`:""}
-        ${book.covenantArc?.skene?`<p style="margin-top:6px;font-size:.83rem;color:var(--accent2)"><strong>σκηνή:</strong> ${book.covenantArc.skene}</p>`:""}
-      </div>
+    const sd = structureDetail[currentBook]?.[lang] || structureDetail[currentBook]?.en;
+    const isKo = lang==="ko";
+    let html = `<div class="str-wrap">`;
+    // ── SVG Flowchart ──
+    html += `<div class="mini str-section"><h3 style="color:var(--accent3);margin-bottom:14px;">${isKo?"📐 구조 흐름도":"📐 Structure Flowchart"}</h3>`;
+    html += `<div class="str-flow">`;
+    if(sd?.sections){
+      sd.sections.forEach((s,i)=>{
+        const colors = ["var(--accent)","var(--accent2)","var(--accent3)","var(--danger)","var(--accent)","var(--accent2)","var(--accent3)"];
+        const c = colors[i % colors.length];
+        html += `<div class="str-flow-node" style="border-color:${c}">
+          <div class="str-flow-ref" style="color:${c}">${s.ref}</div>
+          <div class="str-flow-label">${s.label}</div>
+        </div>`;
+        if(i < sd.sections.length-1) html += `<div class="str-flow-arrow">↓</div>`;
+      });
+    }
+    html += `</div></div>`;
+    // ── Section Breakdown ──
+    html += `<div class="mini str-section"><h3 style="color:var(--accent2);margin-bottom:14px;">${isKo?"📖 단락별 구성":"📖 Section-by-Section Breakdown"}</h3>`;
+    if(sd?.sections){
+      sd.sections.forEach((s,i)=>{
+        const colors = ["var(--accent)","var(--accent2)","var(--accent3)","var(--danger)","var(--accent)","var(--accent2)","var(--accent3)"];
+        html += `<div class="str-section-row">
+          <div class="str-section-num" style="background:${colors[i%colors.length]}1a;border-color:${colors[i%colors.length]};color:${colors[i%colors.length]}">${i+1}</div>
+          <div class="str-section-body">
+            <div class="str-section-ref">${s.ref} — <strong>${s.label}</strong></div>
+            <div class="str-section-desc">${s.desc}</div>
+          </div>
+        </div>`;
+      });
+    }
+    html += `</div>`;
+    // ── Chiastic Analysis ──
+    if(sd?.chiasm){
+      html += `<div class="mini str-section"><h3 style="color:var(--accent);margin-bottom:14px;">${isKo?"🔁 교차 구조 분석":"🔁 Chiastic / Literary Structure"}</h3>`;
+      html += `<p style="font-size:.82rem;color:var(--muted);margin-bottom:14px;font-style:italic;">${sd.chiasm.label}</p>`;
+      html += `<div class="str-chiasm">`;
+      sd.chiasm.lines.forEach(ln=>{
+        const isCenter = ln.center;
+        html += `<div class="str-chiasm-row${isCenter?" str-chiasm-center":""}">
+          <div class="str-chiasm-label" style="${isCenter?"color:var(--accent3);font-weight:700;":"color:var(--accent);"}">${ln.a}</div>
+          <div class="str-chiasm-line" style="${isCenter?"color:var(--accent3);font-weight:600;":""}">— ${ln.text}</div>
+        </div>`;
+      });
+      html += `</div></div>`;
+    }
+    // ── Comparison panel ──
+    html += `<div class="mini str-section"><h3 style="color:var(--muted);margin-bottom:12px;">${isKo?"📌 전체 구조":"📌 Canonical Structure"}</h3>
+      <ul style="line-height:2;">${book.structure.map(x=>`<li style="font-size:.88rem;">${x}</li>`).join("")}</ul>
+      <p style="margin-top:12px;font-size:.83rem;color:var(--muted);">${book.summary}</p>
+      ${book.covenantArc?`<p style="margin-top:8px;font-size:.82rem;color:var(--accent2);"><strong>σκηνή:</strong> ${book.covenantArc.note}</p>`:""}
     </div>`;
+    html += `</div>`;
+    tc.innerHTML = html;
   }
   else if(activeTab==="manuscript"){
     tc.innerHTML = `<div class="mini"><h3>${t("manuscriptTitle")}</h3>${book.manuscript.map(s=>`
@@ -1566,16 +2248,16 @@ function renderTabContent(){
   }
   else if(activeTab==="bookquiz"){
     tc.innerHTML = `<div class="mini"><h3>${t("bookQuizTitle")}</h3>${book.mcq.map((m,i)=>`
-      <div class="mcq"><h4>${i+1}. ${m.q}</h4><div class="mcq-options">${m.options.map((o,j)=>`
-        <div class="mcq-option">${String.fromCharCode(65+j)}. ${o}</div>`).join("")}
-      </div></div>`).join("")}
+      <div class="mcq" id="mcq_b_${i}"><h4>${i+1}. ${m.q}</h4><div class="mcq-options">${m.options.map((o,j)=>`
+        <div class="mcq-option" onclick="checkMcq('b','${i}',${j})">${String.fromCharCode(65+j)}. ${o}</div>`).join("")}
+      </div><div class="mcq-result" id="mcqr_b_${i}"></div></div>`).join("")}
     </div>`;
   }
   else if(activeTab==="wholequiz"){
     tc.innerHTML = `<div class="mini"><h3>${t("wholeQuizTitle")}</h3>${wholeQuiz[lang].map((m,i)=>`
-      <div class="mcq"><h4>${i+1}. ${m.q}</h4><div class="mcq-options">${m.options.map((o,j)=>`
-        <div class="mcq-option">${String.fromCharCode(65+j)}. ${o}</div>`).join("")}
-      </div></div>`).join("")}
+      <div class="mcq" id="mcq_w_${i}"><h4>${i+1}. ${m.q}</h4><div class="mcq-options">${m.options.map((o,j)=>`
+        <div class="mcq-option" onclick="checkMcq('w','${i}',${j},0)">${String.fromCharCode(65+j)}. ${o}</div>`).join("")}
+      </div><div class="mcq-result" id="mcqr_w_${i}"></div></div>`).join("")}
     </div>`;
   }
   else if(activeTab==="infographic"){
@@ -1649,22 +2331,22 @@ function renderCoreTextsTab(book){
       <div class="worksheet-block">
         <h4>${t("historicalContext")}</h4>
         <p class="muted" style="font-size:.84rem;">${dayData.historical}</p>
-        <div class="answer-box">${t("blankWrite")}</div>
+        <textarea class="answer-box" placeholder="${t("blankWrite")}"></textarea>
       </div>
       <div class="worksheet-block">
         <h4>${t("literaryContext")}</h4>
         <p class="muted" style="font-size:.84rem;">${dayData.literary}</p>
-        <div class="answer-box">${t("blankWrite")}</div>
+        <textarea class="answer-box" placeholder="${t("blankWrite")}"></textarea>
       </div>
       <div class="worksheet-block">
         <h4>${t("exeQuestion")}</h4>
         <p class="muted" style="font-size:.84rem;">${dayData.exegetical}</p>
-        <div class="answer-box tall">${t("blankWrite")}</div>
+        <textarea class="answer-box tall" placeholder="${t("blankWrite")}"></textarea>
       </div>
       ${marginVoiceActive?`<div class="worksheet-block" style="border-color:rgba(240,122,122,.3);">
         <h4 style="color:var(--margin-color);">⑤ ${lang==="en"?"Margin Voice Question":"주변 음성 질문"}</h4>
         <p class="muted" style="font-size:.84rem;">${t("marginVoiceEticNote")}</p>
-        <div class="answer-box tall">${t("blankWrite")}</div>
+        <textarea class="answer-box tall" placeholder="${t("blankWrite")}"></textarea>
       </div>`:""}
     </div>
     <!-- B GROUP: sequential synthesis -->
@@ -1675,12 +2357,12 @@ function renderCoreTextsTab(book){
       <div class="worksheet-block">
         <h4>${t("culturalContext")}</h4>
         <p class="muted" style="font-size:.84rem;">${dayData.cultural}</p>
-        <div class="answer-box">${t("blankWrite")}</div>
+        <textarea class="answer-box" placeholder="${t("blankWrite")}"></textarea>
       </div>
       <div class="worksheet-block">
         <h4>${t("hermQuestion")}</h4>
         <p class="muted" style="font-size:.84rem;">${dayData.hermeneutical}</p>
-        <div class="answer-box tall">${t("blankWrite")}</div>
+        <textarea class="answer-box tall" placeholder="${t("blankWrite")}"></textarea>
       </div>
       <!-- SEQUENTIAL WHERE→WHO→WHAT SYNTHESIS -->
       <div class="worksheet-block" style="border-color:rgba(107,159,255,.25);">
@@ -1722,77 +2404,386 @@ function renderCoreTextsTab(book){
 
 function advanceSynthesis(i){ synthesisStep = Math.max(synthesisStep, i+1); renderTabContent(); }
 
-// ─── INFOGRAPHIC ───
+// ─── INFOGRAPHIC V2 ───
 function renderInfographic(book){
   const tc = document.getElementById("tabContent");
+  const h = mh(currentBook);
+  const arcModeColors = { enacting:"var(--accent2)",violating:"var(--danger)",anticipating:"var(--accent3)",reconstituting:"var(--accent)" };
+  const arcColor = book.covenantArc ? (arcModeColors[book.covenantArc.mode]||"var(--accent)") : "var(--accent)";
+
+  // Build timeline HTML
+  const timelineHtml = book.timeline.map((node,i,arr)=>`
+    <div class="info2-tl-node">
+      <div class="info2-tl-dot" style="background:${arcColor};border-color:${arcColor}"></div>
+      <div class="info2-tl-label">${node}</div>
+    </div>${i<arr.length-1?'<div class="info2-tl-line"></div>':''}
+  `).join("");
+
+  // Build key events
+  const eventsHtml = h.keyEvents.map(ev=>`
+    <div class="info2-event-card">
+      <div class="info2-event-num">${ev.num}</div>
+      <div class="info2-event-title">${ev.title}</div>
+      <div class="info2-event-desc">${ev.desc}</div>
+    </div>`).join("");
+
+  // Build scholars
+  const scholarsHtml = Object.entries(book.scholars).slice(0,4).map(([n,d])=>`
+    <div class="info2-scholar-card">
+      <div class="info2-scholar-name">${n}</div>
+      <div class="info2-scholar-note">${d}</div>
+    </div>`).join("");
+
+  // Build theology chips
+  const theoHtml = h.keyTheology.map(t2=>`<div class="info2-theo-chip">${t2}</div>`).join("");
+
+  // Build key figures chips
+  const figHtml = h.keyFigures.map(f=>`<span class="scholar-chip">${f}</span>`).join("");
+
   tc.innerHTML = `
-    <div class="mini" style="margin-bottom:12px;"><h3>${t("infographicTitle")}</h3></div>
-    <div class="info-hero">
+    <div class="info2-wrap">
+
+      <!-- HERO BLOCK -->
+      <div class="info2-hero">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:6px;">
+          <h2 class="info2-hero-title">${book.title}</h2>
+          ${book.covenantArc?`<span class="arc-badge ${book.covenantArc.mode}">${book.covenantArc.label}</span>`:""}
+        </div>
+        <p class="info2-hero-q">${book.question}</p>
+        <p class="info2-hero-sum">${book.summary}</p>
+        <div class="info2-stats-row">
+          ${h.stats.map(s=>`<span class="info2-stat-pill">${s}</span>`).join("")}
+        </div>
+      </div>
+
+      <!-- TIMELINE -->
+      <div class="mini" style="overflow:hidden;">
+        <p class="section-title" style="margin-bottom:10px;">${lang==="en"?"Narrative Arc":"서사 아크"}</p>
+        <div class="info2-timeline">${timelineHtml}</div>
+      </div>
+
+      <!-- WHERE → WHO → WHAT TRIAD -->
       <div class="mini">
-        <h3 style="font-family:'Libre Baskerville',serif;">${book.title}</h3>
-        <p style="font-size:1.04rem;color:var(--text);line-height:1.6;">${book.question}</p>
-        <p class="muted" style="margin-top:8px;">${book.summary}</p>
-        ${book.covenantArc?`<div class="covenant-arc-strip" style="margin-top:10px;">
-          <span class="arc-badge ${book.covenantArc.mode}">${book.covenantArc.label}</span>
-        </div>`:""}
+        <p class="section-title" style="margin-bottom:10px;">WHERE → WHO → WHAT</p>
+        <div class="info2-triad">
+          <div class="info2-triad-box where">
+            <div class="info2-triad-label">WHERE</div>
+            <div class="info2-triad-text">${book.triad.where}</div>
+          </div>
+          <div class="info2-triad-arrow">→</div>
+          <div class="info2-triad-box who">
+            <div class="info2-triad-label">WHO</div>
+            <div class="info2-triad-text">${book.triad.who}</div>
+          </div>
+          <div class="info2-triad-arrow">→</div>
+          <div class="info2-triad-box what">
+            <div class="info2-triad-label">WHAT</div>
+            <div class="info2-triad-text">${book.triad.what}</div>
+          </div>
+        </div>
       </div>
+
+      <!-- KEY EVENTS GRID -->
       <div class="mini">
-        <h3>${t("literaryTitle")}</h3>
-        <p><strong>${lang==="en"?"Author":"저자"}</strong><br><span class="muted">${book.literary.author}</span></p>
-        <p><strong>${lang==="en"?"Date":"연대"}</strong><br><span class="muted">${book.literary.date}</span></p>
-        <p><strong>${lang==="en"?"Chapters + Verses":"장수 + 절수"}</strong><br><span class="muted">${book.literary.chapters}; ${book.literary.verses}</span></p>
+        <p class="section-title" style="margin-bottom:10px;">${lang==="en"?"Key Manuscript Events":"핵심 원고 사건"}</p>
+        <div class="info2-events-grid">${eventsHtml}</div>
       </div>
-    </div>
-    <div class="info-band" style="margin-top:12px;">
-      <div class="info-stat where-stat"><strong>WHERE</strong><div class="muted">${book.triad.where}</div></div>
-      <div class="info-stat who-stat"><strong>WHO</strong><div class="muted">${book.triad.who}</div></div>
-      <div class="info-stat what-stat"><strong>WHAT</strong><div class="muted">${book.triad.what}</div></div>
-    </div>
-    ${book.covenantArc?`<div class="mini" style="margin-top:12px;">
-      <h3>σκηνή — ${t("covenantArcLabel")}</h3>
-      <p class="muted">${book.covenantArc.note}</p>
-      ${book.covenantArc.skene?`<p style="margin-top:6px;font-size:.84rem;color:var(--accent2);">${book.covenantArc.skene}</p>`:""}
-    </div>`:""}
-    <div class="info-list" style="margin-top:12px;">
-      <div class="mini"><h3>${t("structureTitle")}</h3><ul>${book.structure.map(x=>`<li>${x}</li>`).join("")}</ul></div>
-      <div class="mini"><h3>${t("themesTitle")}</h3><ul>${book.themes.map(x=>`<li>${x}</li>`).join("")}</ul></div>
-    </div>
-    <div class="grid two" style="margin-top:12px;">
-      <div class="mini"><h3>${t("dayTuesday")}</h3>
-        <p><strong>${book.coreTexts.Tuesday.ref}</strong></p>
-        <p class="muted">${book.coreTexts.Tuesday.why}</p>
-        <p><strong>${lang==="en"?"Exegetical":"주해"}:</strong> ${book.coreTexts.Tuesday.exegetical}</p>
-        <p><strong>${lang==="en"?"Hermeneutical":"해석학"}:</strong> ${book.coreTexts.Tuesday.hermeneutical}</p>
+
+      <!-- KEY FIGURES + THEOLOGY -->
+      <div class="grid two">
+        <div class="mini">
+          <p class="section-title" style="margin-bottom:8px;">${lang==="en"?"Key Figures":"핵심 인물"}</p>
+          <div>${figHtml}</div>
+        </div>
+        <div class="mini">
+          <p class="section-title" style="margin-bottom:8px;">${lang==="en"?"Key Theology":"핵심 신학"}</p>
+          <div class="info2-theology-band">${theoHtml}</div>
+        </div>
       </div>
-      <div class="mini"><h3>${t("dayFriday")}</h3>
-        <p><strong>${book.coreTexts.Friday.ref}</strong></p>
-        <p class="muted">${book.coreTexts.Friday.why}</p>
-        <p><strong>${lang==="en"?"Exegetical":"주해"}:</strong> ${book.coreTexts.Friday.exegetical}</p>
-        <p><strong>${lang==="en"?"Hermeneutical":"해석학"}:</strong> ${book.coreTexts.Friday.hermeneutical}</p>
+
+      <!-- KEY VERSE -->
+      <div class="info2-verse-box">
+        <div class="info2-verse-text">${h.keyVerseFull}</div>
       </div>
-    </div>
-    ${marginVoiceBlock()}
-  `;
+
+      ${book.covenantArc?`
+      <!-- COVENANT ARC -->
+      <div class="mini" style="border-color:${arcColor}30;">
+        <p class="section-title" style="margin-bottom:6px;">σκηνή — ${t("covenantArcLabel")}</p>
+        <p style="color:${arcColor};font-size:.9rem;margin:0 0 6px;">${book.covenantArc.label}</p>
+        <p class="muted" style="font-size:.87rem;margin:0 0 6px;line-height:1.6;">${book.covenantArc.note}</p>
+        ${book.covenantArc.skene?`<p style="font-size:.84rem;color:var(--accent2);margin:0;">${book.covenantArc.skene}</p>`:""}
+      </div>`:""}
+
+      <!-- BOOK STRUCTURE -->
+      <div class="mini">
+        <p class="section-title" style="margin-bottom:8px;">${t("structureTitle")}</p>
+        <div style="display:grid;gap:6px;">
+          ${book.structure.map((s,i)=>`<div style="display:flex;gap:10px;align-items:flex-start;">
+            <span style="background:rgba(107,159,255,.15);border-radius:6px;padding:2px 8px;font-size:.75rem;font-weight:700;color:var(--accent);flex-shrink:0;">${i+1}</span>
+            <span style="font-size:.87rem;color:var(--muted);line-height:1.5;">${s}</span>
+          </div>`).join("")}
+        </div>
+      </div>
+
+      <!-- CORE TEXTS -->
+      <div class="mini">
+        <p class="section-title" style="margin-bottom:10px;">${lang==="en"?"Core Texts — Tuesday & Friday":"핵심 본문 — 화요일 & 금요일"}</p>
+        <div class="info2-core-grid">
+          <div class="info2-core-card">
+            <div class="info2-core-day">${t("dayTuesday")}</div>
+            <div class="info2-core-ref">${book.coreTexts.Tuesday.ref}</div>
+            <div class="info2-core-why">${book.coreTexts.Tuesday.why}</div>
+            <div class="info2-core-q">${book.coreTexts.Tuesday.exegetical}</div>
+          </div>
+          <div class="info2-core-card">
+            <div class="info2-core-day">${t("dayFriday")}</div>
+            <div class="info2-core-ref">${book.coreTexts.Friday.ref}</div>
+            <div class="info2-core-why">${book.coreTexts.Friday.why}</div>
+            <div class="info2-core-q">${book.coreTexts.Friday.exegetical}</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCHOLARS -->
+      <div class="mini">
+        <p class="section-title" style="margin-bottom:8px;">${t("scholarOverlayTitle")}</p>
+        <div class="info2-scholars-grid">${scholarsHtml}</div>
+      </div>
+
+      <!-- THEMES -->
+      <div class="mini">
+        <p class="section-title" style="margin-bottom:8px;">${t("themesTitle")}</p>
+        <div class="info2-theology-band">
+          ${book.themes.map(th=>`<div class="info2-theo-chip">${th}</div>`).join("")}
+        </div>
+      </div>
+
+      ${marginVoiceBlock()}
+    </div>`;
 }
 
-// ─── SLIDES ───
+// ─── SLIDES V2 ───
 function getBookSlides(book){
+  const h = mh(currentBook);
+  const isKo = lang==="ko";
   return [
-    { title:`${book.title}: ${lang==="en"?"Big Question":"핵심 질문"}`, body:`${book.question}\n\n${book.summary}` },
-    { title:t("literaryTitle"), body:`${lang==="en"?"Author":"저자"}: ${book.literary.author}\n${lang==="en"?"Date":"연대"}: ${book.literary.date}\n${lang==="en"?"Historical Context":"역사적 배경"}: ${book.literary.historical}` },
-    { title:lang==="en"?"Chapters, Verses, Canon":"장수, 절수, 정경", body:`${book.literary.chapters}\n${book.literary.verses}\n${book.literary.canonical}` },
-    { title:t("structureTitle"), body:book.structure.map((x,i)=>`${i+1}. ${x}`).join("\n") },
-    { title:t("covenantArcLabel"), body:book.covenantArc?(book.covenantArc.label+"\n\n"+book.covenantArc.note+"\n\nσκηνή: "+(book.covenantArc.skene||"")):"" },
-    { title:lang==="en"?"Manuscript 1":"원고 1", body:`${book.manuscript[0]?.title}\n\n${book.manuscript[0]?.body}` },
-    { title:lang==="en"?"Manuscript 2":"원고 2", body:`${book.manuscript[1]?.title}\n\n${book.manuscript[1]?.body}` },
-    { title:lang==="en"?"Manuscript 3":"원고 3", body:`${book.manuscript[2]?.title}\n\n${book.manuscript[2]?.body}` },
-    { title:lang==="en"?"Manuscript 4":"원고 4", body:`${book.manuscript[3]?.title}\n\n${book.manuscript[3]?.body}` },
-    { title:t("themesTitle"), body:book.themes.map((x,i)=>`${i+1}. ${x}`).join("\n") },
-    { title:"WHERE → WHO → WHAT", body:`WHERE: ${book.triad.where}\n\nWHO: ${book.triad.who}\n\nWHAT: ${book.triad.what}\n\n${lang==="en"?"Rule: WHERE + WHAT constitute WHO":"규칙: WHERE + WHAT이 WHO를 구성한다"}` },
-    { title:t("dayTuesday"), body:`${book.coreTexts.Tuesday.ref}\n\n${book.coreTexts.Tuesday.why}\n\n${t("exeQuestion")}: ${book.coreTexts.Tuesday.exegetical}\n\n${t("hermQuestion")}: ${book.coreTexts.Tuesday.hermeneutical}` },
-    { title:t("dayFriday"), body:`${book.coreTexts.Friday.ref}\n\n${book.coreTexts.Friday.why}\n\n${t("exeQuestion")}: ${book.coreTexts.Friday.exegetical}\n\n${t("hermQuestion")}: ${book.coreTexts.Friday.hermeneutical}` },
-    { title:lang==="en"?"A/B Group Workflow":"A/B 소그룹 워크플로", body:`${t("groupA")}: ${t("aTaskBody")}\n\n${t("groupB")}: ${t("bTaskBody")}` },
-    { title:lang==="en"?"Scholar Synthesis + Quiz":"학자 종합 + 퀴즈", body:Object.entries(book.scholars).map(([k,v])=>`${k}: ${v}`).join("\n\n")+"\n\n"+book.mcq.map((m,i)=>`${i+1}. ${m.q}`).join("\n") }
+    // Slide 1: Big Question
+    { cat:"overview", barCls:"overview", title:`${book.title}`, subtitle: book.question,
+      body:`<p style="font-size:.95rem;color:var(--text);line-height:1.7;margin-bottom:14px;">${book.summary}</p>
+      <div class="info2-stats-row">${h.stats.map(s=>`<span class="info2-stat-pill">${s}</span>`).join("")}</div>` },
+
+    // Slide 2: Literary Context
+    { cat: isKo?"문학":"literary", barCls:"literary", title: t("literaryTitle"),
+      body:`<div class="slide-v2-two">
+        <div class="slide-v2-col"><div class="slide-v2-col-label" style="color:var(--accent2)">${isKo?"저자":"Author"}</div><p>${book.literary.author}</p>
+          <div class="slide-v2-col-label" style="color:var(--accent3);margin-top:10px;">${isKo?"연대":"Date"}</div><p>${book.literary.date}</p></div>
+        <div class="slide-v2-col"><div class="slide-v2-col-label" style="color:var(--accent)">${isKo?"역사적 배경":"Historical Context"}</div><p>${book.literary.historical}</p>
+          <div class="slide-v2-col-label" style="color:var(--muted);margin-top:10px;">${isKo?"장르":"Genre"}</div><p>${book.literary.genre}</p></div>
+      </div>` },
+
+    // Slide 3: Structure
+    { cat: isKo?"구조":"structure", barCls:"structure", title: t("structureTitle"),
+      body:`<ul class="slide-v2-list">${book.structure.map(s=>`<li>${s}</li>`).join("")}</ul>
+      <div style="margin-top:12px;padding:10px;background:rgba(240,201,122,.06);border-radius:10px;border:1px solid rgba(240,201,122,.2);">
+        <span style="font-size:.8rem;color:var(--accent3);">${isKo?"정경적 위치":"Canonical Position"}</span>
+        <p style="margin:4px 0 0;font-size:.87rem;">${book.literary.canonical}</p></div>` },
+
+    // Slide 4: Covenant Arc
+    { cat:"σκηνή", barCls:"covenant", title:`${t("covenantArcLabel")}: ${book.covenantArc?.label||""}`,
+      body:`<p style="font-size:.93rem;color:var(--text);line-height:1.7;margin-bottom:12px;">${book.covenantArc?.note||book.summary}</p>
+      ${book.covenantArc?.skene?`<div style="padding:10px;background:rgba(125,214,176,.07);border-radius:10px;border:1px solid rgba(125,214,176,.2);">
+        <span style="font-size:.77rem;text-transform:uppercase;letter-spacing:.08em;color:var(--accent2);">σκηνή</span>
+        <p style="margin:4px 0 0;font-size:.87rem;">${book.covenantArc.skene}</p></div>`:""}` },
+
+    // Slide 5: Manuscript 1 — Introduction
+    { cat: isKo?"원고 1":"manuscript 1", barCls:"manuscript", title: book.manuscript[0]?.title||"",
+      body:`<p style="font-size:.97rem;color:var(--text);line-height:1.75;">${book.manuscript[0]?.body||""}</p>` },
+
+    // Slide 6: Manuscript 2
+    { cat: isKo?"원고 2":"manuscript 2", barCls:"manuscript", title: book.manuscript[1]?.title||"",
+      body:`<p style="font-size:.97rem;color:var(--text);line-height:1.75;">${book.manuscript[1]?.body||""}</p>` },
+
+    // Slide 7: Manuscript 3
+    { cat: isKo?"원고 3":"manuscript 3", barCls:"manuscript", title: book.manuscript[2]?.title||"",
+      body:`<p style="font-size:.97rem;color:var(--text);line-height:1.75;">${book.manuscript[2]?.body||""}</p>` },
+
+    // Slide 8: Manuscript 4
+    { cat: isKo?"원고 4":"manuscript 4", barCls:"manuscript", title: book.manuscript[3]?.title||"",
+      body:`<p style="font-size:.97rem;color:var(--text);line-height:1.75;">${book.manuscript[3]?.body||""}</p>` },
+
+    // Slide 9: Key Events from Manuscripts
+    { cat: isKo?"핵심 사건":"key events", barCls:"manuscript", title: isKo?"핵심 원고 사건":"Key Manuscript Events",
+      body:`<div class="info2-events-grid" style="margin-top:0;">${h.keyEvents.map(ev=>`
+        <div class="info2-event-card">
+          <div class="info2-event-num">${ev.num}</div>
+          <div class="info2-event-title">${ev.title}</div>
+          <div class="info2-event-desc">${ev.desc}</div>
+        </div>`).join("")}</div>` },
+
+    // Slide 10: Themes
+    { cat: isKo?"주제":"themes", barCls:"themes", title: t("themesTitle"),
+      body:`<ul class="slide-v2-list">${book.themes.map(x=>`<li>${x}</li>`).join("")}</ul>
+      <div style="margin-top:12px;">
+        <span style="font-size:.77rem;text-transform:uppercase;letter-spacing:.08em;color:var(--accent3);">${isKo?"핵심 신학":"Key Theology"}</span>
+        <div class="info2-theology-band" style="margin-top:7px;">${h.keyTheology.map(t2=>`<div class="info2-theo-chip">${t2}</div>`).join("")}</div>
+      </div>` },
+
+    // Slide 11: WHERE→WHO→WHAT
+    { cat:"WHERE→WHO→WHAT", barCls:"triad", title:"WHERE → WHO → WHAT",
+      body:`<div class="slide-v2-triad">
+        <div class="slide-v2-triad-box w"><p class="info2-triad-label" style="color:var(--where-color);">WHERE</p><p style="font-size:.84rem;color:var(--muted);">${book.triad.where}</p></div>
+        <div class="slide-v2-triad-box h"><p class="info2-triad-label" style="color:var(--who-color);">WHO</p><p style="font-size:.84rem;color:var(--muted);">${book.triad.who}</p></div>
+        <div class="slide-v2-triad-box t"><p class="info2-triad-label" style="color:var(--what-color);">WHAT</p><p style="font-size:.84rem;color:var(--muted);">${book.triad.what}</p></div>
+      </div>
+      <div style="margin-top:12px;padding:10px;background:rgba(255,255,255,.02);border-radius:10px;border:1px solid var(--line);font-size:.87rem;color:var(--muted);">
+        ${isKo?"규칙: WHERE + WHAT이 WHO를 구성한다. 순서는 되돌릴 수 없다 — 이것은 정체성을 생성하는 문법이다.":"Rule: WHERE + WHAT constitute WHO. The order is irreversible — it is the grammar that generates identity."}</div>` },
+
+    // Slide 12: Tuesday Core Text
+    { cat: isKo?"화요일 핵심 본문":"tuesday core text", barCls:"coretexts", title:`${isKo?"화요일":"Tuesday"}: ${book.coreTexts.Tuesday.ref}`,
+      body:`<p style="font-size:.92rem;color:var(--text);margin-bottom:10px;">${book.coreTexts.Tuesday.why}</p>
+      <div class="slide-v2-col" style="margin-bottom:10px;"><div class="slide-v2-col-label" style="color:var(--accent);">${isKo?"역사적":"Historical"}</div><p>${book.coreTexts.Tuesday.historical}</p></div>
+      <div class="slide-v2-col" style="margin-bottom:10px;"><div class="slide-v2-col-label" style="color:var(--accent3);">${isKo?"주해 질문":"Exegetical"}</div><p>${book.coreTexts.Tuesday.exegetical}</p></div>
+      <div class="slide-v2-col"><div class="slide-v2-col-label" style="color:var(--accent2);">${isKo?"해석학 질문":"Hermeneutical"}</div><p>${book.coreTexts.Tuesday.hermeneutical}</p></div>` },
+
+    // Slide 13: Friday Core Text
+    { cat: isKo?"금요일 핵심 본문":"friday core text", barCls:"coretexts", title:`${isKo?"금요일":"Friday"}: ${book.coreTexts.Friday.ref}`,
+      body:`<p style="font-size:.92rem;color:var(--text);margin-bottom:10px;">${book.coreTexts.Friday.why}</p>
+      <div class="slide-v2-col" style="margin-bottom:10px;"><div class="slide-v2-col-label" style="color:var(--accent);">${isKo?"역사적":"Historical"}</div><p>${book.coreTexts.Friday.historical}</p></div>
+      <div class="slide-v2-col" style="margin-bottom:10px;"><div class="slide-v2-col-label" style="color:var(--accent3);">${isKo?"주해 질문":"Exegetical"}</div><p>${book.coreTexts.Friday.exegetical}</p></div>
+      <div class="slide-v2-col"><div class="slide-v2-col-label" style="color:var(--accent2);">${isKo?"해석학 질문":"Hermeneutical"}</div><p>${book.coreTexts.Friday.hermeneutical}</p></div>` },
+
+    // Slide 14: A/B Group Workflow
+    { cat: isKo?"소그룹 워크플로":"A/B workflow", barCls:"workflow", title: isKo?"A/B 소그룹 워크플로":"A/B Small Group Workflow",
+      body:`<div class="slide-v2-two">
+        <div class="slide-v2-col">
+          <div class="slide-v2-col-label" style="color:var(--where-color);">${t("groupA")}</div>
+          <ul class="slide-v2-list" style="margin-top:7px;">
+            <li>${isKo?"역사적 맥락 분석":"Historical context analysis"}</li>
+            <li>${isKo?"문학적 맥락 분석":"Literary context analysis"}</li>
+            <li>${isKo?"주해 질문 답변":"Answer exegetical question"}</li>
+          </ul>
+        </div>
+        <div class="slide-v2-col">
+          <div class="slide-v2-col-label" style="color:var(--who-color);">${t("groupB")}</div>
+          <ul class="slide-v2-list" style="margin-top:7px;">
+            <li>${isKo?"문화/사회적 맥락":"Cultural/social context"}</li>
+            <li>${isKo?"해석학 질문 답변":"Answer hermeneutical question"}</li>
+            <li>${isKo?"WHERE→WHO→WHAT 종합":"WHERE→WHO→WHAT synthesis"}</li>
+          </ul>
+        </div>
+      </div>
+      <div style="margin-top:12px;padding:10px;background:rgba(107,159,255,.06);border-radius:10px;border:1px solid rgba(107,159,255,.2);font-size:.86rem;">
+        ${isKo?"같은 본문 · 서로 다른 과제 · 함께 보고":"Same text · Different tasks · Report to each other"}</div>` },
+
+    // Slide 15: Scholar Synthesis + Key Verse
+    { cat: isKo?"학자 종합":"scholars", barCls:"scholars", title: isKo?"학자 종합":"Scholar Synthesis",
+      body:`<div class="slide-v2-scholars">${Object.entries(book.scholars).slice(0,4).map(([k,v])=>`
+        <div class="slide-v2-scholar"><strong>${k}</strong> — ${v}</div>`).join("")}</div>
+      <div style="margin-top:12px;padding:10px;background:rgba(240,201,122,.06);border-radius:10px;border:1px solid rgba(240,201,122,.2);">
+        <p style="font-family:'Libre Baskerville',serif;font-style:italic;color:var(--accent3);font-size:.9rem;margin:0;line-height:1.6;">${h.keyVerseFull}</p>
+      </div>` },
+
+    // Slide 16: Structure Flowchart Overview
+    { cat: isKo?"구조 흐름":"flow", barCls:"structure", title: isKo?"단락 흐름도":"Section Flow",
+      body:`<div style="display:flex;flex-direction:column;gap:7px;">${
+        (structureDetail[currentBook]?.[lang]||structureDetail[currentBook]?.en)?.sections?.map((s,i)=>{
+          const clrs=["var(--accent)","var(--accent2)","var(--accent3)","var(--danger)","var(--accent)","var(--accent2)","var(--accent3)"];
+          return `<div style="display:flex;align-items:center;gap:10px;padding:7px 12px;border-radius:8px;border:1px solid ${clrs[i%clrs.length]}33;background:${clrs[i%clrs.length]}08;">
+            <span style="font-size:.72rem;color:${clrs[i%clrs.length]};font-weight:700;min-width:80px;">${s.ref}</span>
+            <span style="font-size:.84rem;color:var(--text);">${s.label}</span>
+          </div>`;
+        }).join("") || ""
+      }</div>` },
+
+    // Slide 17: Section Breakdown Part 1
+    { cat: isKo?"단락 1–4":"sections 1–4", barCls:"structure", title: isKo?"단락 분석 1":"Section Analysis 1",
+      body:`<div style="display:flex;flex-direction:column;gap:10px;">${
+        (structureDetail[currentBook]?.[lang]||structureDetail[currentBook]?.en)?.sections?.slice(0,4).map((s,i)=>{
+          const clrs=["var(--accent)","var(--accent2)","var(--accent3)","var(--danger)"];
+          return `<div style="padding:10px 14px;border-radius:10px;border-left:3px solid ${clrs[i]};background:${clrs[i]}0a;">
+            <div style="font-size:.75rem;color:${clrs[i]};font-weight:700;margin-bottom:3px;">${s.ref} — ${s.label}</div>
+            <div style="font-size:.85rem;color:var(--text);line-height:1.6;">${s.desc}</div>
+          </div>`;
+        }).join("") || ""
+      }</div>` },
+
+    // Slide 18: Section Breakdown Part 2
+    { cat: isKo?"단락 5–7":"sections 5–7", barCls:"structure", title: isKo?"단락 분석 2":"Section Analysis 2",
+      body:`<div style="display:flex;flex-direction:column;gap:10px;">${
+        (structureDetail[currentBook]?.[lang]||structureDetail[currentBook]?.en)?.sections?.slice(4).map((s,i)=>{
+          const clrs=["var(--accent)","var(--accent2)","var(--accent3)"];
+          return `<div style="padding:10px 14px;border-radius:10px;border-left:3px solid ${clrs[i%clrs.length]};background:${clrs[i%clrs.length]}0a;">
+            <div style="font-size:.75rem;color:${clrs[i%clrs.length]};font-weight:700;margin-bottom:3px;">${s.ref} — ${s.label}</div>
+            <div style="font-size:.85rem;color:var(--text);line-height:1.6;">${s.desc}</div>
+          </div>`;
+        }).join("") || ""
+      }</div>` },
+
+    // Slide 19: Chiastic Structure
+    { cat: isKo?"교차 구조":"chiasm", barCls:"structure", title: isKo?"교차 구조 분석":"Chiastic Structure",
+      body:(()=>{
+        const sd19=structureDetail[currentBook]?.[lang]||structureDetail[currentBook]?.en;
+        const ch=sd19?.chiasm;
+        if(!ch) return isKo?"<p>데이터 없음</p>":"<p>No data</p>";
+        const rows=ch.lines.map(ln=>{
+          const bg=ln.center?"background:rgba(240,201,122,.06);padding:8px 12px;border-radius:8px;border:1px solid rgba(240,201,122,.2);":"padding:3px 0;";
+          const lc=ln.center?"color:var(--accent3);":"color:var(--accent);";
+          const tc=ln.center?"color:var(--accent3);font-weight:600;":"color:var(--text);";
+          return `<div style="display:flex;gap:12px;align-items:flex-start;${bg}"><span style="min-width:26px;font-size:.85rem;font-weight:700;${lc}">${ln.a}</span><span style="font-size:.85rem;${tc}line-height:1.5;">— ${ln.text}</span></div>`;
+        }).join("");
+        return `<p style="font-size:.8rem;font-style:italic;color:var(--muted);margin-bottom:14px;">${ch.label}</p><div style="display:flex;flex-direction:column;gap:7px;">${rows}</div>`;
+      })() },
+
+    // Slide 20: Manuscript Deep Dive 5
+    { cat: isKo?"원고 5":"manuscript 5", barCls:"manuscript", title: book.manuscript[4]?.title||"",
+      body:`<p style="font-size:.97rem;color:var(--text);line-height:1.75;">${book.manuscript[4]?.body||""}</p>` },
+
+    // Slide 21: Manuscript Deep Dive 6
+    { cat: isKo?"원고 6":"manuscript 6", barCls:"manuscript", title: book.manuscript[5]?.title||"",
+      body:`<p style="font-size:.97rem;color:var(--text);line-height:1.75;">${book.manuscript[5]?.body||""}</p>` },
+
+    // Slide 22: Manuscript Deep Dive 7
+    { cat: isKo?"원고 7":"manuscript 7", barCls:"manuscript", title: book.manuscript[6]?.title||"",
+      body:`<p style="font-size:.97rem;color:var(--text);line-height:1.75;">${book.manuscript[6]?.body||""}</p>` },
+
+    // Slide 23: Manuscript Deep Dive 8
+    { cat: isKo?"원고 8":"manuscript 8", barCls:"manuscript", title: book.manuscript[7]?.title||"",
+      body:`<p style="font-size:.97rem;color:var(--text);line-height:1.75;">${book.manuscript[7]?.body||""}</p>` },
+
+    // Slide 24: Matrix Grammar / Matrix Mode Analysis
+    { cat: isKo?"매트릭스 문법":"matrix grammar", barCls:"covenant", title: isKo?"매트릭스 문법 분석":"Matrix Grammar Analysis",
+      body:`<div style="display:flex;flex-direction:column;gap:12px;">
+        <div style="padding:12px;border-radius:10px;background:rgba(107,159,255,.07);border:1px solid rgba(107,159,255,.2);">
+          <div style="font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin-bottom:6px;">${isKo?"닫힌 매트릭스 ✗ — 배제의 위험":"✗ CLOSED WOMB — Risk of Exclusion"}</div>
+          <p style="font-size:.85rem;color:var(--text);margin:0;line-height:1.6;">${isKo?"이 책에서 누가 문 밖에 놓일 위험에 처하는가? 어떤 구조가 언약 공간에서 취약한 자를 밀어내는가?":"Who in this book risks being left outside the door? What structures push the vulnerable out of covenant space?"}</p>
+        </div>
+        <div style="padding:12px;border-radius:10px;background:rgba(240,201,122,.07);border:1px solid rgba(240,201,122,.2);">
+          <div style="font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--accent3);margin-bottom:6px;">${isKo?"조기 추방 ↯ — 형성 전 이탈":"↯ PREMATURE EXPULSION — Dislodged Before Formed"}</div>
+          <p style="font-size:.85rem;color:var(--text);margin:0;line-height:1.6;">${isKo?"누가 충분히 형성되기 전에 분리되는가? 구조적 배열이 아직 뿌리내리지 못한 자들을 어떻게 다루는가?":"Who is separated before being sufficiently formed? How does the structural arrangement treat those not yet rooted?"}</p>
+        </div>
+        <div style="padding:12px;border-radius:10px;background:rgba(125,214,176,.07);border:1px solid rgba(125,214,176,.2);">
+          <div style="font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--accent2);margin-bottom:6px;">${isKo?"생명 출산 ⚡ — 분리-근접 문법":"⚡ BIRTH — Separation-for-Proximity Grammar"}</div>
+          <p style="font-size:.85rem;color:var(--text);margin:0;line-height:1.6;">${isKo?"이 책 어디에서 배제가 아닌 근접을 위한 분리가 일어나는가? 어떤 구조적 배열이 새 창조를 가능하게 하는가?":"Where in this book does separation happen for proximity rather than exclusion? What structural arrangement makes new creation possible?"}</p>
+        </div>
+      </div>` },
+
+    // Slide 25: Formation Summary — WHERE-WHO-WHAT Synthesis
+    { cat: isKo?"형성 종합":"formation", barCls:"triad", title: isKo?"형성 종합":"Formation Synthesis",
+      body:`<div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="slide-v2-triad" style="margin-bottom:0;">
+          <div class="slide-v2-triad-box w"><p class="info2-triad-label" style="color:var(--where-color);">WHERE</p><p style="font-size:.82rem;color:var(--muted);">${book.triad.where}</p></div>
+          <div class="slide-v2-triad-box h"><p class="info2-triad-label" style="color:var(--who-color);">WHO</p><p style="font-size:.82rem;color:var(--muted);">${book.triad.who}</p></div>
+          <div class="slide-v2-triad-box t"><p class="info2-triad-label" style="color:var(--what-color);">WHAT</p><p style="font-size:.82rem;color:var(--muted);">${book.triad.what}</p></div>
+        </div>
+        <div style="padding:10px 14px;background:rgba(255,255,255,.02);border-radius:10px;border:1px solid var(--line);">
+          <div style="font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--accent3);margin-bottom:6px;">${isKo?"이 책이 지금 나에게 무엇을 요청하는가?":"What Does This Book Ask of Me Now?"}</div>
+          <p style="font-size:.87rem;color:var(--text);margin:0;line-height:1.7;">${book.question}</p>
+        </div>
+        <div style="padding:10px 14px;background:rgba(240,201,122,.06);border-radius:10px;border:1px solid rgba(240,201,122,.2);">
+          <p style="font-family:'Libre Baskerville',serif;font-style:italic;color:var(--accent3);font-size:.88rem;margin:0;line-height:1.7;">${h.keyVerseFull}</p>
+        </div>
+      </div>` }
   ];
 }
 
@@ -1810,11 +2801,18 @@ function renderSlidesTab(book){
         <button class="slide-btn" id="nextSlideBtn">${t("slideNext")}</button>
       </div>
     </div>
-    <div class="slide-nav">${slides.map((s,i)=>`<button class="slide-btn${i===idx?" active":""}" data-slide="${i}">${i+1}</button>`).join("")}</div>
-    <div class="slide-card">
-      <div class="slide-number">${t("slideJump")} ${idx+1}</div>
-      <h3 class="slide-title">${slide.title}</h3>
-      <div class="slide-body">${slide.body}</div>
+    <div class="slide-nav">${slides.map((s,i)=>`<button class="slide-btn${i===idx?" active":""}" data-slide="${i}" title="${s.cat}">${i+1}</button>`).join("")}</div>
+    <div class="slide-v2">
+      <div class="slide-v2-bar ${slide.barCls}"></div>
+      <div class="slide-v2-inner">
+        <div class="slide-v2-eyebrow">
+          <span class="slide-v2-num">${lang==="en"?"SLIDE":"슬라이드"} ${idx+1} / ${slides.length}</span>
+          <span class="slide-v2-category">${slide.cat}</span>
+        </div>
+        <h3 class="slide-v2-title">${slide.title}</h3>
+        ${slide.subtitle?`<p style="color:var(--accent2);font-size:1rem;font-weight:600;margin:0 0 14px;">${slide.subtitle}</p>`:""}
+        <div class="slide-v2-body">${slide.body}</div>
+      </div>
     </div>
   </div>`;
   tc.querySelectorAll("[data-slide]").forEach(b=>{ b.onclick=()=>{ currentSlideIndex=Number(b.dataset.slide); renderTabContent(); }; });
@@ -1899,6 +2897,41 @@ function generateOutput(){
     }
   }
   document.getElementById("generatedOutput").textContent = out;
+}
+
+// ─── MCQ CORRECT ANSWERS ───
+// Each array: [index of correct answer (0-based)] for each question
+const mcqAnswers = {
+  Joshua:  { book:[1,1,0], whole:[1,2,0,2,2,2,1] },
+  Judges:  { book:[0,1,0], whole:[1,2,0,2,2,2,1] },
+  Samuel:  { book:[1,1,2], whole:[1,2,0,2,2,2,1] },
+  Kings:   { book:[1,1,2], whole:[1,2,0,2,2,2,1] },
+  Chronicles:{ book:[1,1,1], whole:[1,2,0,2,2,2,1] }
+};
+
+function checkMcq(group, idx, chosen, _unused){
+  const bookKey = currentBook;
+  const correct = group==="b"
+    ? (mcqAnswers[bookKey]?.book[parseInt(idx)] ?? 0)
+    : (mcqAnswers[bookKey]?.whole[parseInt(idx)] ?? 0);
+  const mcqEl = document.getElementById(`mcq_${group}_${idx}`);
+  const resultEl = document.getElementById(`mcqr_${group}_${idx}`);
+  if(!mcqEl||resultEl.classList.contains("show")) return; // already answered
+  const opts = mcqEl.querySelectorAll(".mcq-option");
+  opts.forEach((o,i)=>{
+    o.classList.add("disabled");
+    if(i===correct) o.classList.add(chosen===i?"correct":"reveal");
+    else if(i===chosen) o.classList.add("wrong");
+  });
+  mcqEl.classList.add("answered");
+  resultEl.classList.add("show");
+  if(chosen===correct){
+    resultEl.classList.add("ok");
+    resultEl.textContent = lang==="en"?"✓ Correct":"✓ 정답";
+  } else {
+    resultEl.classList.add("fail");
+    resultEl.textContent = lang==="en"?`✗ The correct answer is ${String.fromCharCode(65+correct)}.`:`✗ 정답은 ${String.fromCharCode(65+correct)}번입니다.`;
+  }
 }
 
 // ─── RENDER ALL ───
