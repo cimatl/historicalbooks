@@ -399,9 +399,98 @@
       color:var(--text);
     }
 
+    .infographic-page{
+      display:grid;
+      gap:16px;
+    }
+    .info-hero{
+      display:grid;
+      grid-template-columns:1.2fr .8fr;
+      gap:16px;
+    }
+    .info-big{
+      font-size:1.06rem;
+      line-height:1.7;
+      color:var(--text);
+    }
+    .info-band{
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:14px;
+    }
+    .info-stat{
+      border:1px solid var(--line);
+      border-radius:16px;
+      background:rgba(255,255,255,.03);
+      padding:14px;
+    }
+    .info-stat strong{
+      display:block;
+      margin-bottom:8px;
+      font-size:1rem;
+    }
+    .info-list{
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:14px;
+    }
+
+    .slide-shell{
+      display:grid;
+      gap:14px;
+    }
+    .slide-controls{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+    .slide-nav{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+    }
+    .slide-btn{
+      border:1px solid var(--line);
+      background:var(--chip);
+      color:var(--text);
+      padding:9px 12px;
+      border-radius:12px;
+      cursor:pointer;
+      font:inherit;
+    }
+    .slide-btn.active{
+      border-color:var(--accent);
+      background:#293a78;
+    }
+    .slide-card{
+      min-height:420px;
+      border:1px solid var(--line);
+      border-radius:20px;
+      background:linear-gradient(180deg,#18224a 0%, #101832 100%);
+      padding:22px;
+    }
+    .slide-number{
+      color:var(--accent2);
+      font-size:.86rem;
+      text-transform:uppercase;
+      letter-spacing:.08em;
+      margin-bottom:10px;
+    }
+    .slide-title{
+      font-size:1.5rem;
+      margin:0 0 12px 0;
+    }
+    .slide-body{
+      color:var(--text);
+      line-height:1.7;
+      white-space:pre-wrap;
+    }
+
     @media (max-width: 980px){
       .app{grid-template-columns:1fr}
-      .hero,.grid.two,.grid.three,.grid.four,.lit-grid{grid-template-columns:1fr}
+      .hero,.grid.two,.grid.three,.grid.four,.lit-grid,.info-hero,.info-band,.info-list{grid-template-columns:1fr}
       .sidebar,.main{min-height:auto}
       header{position:static}
     }
@@ -500,6 +589,8 @@
         <button class="tab" data-tab="coretexts" id="tabCoreTexts"></button>
         <button class="tab" data-tab="bookquiz" id="tabBookQuiz"></button>
         <button class="tab" data-tab="wholequiz" id="tabWholeQuiz"></button>
+        <button class="tab" data-tab="infographic" id="tabInfographic"></button>
+        <button class="tab" data-tab="slides" id="tabSlides"></button>
       </div>
       <div id="tabContent"></div>
     </div>
@@ -538,11 +629,12 @@ let currentBook = "Joshua";
 let activeTab = "overview";
 let activeDay = "Tuesday";
 let activeScholars = new Set(["Collins","Childs","Anderson","Brueggemann"]);
+let currentSlideIndex = 0;
 
 const ui = {
   en: {
     appTitle: "MetaArchitect Historical Books Transformative App",
-    appSubtitle: "A bilingual transformative learning app for Joshua, Judges, Samuel, Kings, and Chronicles. It integrates literary study, guided manuscript reading, triadic ontology, Tuesday/Friday core texts, A/B small-group tasks, book quizzes, and cumulative manuscript review.",
+    appSubtitle: "A bilingual transformative learning app for Joshua, Judges, Samuel, Kings, and Chronicles. It integrates literary study, guided manuscript reading, triadic ontology, Tuesday/Friday core texts, A/B small-group tasks, book quizzes, infographic pages, and 15-slide teaching views.",
     navTitle: "Book Navigator",
     workflowTitle: "Class Workflow",
     workflowSummary: "Five large book groups are split into A and B small groups. A and B work on the same core text, but with different tasks. Tuesday and Friday each use one core text per book.",
@@ -583,6 +675,8 @@ const ui = {
     tabCoreTexts: "Tue / Fri Core Texts",
     tabBookQuiz: "Book MCQ",
     tabWholeQuiz: "Whole Manuscript MCQ",
+    tabInfographic: "Infographic",
+    tabSlides: "15 Slides",
     structureTitle: "Book Structure",
     functionTitle: "Interpretive Function",
     themesTitle: "Core Themes",
@@ -610,14 +704,19 @@ const ui = {
     blankWrite: "Write your answer here...",
     bookQuizTitle: "3 MCQs for this book",
     wholeQuizTitle: "7 cumulative MCQs for the whole manuscript",
+    infographicTitle: "One-Page Infographic",
+    slidesTitle: "15-Slide Teaching View",
+    slidePrev: "Previous",
+    slideNext: "Next",
+    slideJump: "Slide",
     audienceOptions: ["Beginners","Seminary students","Graduate / MDiv","Doctoral / scholars","Church leaders"],
     modeOptions: ["Overview","Lecture","Triadic analysis","Scholar synthesis","Group task guide","Assessment / quiz","Formation prompt"],
     lengthOptions: ["Short","Medium","Long"],
-    badges: ["5 Book Groups","A/B Small Groups","Same Text / Different Task","Tuesday Core Texts","Friday Core Texts","3 Book MCQs","7 Whole-Manuscript MCQs"]
+    badges: ["5 Book Groups","A/B Small Groups","Same Text / Different Task","Tuesday Core Texts","Friday Core Texts","3 Book MCQs","7 Whole-Manuscript MCQs","1 Infographic / Book","15 Slides / Book"]
   },
   ko: {
     appTitle: "메타아키텍트 역사서 변혁형 앱",
-    appSubtitle: "여호수아, 사사기, 사무엘, 열왕기, 역대기를 위한 한영 이중언어 변혁형 학습 앱입니다. 문학 섹션, 단계별 원고 읽기, 삼중 존재론, 화/금 핵심 본문, A/B 소그룹 과제, 책별 퀴즈, 전체 원고 누적 퀴즈를 통합합니다.",
+    appSubtitle: "여호수아, 사사기, 사무엘, 열왕기, 역대기를 위한 한영 이중언어 변혁형 학습 앱입니다. 문학 섹션, 단계별 원고 읽기, 삼중 존재론, 화/금 핵심 본문, A/B 소그룹 과제, 책별 퀴즈, 인포그래픽, 15개 슬라이드 보기를 통합합니다.",
     navTitle: "책 탐색",
     workflowTitle: "수업 워크플로",
     workflowSummary: "다섯 개의 큰 책 그룹을 A/B 소그룹으로 나누고, A와 B는 같은 핵심 본문을 받되 다른 과제를 수행합니다. 화요일과 금요일에 각각 책별 핵심 본문 하나씩 사용합니다.",
@@ -658,6 +757,8 @@ const ui = {
     tabCoreTexts: "화 / 금 핵심 본문",
     tabBookQuiz: "책별 객관식",
     tabWholeQuiz: "전체 원고 객관식",
+    tabInfographic: "인포그래픽",
+    tabSlides: "15개 슬라이드",
     structureTitle: "책 구조",
     functionTitle: "해석적 기능",
     themesTitle: "핵심 주제",
@@ -685,10 +786,15 @@ const ui = {
     blankWrite: "여기에 답안을 작성하세요...",
     bookQuizTitle: "이 책의 3개 객관식",
     wholeQuizTitle: "전체 원고 누적 7개 객관식",
+    infographicTitle: "한 페이지 인포그래픽",
+    slidesTitle: "15개 슬라이드 보기",
+    slidePrev: "이전",
+    slideNext: "다음",
+    slideJump: "슬라이드",
     audienceOptions: ["초심자","신학생","대학원 / MDiv","박사 / 학자","교회 리더"],
     modeOptions: ["개요","강의","삼중 분석","학자 종합","소그룹 과제 가이드","평가 / 퀴즈","형성 프롬프트"],
     lengthOptions: ["짧게","중간","길게"],
-    badges: ["5개 책 그룹","A/B 소그룹","같은 본문 / 다른 과제","화요일 핵심 본문","금요일 핵심 본문","책별 3문항","전체 원고 7문항"]
+    badges: ["5개 책 그룹","A/B 소그룹","같은 본문 / 다른 과제","화요일 핵심 본문","금요일 핵심 본문","책별 3문항","전체 원고 7문항","책별 인포그래픽","책별 15개 슬라이드"]
   }
 };
 
@@ -1754,6 +1860,8 @@ function renderUI(){
   document.getElementById("tabCoreTexts").textContent = t("tabCoreTexts");
   document.getElementById("tabBookQuiz").textContent = t("tabBookQuiz");
   document.getElementById("tabWholeQuiz").textContent = t("tabWholeQuiz");
+  document.getElementById("tabInfographic").textContent = t("tabInfographic");
+  document.getElementById("tabSlides").textContent = t("tabSlides");
 
   const audience = document.getElementById("audience");
   const audienceVal = audience.value || "";
@@ -1803,7 +1911,12 @@ function renderBookButtons(){
     const btn = document.createElement("button");
     btn.className = "book-btn" + (name===currentBook ? " active":"");
     btn.innerHTML = `<strong>${book.title}</strong><small>${book.question}</small>`;
-    btn.onclick = ()=>{ currentBook = name; activeTab = "overview"; renderAll(); };
+    btn.onclick = ()=>{
+      currentBook = name;
+      activeTab = "overview";
+      currentSlideIndex = 0;
+      renderAll();
+    };
     list.appendChild(btn);
   });
 }
@@ -1845,7 +1958,7 @@ function renderLiterary(book){
     <div class="mini">
       <h3>${t("literaryTitle")}</h3>
       <div class="lit-grid">
-        <div class="lit-item"><strong>${lang==="en"?"Author / Authorship":"저자 / 저작권위"}</strong><div class="muted">${book.literary.author}</div></div>
+        <div class="lit-item"><strong>${lang==="en"?"Author / Authorship":"저자 / 저작"}</strong><div class="muted">${book.literary.author}</div></div>
         <div class="lit-item"><strong>${lang==="en"?"Date":"연대"}</strong><div class="muted">${book.literary.date}</div></div>
         <div class="lit-item"><strong>${lang==="en"?"Historical Context":"역사적 배경"}</strong><div class="muted">${book.literary.historical}</div></div>
         <div class="lit-item"><strong>${lang==="en"?"Chapters + Verses":"장수 + 절수"}</strong><div class="muted">${book.literary.chapters}; ${book.literary.verses}</div></div>
@@ -1960,6 +2073,211 @@ function renderWholeQuiz(){
   `;
 }
 
+function getBookSlides(book){
+  return [
+    {
+      title: lang==="en" ? `${book.title}: Title and Big Question` : `${book.title}: 제목과 핵심 질문`,
+      body: `${t("questionPrefix")} ${book.question}\n\n${book.summary}`
+    },
+    {
+      title: lang==="en" ? "Literary Section" : "문학 섹션",
+      body: `${lang==="en"?"Author / Authorship":"저자 / 저작"}: ${book.literary.author}\n${lang==="en"?"Date":"연대"}: ${book.literary.date}\n${lang==="en"?"Historical Context":"역사적 배경"}: ${book.literary.historical}`
+    },
+    {
+      title: lang==="en" ? "Chapters, Verses, Canonical Location" : "장수, 절수, 정경 위치",
+      body: `${lang==="en"?"Chapters":"장수"}: ${book.literary.chapters}\n${lang==="en"?"Verses":"절수"}: ${book.literary.verses}\n${lang==="en"?"Canonical Location":"정경적 위치"}: ${book.literary.canonical}`
+    },
+    {
+      title: lang==="en" ? "Book Structure" : "책 구조",
+      body: book.structure.map((x,i)=>`${i+1}. ${x}`).join("\n")
+    },
+    {
+      title: lang==="en" ? "Manuscript Section 1" : "원고 섹션 1",
+      body: `${book.manuscript[0]?.title || ""}\n\n${book.manuscript[0]?.body || ""}`
+    },
+    {
+      title: lang==="en" ? "Manuscript Section 2" : "원고 섹션 2",
+      body: `${book.manuscript[1]?.title || ""}\n\n${book.manuscript[1]?.body || ""}`
+    },
+    {
+      title: lang==="en" ? "Manuscript Section 3" : "원고 섹션 3",
+      body: `${book.manuscript[2]?.title || ""}\n\n${book.manuscript[2]?.body || ""}`
+    },
+    {
+      title: lang==="en" ? "Manuscript Section 4" : "원고 섹션 4",
+      body: `${book.manuscript[3]?.title || ""}\n\n${book.manuscript[3]?.body || ""}`
+    },
+    {
+      title: lang==="en" ? "Core Themes" : "핵심 주제",
+      body: book.themes.map((x,i)=>`${i+1}. ${x}`).join("\n")
+    },
+    {
+      title: lang==="en" ? "Triadic Ontology" : "삼중 존재론",
+      body: `WHERE: ${book.triad.where}\n\nWHO: ${book.triad.who}\n\nWHAT: ${book.triad.what}\n\n${t("ruleText")}`
+    },
+    {
+      title: lang==="en" ? "Tuesday Core Text" : "화요일 핵심 본문",
+      body: `${book.coreTexts.Tuesday.ref}\n\n${lang==="en"?"Why it matters":"왜 중요한가"}: ${book.coreTexts.Tuesday.why}\n\n${lang==="en"?"Exegetical Question":"주해 질문"}: ${book.coreTexts.Tuesday.exegetical}\n\n${lang==="en"?"Hermeneutical Question":"해석학 질문"}: ${book.coreTexts.Tuesday.hermeneutical}`
+    },
+    {
+      title: lang==="en" ? "Friday Core Text" : "금요일 핵심 본문",
+      body: `${book.coreTexts.Friday.ref}\n\n${lang==="en"?"Why it matters":"왜 중요한가"}: ${book.coreTexts.Friday.why}\n\n${lang==="en"?"Exegetical Question":"주해 질문"}: ${book.coreTexts.Friday.exegetical}\n\n${lang==="en"?"Hermeneutical Question":"해석학 질문"}: ${book.coreTexts.Friday.hermeneutical}`
+    },
+    {
+      title: lang==="en" ? "A/B Group Workflow" : "A/B 소그룹 워크플로",
+      body: `${t("groupA")}: ${t("aTaskBody")}\n\n${t("groupB")}: ${t("bTaskBody")}`
+    },
+    {
+      title: lang==="en" ? "Scholar Synthesis" : "학자 종합",
+      body: Object.entries(book.scholars).map(([k,v])=>`${k}: ${v}`).join("\n\n")
+    },
+    {
+      title: lang==="en" ? "Review and Quiz" : "복습과 퀴즈",
+      body: `${t("bookQuizTitle")}\n\n${book.mcq.map((m,i)=>`${i+1}. ${m.q}`).join("\n")}`
+    }
+  ];
+}
+
+function renderInfographic(book){
+  return `
+    <div class="infographic-page">
+      <div class="mini">
+        <h3>${t("infographicTitle")}</h3>
+      </div>
+
+      <div class="info-hero">
+        <div class="mini">
+          <h3>${book.title}</h3>
+          <div class="info-big">${t("questionPrefix")} ${book.question}</div>
+          <p class="muted" style="margin-top:12px;">${book.summary}</p>
+        </div>
+        <div class="mini">
+          <h3>${t("literaryTitle")}</h3>
+          <p><strong>${lang==="en"?"Author":"저자"}</strong><br>${book.literary.author}</p>
+          <p><strong>${lang==="en"?"Date":"연대"}</strong><br>${book.literary.date}</p>
+          <p><strong>${lang==="en"?"Chapters + Verses":"장수 + 절수"}</strong><br>${book.literary.chapters}; ${book.literary.verses}</p>
+        </div>
+      </div>
+
+      <div class="info-band">
+        <div class="info-stat">
+          <strong>WHERE</strong>
+          <div class="muted">${book.triad.where}</div>
+        </div>
+        <div class="info-stat">
+          <strong>WHO</strong>
+          <div class="muted">${book.triad.who}</div>
+        </div>
+        <div class="info-stat">
+          <strong>WHAT</strong>
+          <div class="muted">${book.triad.what}</div>
+        </div>
+      </div>
+
+      <div class="info-list">
+        <div class="mini">
+          <h3>${t("structureTitle")}</h3>
+          <ul>${book.structure.map(x=>`<li>${x}</li>`).join("")}</ul>
+        </div>
+        <div class="mini">
+          <h3>${t("themesTitle")}</h3>
+          <ul>${book.themes.map(x=>`<li>${x}</li>`).join("")}</ul>
+        </div>
+      </div>
+
+      <div class="grid two">
+        <div class="mini">
+          <h3>${t("dayTuesday")}</h3>
+          <p><strong>${book.coreTexts.Tuesday.ref}</strong></p>
+          <p class="muted">${book.coreTexts.Tuesday.why}</p>
+          <p><strong>${lang==="en"?"Exegetical":"주해"}</strong>: ${book.coreTexts.Tuesday.exegetical}</p>
+          <p><strong>${lang==="en"?"Hermeneutical":"해석학"}</strong>: ${book.coreTexts.Tuesday.hermeneutical}</p>
+        </div>
+        <div class="mini">
+          <h3>${t("dayFriday")}</h3>
+          <p><strong>${book.coreTexts.Friday.ref}</strong></p>
+          <p class="muted">${book.coreTexts.Friday.why}</p>
+          <p><strong>${lang==="en"?"Exegetical":"주해"}</strong>: ${book.coreTexts.Friday.exegetical}</p>
+          <p><strong>${lang==="en"?"Hermeneutical":"해석학"}</strong>: ${book.coreTexts.Friday.hermeneutical}</p>
+        </div>
+      </div>
+
+      <div class="grid two">
+        <div class="mini">
+          <h3>${t("groupA")}</h3>
+          <p>${t("aTaskBody")}</p>
+        </div>
+        <div class="mini">
+          <h3>${t("groupB")}</h3>
+          <p>${t("bTaskBody")}</p>
+        </div>
+      </div>
+
+      <div class="mini">
+        <h3>${t("bookQuizTitle")}</h3>
+        <ul>${book.mcq.map(m=>`<li>${m.q}</li>`).join("")}</ul>
+      </div>
+    </div>
+  `;
+}
+
+function renderSlides(book){
+  const slides = getBookSlides(book);
+  const safeIndex = Math.max(0, Math.min(currentSlideIndex, slides.length - 1));
+  currentSlideIndex = safeIndex;
+  const slide = slides[safeIndex];
+
+  return `
+    <div class="slide-shell">
+      <div class="slide-controls">
+        <div class="pill">${t("slidesTitle")} — ${safeIndex + 1} / ${slides.length}</div>
+        <div class="slide-nav">
+          <button class="slide-btn" id="prevSlideBtn">${t("slidePrev")}</button>
+          <button class="slide-btn" id="nextSlideBtn">${t("slideNext")}</button>
+        </div>
+      </div>
+
+      <div class="slide-nav">
+        ${slides.map((s,i)=>`
+          <button class="slide-btn ${i===safeIndex ? "active" : ""}" data-slide="${i}">
+            ${i+1}
+          </button>
+        `).join("")}
+      </div>
+
+      <div class="slide-card">
+        <div class="slide-number">${t("slideJump")} ${safeIndex + 1}</div>
+        <h3 class="slide-title">${slide.title}</h3>
+        <div class="slide-body">${slide.body}</div>
+      </div>
+    </div>
+  `;
+}
+
+function attachSlideHandlers(book){
+  const slides = getBookSlides(book);
+  document.querySelectorAll("[data-slide]").forEach(btn=>{
+    btn.onclick = ()=>{
+      currentSlideIndex = Number(btn.dataset.slide);
+      renderTabContent();
+    };
+  });
+  const prev = document.getElementById("prevSlideBtn");
+  const next = document.getElementById("nextSlideBtn");
+  if(prev){
+    prev.onclick = ()=>{
+      currentSlideIndex = Math.max(0, currentSlideIndex - 1);
+      renderTabContent();
+    };
+  }
+  if(next){
+    next.onclick = ()=>{
+      currentSlideIndex = Math.min(slides.length - 1, currentSlideIndex + 1);
+      renderTabContent();
+    };
+  }
+}
+
 function renderTabContent(){
   const book = bookData(currentBook);
   const tabContent = document.getElementById("tabContent");
@@ -2059,6 +2377,15 @@ function renderTabContent(){
   if(activeTab === "wholequiz"){
     tabContent.innerHTML = renderWholeQuiz();
   }
+
+  if(activeTab === "infographic"){
+    tabContent.innerHTML = renderInfographic(book);
+  }
+
+  if(activeTab === "slides"){
+    tabContent.innerHTML = renderSlides(book);
+    attachSlideHandlers(book);
+  }
 }
 
 function installTabs(){
@@ -2066,6 +2393,7 @@ function installTabs(){
     tab.classList.toggle("active", tab.dataset.tab === activeTab);
     tab.onclick = ()=>{
       activeTab = tab.dataset.tab;
+      if(activeTab === "slides") currentSlideIndex = 0;
       installTabs();
       renderTabContent();
     };
@@ -2286,11 +2614,11 @@ function renderAll(){
 
 document.getElementById("langEn").onclick = ()=> setLanguage("en");
 document.getElementById("langKo").onclick = ()=> setLanguage("ko");
-
 document.getElementById("generateBtn").onclick = generateOutput;
 document.getElementById("resetBtn").onclick = ()=>{
   activeScholars = new Set(["Collins","Childs","Anderson","Brueggemann"]);
   activeDay = "Tuesday";
+  currentSlideIndex = 0;
   document.getElementById("customPrompt").value = "";
   renderUI();
   renderAll();
