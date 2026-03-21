@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MetaArchitect Historical Books Explorer</title>
+  <title>MetaArchitect Historical Books Transformative App</title>
   <style>
     :root{
       --bg:#0b1020;
@@ -13,10 +13,13 @@
       --muted:#aab6dc;
       --accent:#77a8ff;
       --accent2:#98e0c8;
+      --warn:#ffd27a;
+      --danger:#ff8f8f;
       --line:#2b3766;
       --chip:#223061;
       --shadow:0 10px 30px rgba(0,0,0,.25);
       --radius:18px;
+      --ok:#74d3ae;
     }
     *{box-sizing:border-box}
     body{
@@ -26,13 +29,20 @@
       color:var(--text);
     }
     header{
-      padding:28px 24px 18px;
+      padding:24px 20px 16px;
       border-bottom:1px solid var(--line);
       position:sticky;
       top:0;
       backdrop-filter:blur(10px);
-      background:rgba(11,16,32,.88);
+      background:rgba(11,16,32,.9);
       z-index:10;
+    }
+    .topbar{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap:14px;
+      flex-wrap:wrap;
     }
     h1{
       margin:0 0 8px 0;
@@ -43,19 +53,11 @@
       color:var(--muted);
       max-width:1000px;
       line-height:1.45;
-      font-size:.97rem;
-    }
-    .topbar{
-      display:flex;
-      justify-content:space-between;
-      align-items:flex-start;
-      gap:16px;
-      flex-wrap:wrap;
+      font-size:.96rem;
     }
     .lang-switch{
       display:flex;
       gap:8px;
-      align-items:center;
     }
     .lang-btn{
       border:1px solid var(--line);
@@ -68,11 +70,12 @@
     }
     .lang-btn.active{
       border-color:var(--accent);
-      background:#293a78;
+      background:#2c3f83;
     }
+
     .app{
       display:grid;
-      grid-template-columns:320px 1fr;
+      grid-template-columns:330px 1fr;
       gap:20px;
       padding:20px;
     }
@@ -88,6 +91,10 @@
     .sidebar .card{
       padding:16px;
       margin-bottom:16px;
+    }
+    .main .card{
+      padding:18px;
+      margin-bottom:18px;
     }
     .section-title{
       font-size:.82rem;
@@ -120,7 +127,9 @@
       display:block;
       color:var(--muted);
       margin-top:4px;
+      line-height:1.35;
     }
+
     .controls{
       display:grid;
       gap:10px;
@@ -140,14 +149,14 @@
       padding:10px 12px;
       font:inherit;
     }
-    textarea{min-height:100px; resize:vertical}
-    .main .card{
-      padding:18px;
-      margin-bottom:18px;
+    textarea{
+      min-height:100px;
+      resize:vertical;
     }
+
     .hero{
       display:grid;
-      grid-template-columns:1.25fr .75fr;
+      grid-template-columns:1.2fr .8fr;
       gap:16px;
       align-items:stretch;
     }
@@ -169,21 +178,43 @@
       color:var(--muted);
       font-size:.85rem;
     }
+
+    .timeline{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+      margin-top:10px;
+    }
+    .timeline .pill{
+      background:#112350;
+    }
+
     .grid{
       display:grid;
       gap:16px;
     }
     .grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
     .grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .grid.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+
     .mini{
       background:rgba(255,255,255,.02);
       border:1px solid var(--line);
       border-radius:16px;
       padding:14px;
     }
-    .mini h3,.mini h4{margin:0 0 8px 0}
-    .mini p,.mini li{color:var(--muted); line-height:1.5}
-    ul{margin:8px 0 0 18px; padding:0}
+    .mini h3,.mini h4{
+      margin:0 0 8px 0;
+    }
+    .mini p,.mini li{
+      color:var(--muted);
+      line-height:1.5;
+    }
+    ul{
+      margin:8px 0 0 18px;
+      padding:0;
+    }
+
     .tabbar{
       display:flex;
       gap:8px;
@@ -197,8 +228,13 @@
       padding:9px 12px;
       border-radius:12px;
       cursor:pointer;
+      font:inherit;
     }
-    .tab.active{border-color:var(--accent); background:#293a78}
+    .tab.active{
+      border-color:var(--accent);
+      background:#293a78;
+    }
+
     .output{
       white-space:pre-wrap;
       line-height:1.62;
@@ -206,6 +242,11 @@
       font-size:.98rem;
     }
     .muted{color:var(--muted)}
+    .footer-note{
+      color:var(--muted);
+      font-size:.86rem;
+      line-height:1.5;
+    }
     .scholar-chip{
       display:inline-block;
       padding:6px 10px;
@@ -215,11 +256,13 @@
       margin:0 6px 6px 0;
       font-size:.85rem;
       cursor:pointer;
+      color:var(--text);
     }
     .scholar-chip.active{
       border-color:var(--accent2);
       background:#15365b;
     }
+
     .actions{
       display:flex;
       gap:10px;
@@ -241,20 +284,124 @@
       background:var(--chip);
       color:var(--text);
     }
-    .footer-note{
-      color:var(--muted);
-      font-size:.86rem;
-      line-height:1.5;
-    }
-    .timeline{
+
+    .day-switch{
       display:flex;
       gap:8px;
       flex-wrap:wrap;
+      margin:10px 0 16px;
     }
-    .timeline .pill{background:#112350}
+    .day-btn{
+      border:1px solid var(--line);
+      background:var(--chip);
+      color:var(--text);
+      padding:9px 12px;
+      border-radius:12px;
+      cursor:pointer;
+    }
+    .day-btn.active{
+      border-color:var(--accent2);
+      background:#23465b;
+    }
+
+    .task-badge{
+      display:inline-block;
+      padding:6px 10px;
+      border-radius:999px;
+      background:#162444;
+      border:1px solid var(--line);
+      margin:0 8px 8px 0;
+      font-size:.83rem;
+      color:var(--text);
+    }
+
+    .worksheet-block{
+      margin-top:14px;
+      padding:14px;
+      border-radius:16px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.02);
+    }
+    .worksheet-block h4{
+      margin:0 0 10px 0;
+    }
+    .answer-box{
+      min-height:82px;
+      border:1px dashed var(--line);
+      border-radius:12px;
+      padding:12px;
+      margin-top:8px;
+      color:var(--muted);
+      background:#0d1530;
+    }
+    .answer-box.tall{
+      min-height:120px;
+    }
+
+    .collapsible{
+      border:1px solid var(--line);
+      border-radius:14px;
+      overflow:hidden;
+      background:rgba(255,255,255,.02);
+      margin-bottom:12px;
+    }
+    .collapsible summary{
+      list-style:none;
+      cursor:pointer;
+      padding:14px 16px;
+      font-weight:600;
+      background:#16224a;
+      border-bottom:1px solid var(--line);
+    }
+    .collapsible summary::-webkit-details-marker{display:none}
+    .collapsible .inside{
+      padding:14px 16px;
+    }
+
+    .mcq{
+      border:1px solid var(--line);
+      border-radius:16px;
+      padding:14px;
+      background:rgba(255,255,255,.02);
+      margin-bottom:14px;
+    }
+    .mcq h4{
+      margin:0 0 10px 0;
+      font-size:1rem;
+    }
+    .mcq-options{
+      display:grid;
+      gap:8px;
+      margin-top:8px;
+    }
+    .mcq-option{
+      padding:10px 12px;
+      border:1px solid var(--line);
+      border-radius:12px;
+      background:#0f1730;
+      color:var(--text);
+    }
+
+    .lit-grid{
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:12px;
+    }
+    .lit-item{
+      background:rgba(255,255,255,.02);
+      border:1px solid var(--line);
+      border-radius:14px;
+      padding:12px;
+    }
+    .lit-item strong{
+      display:block;
+      margin-bottom:6px;
+      color:var(--text);
+    }
+
     @media (max-width: 980px){
       .app{grid-template-columns:1fr}
-      .hero,.grid.two,.grid.three{grid-template-columns:1fr}
+      .hero,.grid.two,.grid.three,.grid.four,.lit-grid{grid-template-columns:1fr}
       .sidebar,.main{min-height:auto}
       header{position:static}
     }
@@ -264,7 +411,7 @@
 <header>
   <div class="topbar">
     <div>
-      <h1 id="appTitle">MetaArchitect Historical Books Explorer</h1>
+      <h1 id="appTitle"></h1>
       <div class="subtitle" id="appSubtitle"></div>
     </div>
     <div class="lang-switch">
@@ -277,38 +424,46 @@
 <div class="app">
   <aside class="sidebar">
     <div class="card">
-      <div class="section-title" id="navTitle">Book Navigator</div>
+      <div class="section-title" id="navTitle"></div>
       <div class="book-list" id="bookList"></div>
     </div>
 
     <div class="card">
-      <div class="section-title" id="controlsTitle">Teaching / Generation Controls</div>
+      <div class="section-title" id="workflowTitle"></div>
+      <div class="mini">
+        <p id="workflowSummary" class="muted"></p>
+        <div id="workflowBadges"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-title" id="controlsTitle"></div>
       <div class="controls">
         <div>
-          <label for="audience" id="audienceLabel">Audience</label>
+          <label for="audience" id="audienceLabel"></label>
           <select id="audience"></select>
         </div>
         <div>
-          <label for="mode" id="modeLabel">Mode</label>
+          <label for="mode" id="modeLabel"></label>
           <select id="mode"></select>
         </div>
         <div>
-          <label for="length" id="lengthLabel">Output length</label>
+          <label for="length" id="lengthLabel"></label>
           <select id="length"></select>
         </div>
         <div>
-          <label for="customPrompt" id="customPromptLabel">Custom prompt</label>
+          <label for="customPrompt" id="customPromptLabel"></label>
           <textarea id="customPrompt"></textarea>
         </div>
         <div class="actions">
-          <button class="primary" id="generateBtn">Generate Output</button>
-          <button class="secondary" id="resetBtn">Reset</button>
+          <button class="primary" id="generateBtn"></button>
+          <button class="secondary" id="resetBtn"></button>
         </div>
       </div>
     </div>
 
     <div class="card">
-      <div class="section-title" id="scholarOverlayTitle">Scholar Overlay</div>
+      <div class="section-title" id="scholarOverlayTitle"></div>
       <div id="scholarChips"></div>
       <p class="footer-note" id="scholarNote"></p>
     </div>
@@ -318,54 +473,58 @@
     <div class="card hero">
       <div>
         <div class="title-row">
-          <h2 id="bookTitle" style="margin:0;">Joshua</h2>
+          <h2 id="bookTitle" style="margin:0;"></h2>
           <span class="pill" id="bookQuestion"></span>
         </div>
         <p class="muted" id="bookSummary"></p>
         <div class="timeline" id="timeline"></div>
       </div>
       <div class="mini">
-        <h3 id="triadTitle">Triadic Ontology</h3>
-        <p><strong id="wLabel">WHERE</strong> = <span id="whereDef"></span></p>
-        <p><strong id="whoLabel">WHO</strong> = <span id="whoDef"></span></p>
-        <p><strong id="whatLabel">WHAT</strong> = <span id="whatDef"></span></p>
-        <p class="muted"><strong id="ruleLabel">Rule:</strong> <span id="ruleText"></span></p>
+        <h3 id="triadTitle"></h3>
+        <p><strong>WHERE</strong> = <span id="whereDef"></span></p>
+        <p><strong>WHO</strong> = <span id="whoDef"></span></p>
+        <p><strong>WHAT</strong> = <span id="whatDef"></span></p>
+        <p class="muted"><strong id="ruleLabel"></strong> <span id="ruleText"></span></p>
       </div>
     </div>
 
     <div class="card">
       <div class="tabbar">
-        <button class="tab active" data-tab="overview" id="tabOverview">Overview</button>
-        <button class="tab" data-tab="structure" id="tabStructure">Structure</button>
-        <button class="tab" data-tab="triad" id="tabTriad">WHERE–WHO–WHAT</button>
-        <button class="tab" data-tab="themes" id="tabThemes">Core Themes</button>
-        <button class="tab" data-tab="scholars" id="tabScholars">Scholars</button>
-        <button class="tab" data-tab="teaching" id="tabTeaching">Teaching Tools</button>
+        <button class="tab active" data-tab="overview" id="tabOverview"></button>
+        <button class="tab" data-tab="literary" id="tabLiterary"></button>
+        <button class="tab" data-tab="structure" id="tabStructure"></button>
+        <button class="tab" data-tab="manuscript" id="tabManuscript"></button>
+        <button class="tab" data-tab="triad" id="tabTriad"></button>
+        <button class="tab" data-tab="themes" id="tabThemes"></button>
+        <button class="tab" data-tab="scholars" id="tabScholars"></button>
+        <button class="tab" data-tab="coretexts" id="tabCoreTexts"></button>
+        <button class="tab" data-tab="bookquiz" id="tabBookQuiz"></button>
+        <button class="tab" data-tab="wholequiz" id="tabWholeQuiz"></button>
       </div>
       <div id="tabContent"></div>
     </div>
 
     <div class="card">
       <div class="title-row">
-        <h2 style="margin:0;" id="generatedTitle">Generated Output</h2>
+        <h2 style="margin:0;" id="generatedTitle"></h2>
         <span class="pill" id="generatedPill"></span>
       </div>
       <div class="output" id="generatedOutput"></div>
     </div>
 
     <div class="card">
-      <h3 style="margin-top:0;" id="howTitle">How this app works</h3>
+      <h3 style="margin-top:0;" id="howTitle"></h3>
       <div class="grid three">
         <div class="mini">
-          <h4 id="how1Title">1. Locate</h4>
+          <h4 id="how1Title"></h4>
           <p id="how1Text"></p>
         </div>
         <div class="mini">
-          <h4 id="how2Title">2. Compare</h4>
+          <h4 id="how2Title"></h4>
           <p id="how2Text"></p>
         </div>
         <div class="mini">
-          <h4 id="how3Title">3. Generate</h4>
+          <h4 id="how3Title"></h4>
           <p id="how3Text"></p>
         </div>
       </div>
@@ -377,108 +536,159 @@
 let lang = "en";
 let currentBook = "Joshua";
 let activeTab = "overview";
+let activeDay = "Tuesday";
 let activeScholars = new Set(["Collins","Childs","Anderson","Brueggemann"]);
 
 const ui = {
   en: {
-    appTitle: "MetaArchitect Historical Books Explorer",
-    appSubtitle: "An interactive and generative learning app for Joshua, Judges, Samuel, Kings, and Chronicles. It interprets each book through triadic relational ontology: WHERE, WHO, and WHAT, with the governing rule that WHERE + WHAT constitute WHO.",
+    appTitle: "MetaArchitect Historical Books Transformative App",
+    appSubtitle: "A bilingual transformative learning app for Joshua, Judges, Samuel, Kings, and Chronicles. It integrates literary study, guided manuscript reading, triadic ontology, Tuesday/Friday core texts, A/B small-group tasks, book quizzes, and cumulative manuscript review.",
     navTitle: "Book Navigator",
-    controlsTitle: "Teaching / Generation Controls",
+    workflowTitle: "Class Workflow",
+    workflowSummary: "Five large book groups are split into A and B small groups. A and B work on the same core text, but with different tasks. Tuesday and Friday each use one core text per book.",
+    controlsTitle: "Generation Controls",
     audienceLabel: "Audience",
     modeLabel: "Mode",
     lengthLabel: "Output length",
     customPromptLabel: "Custom prompt",
-    customPromptPlaceholder: "Example: Compare Joshua and Judges through WHERE–WHO–WHAT for seminary students.",
+    customPlaceholder: "Example: Generate a Tuesday A-group guide for Samuel for seminary students.",
     generateBtn: "Generate Output",
     resetBtn: "Reset",
     scholarOverlayTitle: "Scholar Overlay",
     scholarNote: "Toggle scholars to foreground their interpretive angle in the generated output.",
     triadTitle: "Triadic Ontology",
     whereDef: "relational-spatial location",
-    whoDef: "identity formed in and through encounter",
-    whatDef: "enacted vocation, task, or failure",
+    whoDef: "identity formed in and through covenantal encounter",
+    whatDef: "enacted vocation, responsibility, or failure",
     ruleLabel: "Rule:",
     ruleText: "WHERE + WHAT constitute WHO.",
+    questionPrefix: "Question:",
+    generatedTitle: "Generated Output",
+    generatedPill: "Transformative teaching / study engine",
+    generatedDefault: "Choose a book, select a mode, or open the tabs to study the content.",
+    howTitle: "How this app works",
+    how1Title: "1. Read",
+    how1Text: "Students move through overview, literary section, structure, manuscript, and core themes in guided form.",
+    how2Title: "2. Discuss",
+    how2Text: "A and B groups work on the same Tuesday or Friday core text, but from different angles.",
+    how3Title: "3. Integrate",
+    how3Text: "The class connects exegesis, hermeneutics, and triadic ontology across all five books.",
     tabOverview: "Overview",
+    tabLiterary: "Literary Section",
     tabStructure: "Structure",
+    tabManuscript: "Full Manuscript",
     tabTriad: "WHERE–WHO–WHAT",
     tabThemes: "Core Themes",
     tabScholars: "Scholars",
-    tabTeaching: "Teaching Tools",
-    generatedTitle: "Generated Output",
-    generatedPill: "Interactive teaching / study engine",
-    generatedDefault: "Choose a book, adjust the controls, and click “Generate Output.”",
-    howTitle: "How this app works",
-    how1Title: "1. Locate",
-    how1Text: "Each book is interpreted through covenantal space, identity, and vocation.",
-    how2Title: "2. Compare",
-    how2Text: "See how Joshua, Judges, Samuel, Kings, and Chronicles reshape Israel’s identity through changing locations.",
-    how3Title: "3. Generate",
-    how3Text: "Create lectures, triadic analyses, discussion prompts, and scholar syntheses from the same content base.",
-    questionPrefix: "Question:",
+    tabCoreTexts: "Tue / Fri Core Texts",
+    tabBookQuiz: "Book MCQ",
+    tabWholeQuiz: "Whole Manuscript MCQ",
     structureTitle: "Book Structure",
     functionTitle: "Interpretive Function",
     themesTitle: "Core Themes",
-    discussionTitle: "Discussion Questions",
-    classroomTitle: "Classroom Use",
-    classroomText: "Use this section to move from narrative summary to interpretation, from interpretation to triadic diagnosis, and from diagnosis to theological synthesis.",
-    classroomText2: "A good classroom pattern is: overview → structure → triad → themes → scholars → discussion.",
+    literaryTitle: "Literary Section",
+    manuscriptTitle: "Guided Full Manuscript",
     triadRuleTitle: "Triadic Rule",
-    triadRuleBody: "WHERE + WHAT constitute WHO. Identity is formed through covenantal location and enacted vocation, not static essence.",
+    triadRuleBody: "Identity is not static essence. It is formed through covenantal location and enacted vocation.",
+    dayTuesday: "Tuesday",
+    dayFriday: "Friday",
+    groupA: "A Group",
+    groupB: "B Group",
+    aTaskTitle: "A Group Task",
+    bTaskTitle: "B Group Task",
+    aTaskBody: "Historical context + literary context + exegetical question",
+    bTaskBody: "Cultural context + hermeneutical question + WHERE/WHO/WHAT synthesis",
+    coreTextTitle: "Core Text",
+    whyMattersTitle: "Why this text matters",
+    historicalContext: "Historical Context",
+    literaryContext: "Literary Context",
+    culturalContext: "Cultural / Social Context",
+    exeQuestion: "Exegetical Question",
+    hermQuestion: "Hermeneutical Question",
+    aiPrompt: "AI Help Prompt",
+    aiPromptText: "Help me answer this question using historical, literary, cultural, and theological context.",
+    blankWrite: "Write your answer here...",
+    bookQuizTitle: "3 MCQs for this book",
+    wholeQuizTitle: "7 cumulative MCQs for the whole manuscript",
     audienceOptions: ["Beginners","Seminary students","Graduate / MDiv","Doctoral / scholars","Church leaders"],
-    modeOptions: ["Overview","Lecture","Triadic analysis","Scholar synthesis","Class discussion","Assessment / quiz","Formation prompt"],
-    lengthOptions: ["Short","Medium","Long"]
+    modeOptions: ["Overview","Lecture","Triadic analysis","Scholar synthesis","Group task guide","Assessment / quiz","Formation prompt"],
+    lengthOptions: ["Short","Medium","Long"],
+    badges: ["5 Book Groups","A/B Small Groups","Same Text / Different Task","Tuesday Core Texts","Friday Core Texts","3 Book MCQs","7 Whole-Manuscript MCQs"]
   },
   ko: {
-    appTitle: "메타아키텍트 역사서 탐구 앱",
-    appSubtitle: "여호수아, 사사기, 사무엘, 열왕기, 역대기를 위한 인터랙티브·생성형 학습 앱입니다. 각 책을 WHERE, WHO, WHAT의 삼중 관계 존재론으로 해석하며, 핵심 규칙은 WHERE + WHAT이 WHO를 구성한다는 것입니다.",
+    appTitle: "메타아키텍트 역사서 변혁형 앱",
+    appSubtitle: "여호수아, 사사기, 사무엘, 열왕기, 역대기를 위한 한영 이중언어 변혁형 학습 앱입니다. 문학 섹션, 단계별 원고 읽기, 삼중 존재론, 화/금 핵심 본문, A/B 소그룹 과제, 책별 퀴즈, 전체 원고 누적 퀴즈를 통합합니다.",
     navTitle: "책 탐색",
-    controlsTitle: "강의 / 생성 설정",
+    workflowTitle: "수업 워크플로",
+    workflowSummary: "다섯 개의 큰 책 그룹을 A/B 소그룹으로 나누고, A와 B는 같은 핵심 본문을 받되 다른 과제를 수행합니다. 화요일과 금요일에 각각 책별 핵심 본문 하나씩 사용합니다.",
+    controlsTitle: "생성 설정",
     audienceLabel: "대상",
     modeLabel: "모드",
     lengthLabel: "출력 길이",
     customPromptLabel: "사용자 프롬프트",
-    customPromptPlaceholder: "예: 신학생을 위해 여호수아와 사사기를 WHERE–WHO–WHAT으로 비교해줘.",
+    customPlaceholder: "예: 신학생을 위한 사무엘 화요일 A그룹 가이드를 생성해줘.",
     generateBtn: "출력 생성",
     resetBtn: "초기화",
     scholarOverlayTitle: "학자 오버레이",
-    scholarNote: "학자를 선택하면 생성 결과에서 그 해석적 관점이 더 강조됩니다.",
+    scholarNote: "학자를 선택하면 생성 결과에서 그 해석 관점이 더 강조됩니다.",
     triadTitle: "삼중 관계 존재론",
     whereDef: "관계적·공간적 위치",
-    whoDef: "만남과 관계 속에서 형성되는 정체성",
-    whatDef: "실행된 소명, 과업, 혹은 실패",
+    whoDef: "언약적 만남 속에서 형성되는 정체성",
+    whatDef: "실행된 소명, 책임, 혹은 실패",
     ruleLabel: "규칙:",
     ruleText: "WHERE + WHAT이 WHO를 구성한다.",
+    questionPrefix: "질문:",
+    generatedTitle: "생성 결과",
+    generatedPill: "변혁형 강의 / 학습 엔진",
+    generatedDefault: "책을 선택하고 모드를 고르거나 탭을 열어 내용을 학습하세요.",
+    howTitle: "앱 사용 방식",
+    how1Title: "1. 읽기",
+    how1Text: "학생들은 개요, 문학 섹션, 구조, 원고, 핵심 주제를 단계적으로 읽습니다.",
+    how2Title: "2. 토론",
+    how2Text: "A와 B 그룹은 같은 화요일/금요일 핵심 본문을 받되 서로 다른 각도에서 작업합니다.",
+    how3Title: "3. 통합",
+    how3Text: "수업은 다섯 책 전체에 걸쳐 주해, 해석학, 삼중 존재론을 연결합니다.",
     tabOverview: "개요",
+    tabLiterary: "문학 섹션",
     tabStructure: "구조",
+    tabManuscript: "전체 원고",
     tabTriad: "WHERE–WHO–WHAT",
     tabThemes: "핵심 주제",
     tabScholars: "학자",
-    tabTeaching: "수업 도구",
-    generatedTitle: "생성 결과",
-    generatedPill: "인터랙티브 강의 / 학습 엔진",
-    generatedDefault: "책을 선택하고 설정을 조정한 뒤 “출력 생성”을 클릭하세요.",
-    howTitle: "앱 사용 방식",
-    how1Title: "1. 위치 파악",
-    how1Text: "각 책을 언약적 공간, 정체성, 소명으로 해석합니다.",
-    how2Title: "2. 비교",
-    how2Text: "여호수아, 사사기, 사무엘, 열왕기, 역대기가 변화하는 위치 속에서 이스라엘의 정체성을 어떻게 재구성하는지 비교합니다.",
-    how3Title: "3. 생성",
-    how3Text: "같은 콘텐츠 기반으로 강의, 삼중 분석, 토론 질문, 학자 종합을 생성합니다.",
-    questionPrefix: "질문:",
+    tabCoreTexts: "화 / 금 핵심 본문",
+    tabBookQuiz: "책별 객관식",
+    tabWholeQuiz: "전체 원고 객관식",
     structureTitle: "책 구조",
     functionTitle: "해석적 기능",
     themesTitle: "핵심 주제",
-    discussionTitle: "토론 질문",
-    classroomTitle: "수업 활용",
-    classroomText: "이 섹션은 서사 요약에서 해석으로, 해석에서 삼중 진단으로, 진단에서 신학적 종합으로 이동하도록 돕습니다.",
-    classroomText2: "좋은 수업 흐름은 개요 → 구조 → 삼중 분석 → 주제 → 학자 → 토론입니다.",
+    literaryTitle: "문학 섹션",
+    manuscriptTitle: "단계별 전체 원고",
     triadRuleTitle: "삼중 규칙",
-    triadRuleBody: "WHERE + WHAT이 WHO를 구성한다. 정체성은 고정된 본질이 아니라 언약적 위치와 실행된 소명 속에서 형성된다.",
+    triadRuleBody: "정체성은 고정된 본질이 아니라 언약적 위치와 실행된 소명 속에서 형성된다.",
+    dayTuesday: "화요일",
+    dayFriday: "금요일",
+    groupA: "A 그룹",
+    groupB: "B 그룹",
+    aTaskTitle: "A 그룹 과제",
+    bTaskTitle: "B 그룹 과제",
+    aTaskBody: "역사적 배경 + 문학적 맥락 + 주해 질문",
+    bTaskBody: "문화·사회적 배경 + 해석학 질문 + WHERE/WHO/WHAT 종합",
+    coreTextTitle: "핵심 본문",
+    whyMattersTitle: "왜 중요한가",
+    historicalContext: "역사적 배경",
+    literaryContext: "문학적 맥락",
+    culturalContext: "문화 / 사회적 배경",
+    exeQuestion: "주해 질문",
+    hermQuestion: "해석학 질문",
+    aiPrompt: "AI 도움 프롬프트",
+    aiPromptText: "역사적, 문학적, 문화적, 신학적 맥락을 사용해 이 질문에 답하도록 도와줘.",
+    blankWrite: "여기에 답안을 작성하세요...",
+    bookQuizTitle: "이 책의 3개 객관식",
+    wholeQuizTitle: "전체 원고 누적 7개 객관식",
     audienceOptions: ["초심자","신학생","대학원 / MDiv","박사 / 학자","교회 리더"],
-    modeOptions: ["개요","강의","삼중 분석","학자 종합","수업 토론","평가 / 퀴즈","형성 프롬프트"],
-    lengthOptions: ["짧게","중간","길게"]
+    modeOptions: ["개요","강의","삼중 분석","학자 종합","소그룹 과제 가이드","평가 / 퀴즈","형성 프롬프트"],
+    lengthOptions: ["짧게","중간","길게"],
+    badges: ["5개 책 그룹","A/B 소그룹","같은 본문 / 다른 과제","화요일 핵심 본문","금요일 핵심 본문","책별 3문항","전체 원고 7문항"]
   }
 };
 
@@ -489,19 +699,44 @@ const books = {
       question: "Has the promise been fulfilled?",
       summary: "Joshua is the book of promise fulfilled, land received, and covenant identity tested through inhabitation, memory, and obedience.",
       timeline: ["Promise","Crossing","Conquest","Allotment","Covenant Renewal"],
-      overview: `Joshua is not merely a conquest narrative. It is a theological book of promise fulfillment.
-The land promised earlier in Israel’s story becomes concretely entered, distributed, and interpreted as covenantal inheritance.
-
-The book should be read as more than military history. Its deeper concern is whether Israel can become the kind of people who can inhabit gifted space faithfully.`,
+      overview: `Joshua is not merely a conquest narrative. It is a theological book of promise fulfillment. The promised land becomes concretely entered, distributed, and interpreted as covenantal inheritance. The deeper concern of the book is whether Israel can become the kind of people who can inhabit gifted space faithfully.`,
+      literary: {
+        author: "Traditional: Joshua. Modern scholarly view: Deuteronomistic shaping from later hands.",
+        date: "Traditional setting after Moses. Final literary shaping often placed in the monarchic or exilic period.",
+        historical: "Conquest / settlement traditions in relation to the land promise.",
+        chapters: "24 chapters",
+        verses: "658 verses",
+        structure: "1–12 conquest; 13–21 allotment; 22–24 covenant renewal",
+        genre: "Former Prophets / theological history",
+        canonical: "First book of the Former Prophets"
+      },
       structure: [
         "Joshua 1–12: Conquest",
         "Joshua 13–21: Distribution of the land",
         "Joshua 22–24: Covenant renewal and farewell discourse"
       ],
+      manuscript: [
+        {
+          title: "Introduction",
+          body: "Joshua should be read as the book in which the promise of land becomes embodied historical reality. Yet the real issue is not only entry into the land, but whether the people can inhabit it as a covenant people."
+        },
+        {
+          title: "Promise and Space",
+          body: "The land is not merely territory. It is covenantal space. It is inherited, not seized in a purely secular sense. It becomes the arena in which divine promise, memory, obedience, and communal ordering converge."
+        },
+        {
+          title: "Crossing, Conquest, and Allotment",
+          body: "The Jordan crossing functions as a reconfigured exodus moment. Jericho and Ai dramatize the contrast between obedience and breach. The allotments show that promise becomes socially ordered inheritance, not abstract gift."
+        },
+        {
+          title: "Covenant Renewal",
+          body: "The book ends with covenant decision because arrival is not completion. Possession of the land does not secure covenant fidelity. Therefore Joshua closes with a pressing question: who will Israel be in the gifted space?"
+        }
+      ],
       triad: {
         where: "Israel moves from wilderness into inherited land.",
         who: "Israel becomes a covenant people tested in settled inheritance.",
-        what: "Israel is called to receive, remember, distribute, and obey within the gifted land."
+        what: "Israel is called to receive, remember, distribute, and obey within the gift of the land."
       },
       themes: [
         "Promise fulfillment",
@@ -518,10 +753,39 @@ The book should be read as more than military history. Its deeper concern is whe
         Brueggemann: "Its structure itself is theological: gift, arrangement, and covenantal response.",
         Coogan: "Useful for historical-literary framing and introductory orientation."
       },
-      teaching: [
-        "Why does the book end with covenant renewal rather than military triumph?",
-        "How does crossing the Jordan function as a new exodus?",
-        "Why are the land allotments theologically important?"
+      coreTexts: {
+        Tuesday: {
+          ref: "Joshua 3–4",
+          why: "This text marks Israel’s transition into the land through a new-exodus crossing and communal memory formation.",
+          historical: "Israel is poised at the threshold of the land under Joshua’s leadership.",
+          literary: "A threshold narrative structured around movement, ark, crossing, and memorial stones.",
+          cultural: "Crossing waters and erecting stones are deeply symbolic acts of covenant memory and public identity.",
+          exegetical: "How do Joshua 3–4 portray the Jordan crossing as a reconfigured exodus event, and what is the role of the ark and the memorial stones?",
+          hermeneutical: "How does this text reshape the way a community understands transition, trust, and identity in moments of threshold crossing?"
+        },
+        Friday: {
+          ref: "Joshua 24",
+          why: "This chapter gathers the whole book into covenant remembrance and decision.",
+          historical: "Israel now stands in the land after conquest and allotment.",
+          literary: "A covenant-renewal speech culminating in decision, witness, and memorialization.",
+          cultural: "Ancient covenant renewals often involved witnesses, memory markers, and public reaffirmation.",
+          exegetical: "How does Joshua 24 summarize Israel’s story, and why does the chapter culminate in covenant choice rather than military closure?",
+          hermeneutical: "What does this text suggest about the ongoing need for communal recommitment even after major moments of success?"
+        }
+      },
+      mcq: [
+        {
+          q: "Which theme is most central in Joshua?",
+          options: ["Royal succession", "Promise fulfillment in the land", "Exilic despair", "Wisdom sayings"]
+        },
+        {
+          q: "Why are the land allotments important?",
+          options: ["They are random geography", "They replace covenant", "They concretize inherited promise", "They minimize tribal identity"]
+        },
+        {
+          q: "Why does Joshua end with covenant renewal?",
+          options: ["To prepare wisdom literature", "To shift from gift to response", "To remove land theology", "To begin exile"]
+        }
       ]
     },
     ko: {
@@ -529,19 +793,44 @@ The book should be read as more than military history. Its deeper concern is whe
       question: "약속은 성취되었는가?",
       summary: "여호수아는 약속이 성취되고, 땅이 주어지며, 거주·기억·순종을 통해 언약적 정체성이 시험되는 책이다.",
       timeline: ["약속","도하","정복","분배","언약 갱신"],
-      overview: `여호수아는 단순한 정복 서사가 아니다. 이것은 약속 성취의 신학적 책이다.
-이스라엘 이야기에서 이전에 약속된 땅이 실제로 진입되고, 분배되며, 언약적 기업으로 해석된다.
-
-이 책은 군사사 이상의 것으로 읽혀야 한다. 더 깊은 관심은 이스라엘이 주어진 공간을 신실하게 거주할 수 있는 백성이 될 수 있는가에 있다.`,
+      overview: `여호수아는 단순한 정복 서사가 아니라 약속 성취의 신학적 책이다. 약속된 땅은 실제로 진입되고, 분배되며, 언약적 기업으로 해석된다. 핵심 문제는 단지 땅에 들어가는 것이 아니라, 이스라엘이 그 공간을 신실하게 거주할 수 있는 백성이 되는가이다.`,
+      literary: {
+        author: "전통적: 여호수아. 현대 학계: 후기 신명기계 편집이 반영된 형성.",
+        date: "전통적으로는 모세 이후 시대. 최종 문학 형성은 왕정기 혹은 포로기 전후로 보는 견해가 많음.",
+        historical: "땅 정복 / 정착 전승과 언약 약속의 실현.",
+        chapters: "24장",
+        verses: "658절",
+        structure: "1–12 정복; 13–21 분배; 22–24 언약 갱신",
+        genre: "전기 예언서 / 신학적 역사",
+        canonical: "전기 예언서의 첫 책"
+      },
       structure: [
         "여호수아 1–12장: 정복",
         "여호수아 13–21장: 땅 분배",
         "여호수아 22–24장: 언약 갱신과 고별 담화"
       ],
+      manuscript: [
+        {
+          title: "서론",
+          body: "여호수아는 땅의 약속이 역사 속 현실이 되는 책으로 읽혀야 한다. 그러나 진짜 문제는 땅에 들어가는 것 자체보다, 그 안에서 언약 백성으로 살아갈 수 있는가에 있다."
+        },
+        {
+          title: "약속과 공간",
+          body: "땅은 단순한 영토가 아니라 언약적 공간이다. 그것은 세속적 소유가 아니라 기업으로 주어진다. 따라서 약속, 기억, 순종, 공동체 질서가 이 공간 안에서 만난다."
+        },
+        {
+          title: "도하, 정복, 분배",
+          body: "요단 도하는 새로운 출애굽의 재구성이다. 여리고와 아이는 순종과 불순종의 대비를 보여 준다. 땅 분배는 약속이 추상 개념이 아니라 사회적으로 조직된 기업이 된다는 사실을 보여 준다."
+        },
+        {
+          title: "언약 갱신",
+          body: "이 책이 언약 결단으로 끝나는 이유는, 도착이 곧 완성이 아니기 때문이다. 땅의 소유가 자동으로 언약 신실함을 보장하지 않는다. 그래서 여호수아는 누가 될 것인가라는 질문으로 닫힌다."
+        }
+      ],
       triad: {
         where: "이스라엘은 광야에서 기업으로 주어진 땅으로 이동한다.",
         who: "이스라엘은 정착된 기업 안에서 시험받는 언약 백성이 된다.",
-        what: "이스라엘은 주어진 땅 안에서 받고, 기억하고, 분배하고, 순종하도록 부름받는다."
+        what: "이스라엘은 선물로 주어진 땅 안에서 받고, 기억하고, 분배하고, 순종하도록 부름받는다."
       },
       themes: [
         "약속 성취",
@@ -554,31 +843,86 @@ The book should be read as more than military history. Its deeper concern is whe
       scholars: {
         Collins: "여호수아는 역사 기억을 보존하지만 중립적 보고가 아니라 신학적 서사로 제시한다.",
         Childs: "여호수아는 성경 전체 안에서 성취와 경고의 기능을 수행한다.",
-        Anderson: "여호수아는 신명기적 축복이 역사 안에서 처음 크게 구현된 사례다.",
+        Anderson: "여호수아는 신명기적 축복이 역사 안에서 크게 구현된 사례다.",
         Brueggemann: "구조 자체가 신학이다: 선물, 배열, 언약적 응답.",
         Coogan: "역사적·문학적 입문 틀을 제공한다."
       },
-      teaching: [
-        "왜 이 책은 군사적 승리보다 언약 갱신으로 끝나는가?",
-        "요단강 도하는 어떤 의미에서 새 출애굽인가?",
-        "왜 땅 분배 본문은 신학적으로 중요한가?"
+      coreTexts: {
+        Tuesday: {
+          ref: "여호수아 3–4장",
+          why: "이 본문은 새 출애굽의 도하와 공동체 기억 형성을 통해 이스라엘의 땅 진입을 보여 준다.",
+          historical: "이스라엘은 여호수아의 지도 아래 약속의 땅 문턱에 서 있다.",
+          literary: "이동, 언약궤, 도하, 기념 돌을 중심으로 짜인 경계 서사이다.",
+          cultural: "물 건넘과 기념 돌 세움은 언약 기억과 공적 정체성을 상징하는 행위이다.",
+          exegetical: "여호수아 3–4장은 요단 도하를 어떤 의미에서 출애굽의 재구성으로 제시하며, 언약궤와 기념 돌의 역할은 무엇인가?",
+          hermeneutical: "이 본문은 공동체가 전환의 순간에 신뢰와 기억과 정체성을 어떻게 이해해야 하는지를 어떻게 재구성하는가?"
+        },
+        Friday: {
+          ref: "여호수아 24장",
+          why: "이 장은 책 전체를 언약 기억과 결단으로 수렴시킨다.",
+          historical: "이스라엘은 정복과 분배 이후 땅 안에 서 있다.",
+          literary: "기억, 선택, 증인, 기념을 포함하는 언약 갱신 담화이다.",
+          cultural: "고대 언약 갱신은 공적 증인과 기념 표지와 공동체 재확인을 포함했다.",
+          exegetical: "여호수아 24장은 이스라엘의 역사를 어떻게 요약하며, 왜 군사적 마무리가 아니라 언약 선택으로 끝나는가?",
+          hermeneutical: "이 본문은 성공 이후에도 공동체가 왜 다시 결단해야 하는지를 무엇이라고 말하는가?"
+        }
+      },
+      mcq: [
+        {
+          q: "여호수아의 가장 중심적인 주제는 무엇인가?",
+          options: ["왕위 계승", "땅 안에서의 약속 성취", "포로의 절망", "지혜 문학"]
+        },
+        {
+          q: "땅 분배가 중요한 이유는 무엇인가?",
+          options: ["무작위 지리이기 때문", "언약을 대체하기 때문", "약속이 구체적 기업이 되기 때문", "지파 정체성을 약화하기 때문"]
+        },
+        {
+          q: "여호수아가 언약 갱신으로 끝나는 이유는 무엇인가?",
+          options: ["지혜 문학을 준비하기 위해", "선물에서 응답으로 전환하기 위해", "땅 신학을 제거하기 위해", "포로를 시작하기 위해"]
+        }
       ]
     }
   },
+
   Judges: {
     en: {
       title: "Judges",
       question: "Why did Israel collapse inside the land?",
       summary: "Judges depicts covenantal breakdown inside promised space: cyclical rescue, downward moral intensification, and the fragmentation of communal identity.",
       timeline: ["Incomplete settlement","Cycles","Flawed deliverers","Moral disintegration","No king refrain"],
-      overview: `Judges is the dark sequel to Joshua. Israel remains in the land physically, yet covenant life collapses.
-The book is not a celebration of heroic leaders, but a narrative of disintegration.
-
-It shows that external settlement does not guarantee faithful identity.`,
+      overview: `Judges is the dark sequel to Joshua. Israel remains in the land physically, yet covenant life collapses. The book is not a celebration of heroic leaders, but a narrative of disintegration. It shows that external settlement does not guarantee faithful identity.`,
+      literary: {
+        author: "Traditional: Samuel. Modern scholarly view: later Deuteronomistic compilation and shaping.",
+        date: "Events reflect pre-monarchic Israel; final literary formation likely later.",
+        historical: "Era between conquest/settlement and monarchy.",
+        chapters: "21 chapters",
+        verses: "618 verses",
+        structure: "1:1–3:6 introduction; 3:7–16:31 judge cycles; 17–21 epilogue",
+        genre: "Former Prophets / theological history",
+        canonical: "Second book of the Former Prophets"
+      },
       structure: [
         "Judges 1:1–3:6: Introduction and theological frame",
         "Judges 3:7–16:31: Cycles of judges",
         "Judges 17–21: Religious and social breakdown"
+      ],
+      manuscript: [
+        {
+          title: "Introduction",
+          body: "Judges narrates the collapse of covenant life within the land itself. The book is not interested in celebrating charismatic figures, but in exposing how deeply disordered Israel becomes."
+        },
+        {
+          title: "Cycle and Intensification",
+          body: "The recurring pattern of sin, oppression, cry, deliverance, and relapse is not static repetition. It becomes morally darker with each turn. The point is not merely recurrence, but deterioration."
+        },
+        {
+          title: "Flawed Deliverers",
+          body: "Deborah, Gideon, Jephthah, and Samson all reveal something of divine rescue and human instability. Deliverance does not automatically equal mature covenantal leadership."
+        },
+        {
+          title: "No King Refrain",
+          body: "The repeated refrain that everyone did what was right in their own eyes is both social description and theological judgment. The land is occupied, but covenantal coherence has collapsed."
+        }
       ],
       triad: {
         where: "Israel remains physically in the land, but becomes relationally dislocated before God.",
@@ -600,10 +944,39 @@ It shows that external settlement does not guarantee faithful identity.`,
         Brueggemann: "Its literary structure is the argument: deterioration is structural, not incidental.",
         "Barry Webb": "Especially strong for literary and theological interpretation of the book."
       },
-      teaching: [
-        "Why is the cycle in Judges not merely repetitive, but downward?",
-        "Are the judges heroes, antiheroes, or both?",
-        "What does 'everyone did what was right in his own eyes' actually diagnose?"
+      coreTexts: {
+        Tuesday: {
+          ref: "Judges 2:11–19",
+          why: "This text gives the interpretive cycle for the whole book.",
+          historical: "Israel is now living in the land after Joshua, but unstable in covenant loyalty.",
+          literary: "Programmatic theological summary that frames the entire narrative.",
+          cultural: "Ancient Near Eastern pressures toward local cults and assimilation shape the environment.",
+          exegetical: "How does Judges 2:11–19 function as the theological template for the whole book, and what repeated pattern does it establish?",
+          hermeneutical: "What does this cycle reveal about the difference between repeated rescue and deep communal transformation?"
+        },
+        Friday: {
+          ref: "Judges 13–16",
+          why: "Samson concentrates many of the tensions of the whole book into one figure.",
+          historical: "Conflict with the Philistines marks a late and unstable phase of the judges era.",
+          literary: "A long judge narrative moving between calling, strength, compromise, and collapse.",
+          cultural: "Honor, boundary crossing, and Philistine-Israelite interaction form part of the social setting.",
+          exegetical: "How does the Samson narrative portray both divine calling and moral instability, and why is that tension central to Judges?",
+          hermeneutical: "What kind of warning does Samson give communities that confuse charisma or gifting with mature covenantal faithfulness?"
+        }
+      },
+      mcq: [
+        {
+          q: "What best describes the pattern in Judges?",
+          options: ["Steady reform", "Cyclical rescue with worsening decline", "Continuous monarchy", "Temple restoration"]
+        },
+        {
+          q: "What does the refrain 'everyone did what was right in his own eyes' signal?",
+          options: ["Agricultural abundance", "Covenantal disintegration", "Foreign peace", "Priestly reform"]
+        },
+        {
+          q: "How should the judges themselves be viewed?",
+          options: ["Perfect heroes", "Pure villains", "Mixed deliverers with deep flaws", "Later prophets only"]
+        }
       ]
     },
     ko: {
@@ -611,14 +984,39 @@ It shows that external settlement does not guarantee faithful identity.`,
       question: "왜 이스라엘은 땅 안에서 무너졌는가?",
       summary: "사사기는 약속의 공간 안에서 언약 질서가 무너지는 모습을 보여 준다. 반복적 구원, 점점 심해지는 도덕적 하강, 공동체 정체성의 분열이 중심이다.",
       timeline: ["불완전한 정착","반복 순환","결함 있는 구원자","도덕적 붕괴","왕이 없으므로"],
-      overview: `사사기는 여호수아의 어두운 후속편이다. 이스라엘은 물리적으로는 땅 안에 있지만 언약적 삶은 붕괴한다.
-이 책은 영웅적 지도자의 찬양이 아니라 해체의 서사다.
-
-외적 정착이 신실한 정체성을 보장하지 않는다는 사실을 보여 준다.`,
+      overview: `사사기는 여호수아의 어두운 후속편이다. 이스라엘은 물리적으로는 땅 안에 있지만 언약적 삶은 붕괴한다. 이 책은 영웅적 지도자의 찬양이 아니라 해체의 서사다. 외적 정착이 신실한 정체성을 보장하지 않는다는 사실을 보여 준다.`,
+      literary: {
+        author: "전통적: 사무엘. 현대 학계: 후기 신명기계 편집과 형성.",
+        date: "사건은 왕정 이전 시대를 반영하나, 최종 문학 형성은 그 이후로 보는 견해가 많음.",
+        historical: "정복 / 정착 이후와 왕정 사이의 시대.",
+        chapters: "21장",
+        verses: "618절",
+        structure: "1:1–3:6 서론; 3:7–16:31 사사 순환; 17–21 에필로그",
+        genre: "전기 예언서 / 신학적 역사",
+        canonical: "전기 예언서의 두 번째 책"
+      },
       structure: [
         "사사기 1:1–3:6: 서론과 신학적 틀",
         "사사기 3:7–16:31: 사사들의 순환",
         "사사기 17–21장: 종교적·사회적 붕괴"
+      ],
+      manuscript: [
+        {
+          title: "서론",
+          body: "사사기는 땅 안에서 언약적 삶이 무너지는 과정을 서술한다. 이 책은 카리스마적 지도자의 영웅담보다, 이스라엘이 얼마나 깊게 해체되는가를 드러낸다."
+        },
+        {
+          title: "순환과 심화",
+          body: "죄, 압제, 부르짖음, 구원, 재타락의 반복은 단순한 순환이 아니다. 매 반복마다 상황은 더 어두워진다. 핵심은 반복 그 자체가 아니라 심화되는 붕괴이다."
+        },
+        {
+          title: "결함 있는 구원자들",
+          body: "드보라, 기드온, 입다, 삼손은 하나님의 구원을 어느 정도 드러내지만 동시에 인간 지도력의 불안정을 드러낸다. 구원이 곧 성숙한 지도력을 보장하지 않는다."
+        },
+        {
+          title: "왕이 없으므로",
+          body: "‘각기 자기 소견에 옳은 대로’라는 반복은 사회 묘사이면서 신학적 심판이다. 땅은 점유되었지만 언약적 질서는 붕괴했다."
+        }
       ],
       triad: {
         where: "이스라엘은 물리적으로는 땅에 머물지만 하나님 앞에서는 관계적으로 이탈한다.",
@@ -640,29 +1038,84 @@ It shows that external settlement does not guarantee faithful identity.`,
         Brueggemann: "문학 구조 자체가 논증이다. 붕괴는 우연이 아니라 구조적이다.",
         "Barry Webb": "이 책의 문학적·신학적 해석에 탁월하다."
       },
-      teaching: [
-        "왜 사사기의 순환은 단순 반복이 아니라 하강 구조인가?",
-        "사사들은 영웅인가, 반영웅인가, 아니면 둘 다인가?",
-        "“각기 자기 소견에 옳은 대로”는 무엇을 진단하는가?"
+      coreTexts: {
+        Tuesday: {
+          ref: "사사기 2:11–19",
+          why: "이 본문은 책 전체를 읽는 해석적 순환 구조를 제시한다.",
+          historical: "여호수아 이후 이스라엘은 땅 안에 있지만 언약적 충성에서는 불안정하다.",
+          literary: "책 전체를 해석하는 프로그램적 신학 요약이다.",
+          cultural: "지역 제의와 동화 압력은 고대 근동 환경에서 강하게 작동했다.",
+          exegetical: "사사기 2:11–19는 책 전체의 신학적 틀로 어떻게 기능하며, 어떤 반복 패턴을 제시하는가?",
+          hermeneutical: "이 순환은 반복적 구원과 깊은 공동체 변화 사이의 차이를 무엇이라고 말하는가?"
+        },
+        Friday: {
+          ref: "사사기 13–16장",
+          why: "삼손은 이 책 전체의 긴장을 한 인물 안에 압축해 보여 준다.",
+          historical: "블레셋과의 갈등은 사사 시대 후반의 불안정을 반영한다.",
+          literary: "부르심, 힘, 타협, 붕괴를 따라가는 긴 사사 서사이다.",
+          cultural: "명예, 경계 넘기, 블레셋-이스라엘 상호작용이 사회적 배경을 형성한다.",
+          exegetical: "삼손 이야기는 하나님의 부르심과 도덕적 불안정을 어떻게 동시에 보여 주며, 왜 그 긴장이 사사기 전체에 중요하게 작동하는가?",
+          hermeneutical: "삼손은 은사와 카리스마를 성숙한 언약적 신실함과 혼동하는 공동체에 어떤 경고를 주는가?"
+        }
+      },
+      mcq: [
+        {
+          q: "사사기의 패턴을 가장 잘 설명하는 것은 무엇인가?",
+          options: ["점진적 개혁", "악화되는 반복적 구원", "지속적 왕정", "성전 회복"]
+        },
+        {
+          q: "‘각기 자기 소견에 옳은 대로’는 무엇을 뜻하는가?",
+          options: ["농업 번영", "언약적 붕괴", "대외 평화", "제사장 개혁"]
+        },
+        {
+          q: "사사들은 어떻게 보아야 하는가?",
+          options: ["완전한 영웅", "완전한 악인", "깊은 결함을 가진 혼합적 구원자", "후대 예언자들만"]
+        }
       ]
     }
   },
+
   Samuel: {
     en: {
       title: "Samuel",
       question: "What kind of rule does Israel need?",
       summary: "Samuel narrates the transition from judges to monarchy, staging the tension between divine kingship, human political desire, Saul’s instability, and Davidic promise.",
       timeline: ["Samuel arises","King requested","Saul fails","David rises","Davidic covenant","Royal fracture"],
-      overview: `Samuel is the great transition book. It moves from tribal instability into monarchy, but refuses to romanticize either side.
-The central issue is not merely whether Israel should have a king, but what kind of rule can remain faithful under God.
-
-It is therefore a book of reconfiguration.`,
+      overview: `Samuel is the great transition book. It moves from tribal instability into monarchy, but refuses to romanticize either side. The central issue is not merely whether Israel should have a king, but what kind of rule can remain faithful under God. It is therefore a book of reconfiguration.`,
+      literary: {
+        author: "Traditional: Samuel, Gad, Nathan. Modern scholarly view: layered tradition shaped over time.",
+        date: "Events belong to the rise of monarchy; final form likely later than the events themselves.",
+        historical: "Transition from judges to monarchy.",
+        chapters: "55 chapters (1 Samuel 31 + 2 Samuel 24)",
+        verses: "1,506 verses",
+        structure: "1 Sam 1–7 Samuel; 8–15 Saul; 16–31 David rises; 2 Sam 1–10 David established; 11–20 fracture; 21–24 appendix",
+        genre: "Former Prophets / theological royal narrative",
+        canonical: "Third major section in the Former Prophets sequence"
+      },
       structure: [
         "1 Samuel 1–7: Samuel’s rise and the fading of the judges",
         "1 Samuel 8–15: Request for a king and Saul’s failure",
         "1 Samuel 16 – 2 Samuel 10: David’s rise and consolidation",
         "2 Samuel 11–20: David’s sin and royal fracture",
         "2 Samuel 21–24: Concluding materials"
+      ],
+      manuscript: [
+        {
+          title: "Introduction",
+          body: "Samuel narrates the political and theological transition from judges to monarchy. Yet the text never treats monarchy as a simple solution. It remains morally and theologically contested from the beginning."
+        },
+        {
+          title: "The Request for a King",
+          body: "Israel’s request for a king reveals political desire, insecurity, and theological tension. The request is neither pure wisdom nor total disaster in itself; it becomes the field in which divine kingship and human rule are tested."
+        },
+        {
+          title: "Saul and David",
+          body: "Saul’s instability and David’s rise are not merely contrasting personality studies. They are competing visions of kingship, obedience, responsiveness, and covenantal vocation."
+        },
+        {
+          title: "Davidic Covenant and Fracture",
+          body: "2 Samuel 7 anchors the future in a royal promise, yet the later narrative shows that even the chosen king is not the final answer. Promise and fracture coexist."
+        }
       ],
       triad: {
         where: "Israel moves from decentralized tribal instability into centralized monarchy.",
@@ -684,10 +1137,39 @@ It is therefore a book of reconfiguration.`,
         Brueggemann: "The monarchy question is fundamentally theological, not merely political.",
         McCarter: "Especially strong on text-critical and narrative detail in Samuel."
       },
-      teaching: [
-        "Why is the request for a king both sinful and providentially used?",
-        "What is the deepest difference between Saul and David?",
-        "Why is 2 Samuel 7 the center of the book?"
+      coreTexts: {
+        Tuesday: {
+          ref: "1 Samuel 8",
+          why: "This text crystallizes the demand for kingship and its theological tension.",
+          historical: "Israel is transitioning from the judges period toward monarchy.",
+          literary: "Dialogue and warning speech frame the monarchy request as contested.",
+          cultural: "Pressure to be like surrounding nations shapes the political imagination.",
+          exegetical: "How does 1 Samuel 8 portray Israel’s request for a king, and what makes the request simultaneously political and theological?",
+          hermeneutical: "How should communities evaluate the desire for visible institutional security when it may mask deeper spiritual dislocation?"
+        },
+        Friday: {
+          ref: "2 Samuel 7",
+          why: "This chapter becomes the center of royal theology and future hope.",
+          historical: "David is established as king and seeks to build a house for God.",
+          literary: "A royal promise oracle that reverses David’s initiative and redefines kingship.",
+          cultural: "Royal building, dynasty language, and house symbolism matter in the ancient Near East.",
+          exegetical: "How does 2 Samuel 7 redefine David’s desire to build for God, and what is the significance of the promise of a house?",
+          hermeneutical: "How does this text shape the relationship between institutional ambition, divine initiative, and enduring hope?"
+        }
+      },
+      mcq: [
+        {
+          q: "What major transition does Samuel narrate?",
+          options: ["Exile to return", "Judges to monarchy", "Temple to synagogue", "Wisdom to apocalypse"]
+        },
+        {
+          q: "What is central in 2 Samuel 7?",
+          options: ["Northern secession", "Davidic covenant", "Temple destruction", "Priestly genealogy"]
+        },
+        {
+          q: "What best distinguishes Saul and David in theological terms?",
+          options: ["Height only", "Battle skill only", "Response to God and covenantal vocation", "Tribal origin only"]
+        }
       ]
     },
     ko: {
@@ -695,16 +1177,41 @@ It is therefore a book of reconfiguration.`,
       question: "이스라엘은 어떤 통치를 필요로 하는가?",
       summary: "사무엘은 사사 체제에서 왕정으로의 전환을 서술하면서, 하나님의 왕권, 인간의 정치적 욕망, 사울의 불안정성, 다윗 언약 사이의 긴장을 드러낸다.",
       timeline: ["사무엘 등장","왕 요청","사울 실패","다윗 부상","다윗 언약","왕권의 균열"],
-      overview: `사무엘은 위대한 전환의 책이다. 부족적 불안정에서 왕정으로 이동하지만, 어느 한쪽도 낭만화하지 않는다.
-핵심 문제는 이스라엘이 왕을 가져야 하는가만이 아니라, 하나님 아래서 어떤 통치가 신실할 수 있는가이다.
-
-그러므로 이것은 재구성의 책이다.`,
+      overview: `사무엘은 위대한 전환의 책이다. 부족적 불안정에서 왕정으로 이동하지만 어느 한쪽도 낭만화하지 않는다. 핵심 문제는 이스라엘이 왕을 가져야 하는가만이 아니라, 하나님 아래서 어떤 통치가 신실할 수 있는가이다. 그러므로 이것은 재구성의 책이다.`,
+      literary: {
+        author: "전통적: 사무엘, 갓, 나단. 현대 학계: 다층 전승이 후기 형태로 형성됨.",
+        date: "사건은 왕정의 시작에 속하나 최종 본문은 그 이후에 형성된 것으로 봄.",
+        historical: "사사 시대에서 왕정으로의 전환.",
+        chapters: "55장 (사무엘상 31 + 사무엘하 24)",
+        verses: "1,506절",
+        structure: "삼상 1–7 사무엘; 8–15 사울; 16–31 다윗 부상; 삼하 1–10 다윗 확립; 11–20 균열; 21–24 부록",
+        genre: "전기 예언서 / 신학적 왕권 서사",
+        canonical: "전기 예언서 흐름의 세 번째 주요 단위"
+      },
       structure: [
         "사무엘상 1–7장: 사무엘의 부상과 사사 시대의 퇴장",
         "사무엘상 8–15장: 왕 요청과 사울의 실패",
         "사무엘상 16장 – 사무엘하 10장: 다윗의 부상과 확립",
         "사무엘하 11–20장: 다윗의 죄와 왕권의 균열",
         "사무엘하 21–24장: 결론부"
+      ],
+      manuscript: [
+        {
+          title: "서론",
+          body: "사무엘은 사사 시대에서 왕정으로의 정치적·신학적 전환을 서술한다. 그러나 본문은 왕정을 단순한 해결책으로 보지 않는다. 처음부터 그것은 도덕적·신학적으로 논쟁적인 제도로 제시된다."
+        },
+        {
+          title: "왕 요청",
+          body: "왕 요청은 정치적 욕망, 불안, 신학적 긴장을 드러낸다. 그 요청은 전적으로 지혜로운 것도 아니고, 그 자체로 절대적 재앙도 아니다. 오히려 하나님의 왕권과 인간 통치가 시험되는 장이 된다."
+        },
+        {
+          title: "사울과 다윗",
+          body: "사울의 불안정성과 다윗의 부상은 단순한 성격 비교가 아니다. 그것은 왕권, 순종, 반응성, 언약적 소명을 둘러싼 두 비전을 보여 준다."
+        },
+        {
+          title: "다윗 언약과 균열",
+          body: "사무엘하 7장은 왕권 신학과 미래 소망의 중심이지만, 이후 서사는 선택된 왕조조차 최종 답이 아님을 드러낸다. 약속과 균열이 함께 존재한다."
+        }
       ],
       triad: {
         where: "이스라엘은 분산된 부족적 불안정에서 중앙집권적 왕정으로 이동한다.",
@@ -726,27 +1233,82 @@ It is therefore a book of reconfiguration.`,
         Brueggemann: "왕정의 질문은 정치적이라기보다 근본적으로 신학적이다.",
         McCarter: "사무엘 본문과 서사 세부에 특히 강하다."
       },
-      teaching: [
-        "왜 왕 요청은 죄이면서도 하나님의 섭리 안에서 사용되는가?",
-        "사울과 다윗의 가장 깊은 차이는 무엇인가?",
-        "왜 사무엘하 7장은 이 책의 중심인가?"
+      coreTexts: {
+        Tuesday: {
+          ref: "사무엘상 8장",
+          why: "이 본문은 왕권 요청과 그 신학적 긴장을 응축한다.",
+          historical: "이스라엘은 사사 시대에서 왕정으로 넘어가는 전환점에 있다.",
+          literary: "대화와 경고 연설을 통해 왕권 요청이 논쟁적 사건으로 제시된다.",
+          cultural: "주변 민족처럼 되려는 압력이 정치 상상력을 형성한다.",
+          exegetical: "사무엘상 8장은 이스라엘의 왕 요청을 어떻게 묘사하며, 그 요청이 정치적이면서 동시에 신학적인 이유는 무엇인가?",
+          hermeneutical: "공동체는 눈에 보이는 제도적 안정에 대한 욕망이 더 깊은 영적 이탈을 가릴 때 그것을 어떻게 분별해야 하는가?"
+        },
+        Friday: {
+          ref: "사무엘하 7장",
+          why: "이 장은 왕권 신학과 미래 소망의 중심이 된다.",
+          historical: "다윗은 왕으로 확립되어 있고 하나님을 위해 집을 짓고자 한다.",
+          literary: "다윗의 계획을 뒤집고 왕권의 의미를 재정의하는 약속 신탁이다.",
+          cultural: "왕궁 건축, 왕조 언어, 집의 상징성은 고대 근동에서 매우 중요하다.",
+          exegetical: "사무엘하 7장은 다윗이 하나님을 위해 집을 짓고자 한 의도를 어떻게 재정의하며, 하나님이 주시겠다는 ‘집’의 약속은 무엇을 뜻하는가?",
+          hermeneutical: "이 본문은 제도적 야망, 하나님의 주도권, 지속적 소망 사이의 관계를 어떻게 형성하는가?"
+        }
+      },
+      mcq: [
+        {
+          q: "사무엘이 서술하는 가장 큰 전환은 무엇인가?",
+          options: ["포로에서 귀환", "사사에서 왕정으로", "성전에서 회당으로", "지혜에서 묵시로"]
+        },
+        {
+          q: "사무엘하 7장의 중심은 무엇인가?",
+          options: ["북왕국 분열", "다윗 언약", "성전 파괴", "제사장 족보"]
+        },
+        {
+          q: "사울과 다윗의 가장 중요한 차이는 무엇인가?",
+          options: ["키만 다르다", "전투 기술만 다르다", "하나님에 대한 반응과 언약적 소명", "지파 출신만 다르다"]
+        }
       ]
     }
   },
+
   Kings: {
     en: {
       title: "Kings",
       question: "Why did exile happen?",
       summary: "Kings narrates the descent from royal glory to exile, interpreting national collapse as covenantal judgment shaped by idolatry, structural sin, failed kingship, and the limits of reform.",
       timeline: ["Solomon","Division","Northern fall","Prophetic challenge","Judah’s reforms","Exile","Residual hope"],
-      overview: `Kings begins in magnificence and ends in catastrophe.
-It is not simply royal annals. It is a theological explanation of why the people lost land, temple, city, and monarchy.
-
-The book insists that sacred institutions cannot preserve covenant identity when lived vocation has become disordered.`,
+      overview: `Kings begins in magnificence and ends in catastrophe. It is not simply royal annals. It is a theological explanation of why the people lost land, temple, city, and monarchy. The book insists that sacred institutions cannot preserve covenant identity when lived vocation has become disordered.`,
+      literary: {
+        author: "Traditional: Jeremiah. Modern scholarly view: Deuteronomistic historians/editors.",
+        date: "Final form likely exilic or shortly after the exile.",
+        historical: "From Solomon through the fall of Samaria and Jerusalem.",
+        chapters: "47 chapters (1 Kings 22 + 2 Kings 25)",
+        verses: "1,536 verses",
+        structure: "1 Kgs 1–11 Solomon; 12–22 divided kingdom begins; 2 Kgs 1–17 northern collapse; 18–25 Judah and exile",
+        genre: "Former Prophets / theological royal history",
+        canonical: "Culminating monarchy and exile book in the Former Prophets"
+      },
       structure: [
         "1 Kings 1–11: Solomon, temple, and internal fracture",
         "1 Kings 12 – 2 Kings 17: Divided kingdom and northern collapse",
         "2 Kings 18–25: Judah’s final years, failed reform, and exile"
+      ],
+      manuscript: [
+        {
+          title: "Introduction",
+          body: "Kings traces the movement from brilliance to collapse. It is not merely interested in dynastic sequence, but in the theological logic of loss."
+        },
+        {
+          title: "Solomon and Division",
+          body: "Solomon’s reign begins at a high point of wisdom and temple grandeur, yet his compromises already anticipate fracture. Division follows, and covenantal instability is institutionalized."
+        },
+        {
+          title: "Prophetic Contest and Structural Sin",
+          body: "The prophetic material does not sit beside the royal narrative accidentally. It names, interrupts, and judges the political-religious order. Sin becomes communal and structural."
+        },
+        {
+          title: "Reform and Exile",
+          body: "Even serious reform cannot easily reverse long-embedded distortion. The book ends in exile because wrong practice has made inhabitation unsustainable, even if a small residue of hope remains."
+        }
       ],
       triad: {
         where: "Israel moves from secure inheritance toward disinheritance and exile.",
@@ -768,10 +1330,39 @@ The book insists that sacred institutions cannot preserve covenant identity when
         Brueggemann: "Reform is real but cannot automatically reverse deep structural distortion.",
         "Cogan / Tadmor": "Indispensable for historical and redactional framing."
       },
-      teaching: [
-        "Why are kings evaluated by covenant fidelity rather than political success?",
-        "Why was Josiah’s reform not enough?",
-        "What is the significance of Jehoiachin’s release?"
+      coreTexts: {
+        Tuesday: {
+          ref: "1 Kings 12",
+          why: "This chapter inaugurates the divided kingdom and reorients the rest of the narrative.",
+          historical: "The united monarchy fractures after Solomon.",
+          literary: "A decisive turning point that binds political rupture to cultic distortion.",
+          cultural: "Royal taxation, tribal tension, and alternative cult sites shape the conflict.",
+          exegetical: "How does 1 Kings 12 connect political division with worship distortion, and why is Jeroboam’s action so significant for the book’s theology?",
+          hermeneutical: "What does this text reveal about how political decisions and worship practices can mutually reinforce communal fragmentation?"
+        },
+        Friday: {
+          ref: "2 Kings 22–25",
+          why: "These chapters move from Josiah’s reform to the destruction of Jerusalem and exile.",
+          historical: "Late Judah stands under imperial pressure and long-term covenant failure.",
+          literary: "Reform, warning, decline, and collapse are tightly sequenced to interpret exile.",
+          cultural: "Imperial domination, temple centrality, and covenantal memory form the background.",
+          exegetical: "Why is Josiah’s reform presented as real yet insufficient, and how do 2 Kings 22–25 interpret the fall of Jerusalem?",
+          hermeneutical: "How should communities think about late reform when structural corruption has been normalized for generations?"
+        }
+      },
+      mcq: [
+        {
+          q: "What question most controls Kings?",
+          options: ["How to build wisdom schools", "Why exile happened", "How genealogies work", "How judges were selected"]
+        },
+        {
+          q: "What is one of the strongest themes in Kings?",
+          options: ["Temple is automatic protection", "Structural sin and failed kingship", "No prophetic intervention", "Purely military explanation"]
+        },
+        {
+          q: "Why is Jehoiachin’s release important?",
+          options: ["It ends the covenant", "It eliminates Davidic hope", "It leaves a residue of hope", "It begins the judges era"]
+        }
       ]
     },
     ko: {
@@ -779,14 +1370,39 @@ The book insists that sacred institutions cannot preserve covenant identity when
       question: "왜 포로가 일어났는가?",
       summary: "열왕기는 왕조의 영광에서 포로로의 하강을 서술하며, 국가적 붕괴를 우상숭배, 구조적 죄, 실패한 왕권, 개혁의 한계가 낳은 언약적 심판으로 해석한다.",
       timeline: ["솔로몬","분열","북왕국 멸망","예언자적 도전","유다의 개혁","포로","남은 희망"],
-      overview: `열왕기는 장엄함으로 시작하여 파국으로 끝난다.
-이 책은 단순한 왕조 연대기가 아니라, 왜 백성이 땅과 성전과 성읍과 왕권을 잃게 되었는지를 설명하는 신학적 해석이다.
-
-이 책은 살아 있는 소명이 무너졌을 때 성스러운 제도도 언약적 정체성을 지켜 주지 못한다는 점을 강조한다.`,
+      overview: `열왕기는 장엄함으로 시작하여 파국으로 끝난다. 이 책은 단순한 왕조 연대기가 아니라, 왜 백성이 땅과 성전과 성읍과 왕권을 잃게 되었는지를 설명하는 신학적 해석이다. 이 책은 살아 있는 소명이 무너졌을 때 성스러운 제도도 언약적 정체성을 지켜 주지 못한다는 점을 강조한다.`,
+      literary: {
+        author: "전통적: 예레미야. 현대 학계: 신명기계 역사가 / 편집자들.",
+        date: "최종 형태는 포로기 혹은 그 직후로 보는 견해가 많음.",
+        historical: "솔로몬 시대부터 사마리아와 예루살렘의 멸망까지.",
+        chapters: "47장 (열왕기상 22 + 열왕기하 25)",
+        verses: "1,536절",
+        structure: "왕상 1–11 솔로몬; 12–22 분열 시작; 왕하 1–17 북왕국 붕괴; 18–25 유다와 포로",
+        genre: "전기 예언서 / 신학적 왕권 역사",
+        canonical: "전기 예언서에서 왕정과 포로를 집약하는 책"
+      },
       structure: [
         "열왕기상 1–11장: 솔로몬, 성전, 내적 균열",
         "열왕기상 12장 – 열왕기하 17장: 분열 왕국과 북왕국 붕괴",
         "열왕기하 18–25장: 유다의 마지막 시대, 실패한 개혁, 포로"
+      ],
+      manuscript: [
+        {
+          title: "서론",
+          body: "열왕기는 찬란함에서 붕괴로의 이동을 추적한다. 이 책은 단순한 왕조 연속보다, 왜 상실이 일어났는지의 신학적 논리에 더 관심이 있다."
+        },
+        {
+          title: "솔로몬과 분열",
+          body: "솔로몬의 통치는 지혜와 성전의 정점에서 시작하지만, 그의 타협은 이미 균열을 예고한다. 이후 분열은 언약적 불안정을 제도화한다."
+        },
+        {
+          title: "예언자적 대항과 구조적 죄",
+          body: "예언자 본문은 왕조 서사 옆에 우연히 놓인 것이 아니다. 그것은 정치-종교 질서를 지적하고, 중단시키며, 심판한다. 죄는 구조화되고 공동체화된다."
+        },
+        {
+          title: "개혁과 포로",
+          body: "진지한 개혁도 오랜 왜곡을 쉽게 되돌리지 못한다. 잘못된 실천이 땅 거주 자체를 지속 불가능하게 만들었기 때문에, 책은 포로로 끝나지만 작은 희망의 잔재를 남긴다."
+        }
       ],
       triad: {
         where: "이스라엘은 안정된 기업에서 박탈과 포로로 이동한다.",
@@ -808,28 +1424,83 @@ The book insists that sacred institutions cannot preserve covenant identity when
         Brueggemann: "개혁은 실제적이지만 깊은 구조적 왜곡을 자동으로 되돌릴 수는 없다.",
         "Cogan / Tadmor": "역사적·편집사적 틀에 필수적이다."
       },
-      teaching: [
-        "왜 열왕기는 왕들을 정치적 성공이 아니라 언약 충성도로 평가하는가?",
-        "왜 요시야의 개혁은 충분하지 않았는가?",
-        "여호야긴의 석방은 왜 중요한가?"
+      coreTexts: {
+        Tuesday: {
+          ref: "열왕기상 12장",
+          why: "이 장은 분열 왕국을 시작하며 이후 서사의 방향을 결정한다.",
+          historical: "솔로몬 이후 통일왕국이 분열된다.",
+          literary: "정치적 파열과 제의 왜곡을 결합하는 결정적 전환점이다.",
+          cultural: "왕의 조세, 지파 갈등, 대체 제의 장소가 갈등의 배경을 이룬다.",
+          exegetical: "열왕기상 12장은 정치적 분열과 예배 왜곡을 어떻게 연결하며, 여로보암의 행위가 열왕기 신학에서 중요한 이유는 무엇인가?",
+          hermeneutical: "이 본문은 정치적 결정과 예배 실천이 어떻게 공동체 분열을 상호 강화할 수 있는지를 무엇이라고 말하는가?"
+        },
+        Friday: {
+          ref: "열왕기하 22–25장",
+          why: "이 장들은 요시야의 개혁에서 예루살렘의 멸망과 포로까지 나아간다.",
+          historical: "후기 유다는 제국의 압박과 장기적 언약 실패 아래 놓여 있다.",
+          literary: "개혁, 경고, 쇠퇴, 붕괴가 긴밀하게 배치되어 포로를 해석한다.",
+          cultural: "제국 지배, 성전 중심성, 언약 기억이 배경을 이룬다.",
+          exegetical: "왜 요시야의 개혁은 실제적이면서도 충분하지 않은 것으로 제시되며, 열왕기하 22–25장은 예루살렘의 몰락을 어떻게 해석하는가?",
+          hermeneutical: "여러 세대에 걸쳐 구조적 부패가 정상화된 상황에서 늦은 개혁을 공동체는 어떻게 이해해야 하는가?"
+        }
+      },
+      mcq: [
+        {
+          q: "열왕기를 지배하는 질문은 무엇인가?",
+          options: ["지혜 학교를 세우는 방법", "왜 포로가 일어났는가", "족보의 기능", "사사 선발 방식"]
+        },
+        {
+          q: "열왕기의 강한 주제 중 하나는 무엇인가?",
+          options: ["성전은 자동 보호막이다", "구조적 죄와 실패한 왕권", "예언자 개입이 없다", "순수 군사 설명만 존재한다"]
+        },
+        {
+          q: "여호야긴 석방이 중요한 이유는 무엇인가?",
+          options: ["언약을 끝내기 때문에", "다윗의 소망을 제거하기 때문에", "작은 희망을 남기기 때문에", "사사 시대를 시작하기 때문에"]
+        }
       ]
     }
   },
+
   Chronicles: {
     en: {
       title: "Chronicles",
       question: "After exile, who are we now?",
       summary: "Chronicles retells Israel’s past for a post-exilic people, reconstituting identity through genealogy, temple, worship, memory, and hope.",
       timeline: ["Genealogies","David re-presented","Solomon and temple","Judah retold","Return invited"],
-      overview: `Chronicles is not redundant history. It is restorative historiography.
-It retells much of the same past as Samuel and Kings, but for a different community and with a different purpose.
-
-Its central question is post-exilic identity: how can a shattered people become itself again?`,
+      overview: `Chronicles is not redundant history. It is restorative historiography. It retells much of the same past as Samuel and Kings, but for a different community and with a different purpose. Its central question is post-exilic identity: how can a shattered people become itself again?`,
+      literary: {
+        author: "Traditional: Ezra. Modern scholarly view: the Chronicler.",
+        date: "Often dated c. 400–300 BCE.",
+        historical: "Post-exilic community looking back on Israel’s past.",
+        chapters: "65 chapters (1 Chronicles 29 + 2 Chronicles 36)",
+        verses: "1,765 verses",
+        structure: "1 Chr 1–9 genealogies; 10–29 David; 2 Chr 1–9 Solomon; 10–36 Judah and return horizon",
+        genre: "Post-exilic theological historiography",
+        canonical: "Concluding historical work in the Hebrew canon / Writings"
+      },
       structure: [
         "1 Chronicles 1–9: Genealogies",
         "1 Chronicles 10–29: David",
         "2 Chronicles 1–9: Solomon",
         "2 Chronicles 10–36: Judah and the path toward return"
+      ],
+      manuscript: [
+        {
+          title: "Introduction",
+          body: "Chronicles retells Israel’s past in order to form a post-exilic people. It is not redundant repetition, but restorative memory for communal identity."
+        },
+        {
+          title: "Genealogy and Identity",
+          body: "The genealogies are not ornamental. They answer the question of who the people are after disruption. The past becomes a map of belonging."
+        },
+        {
+          title: "David, Solomon, and Temple",
+          body: "The Chronicler re-presents the royal tradition with intensified emphasis on worship, temple, ordering, and communal coherence. This is theological curation for restoration."
+        },
+        {
+          title: "Hope after Collapse",
+          body: "Chronicles does not deny the catastrophe of the past. It re-narrates that past so that the post-exilic community can imagine continuity, repentance, and renewed vocation."
+        }
       ],
       triad: {
         where: "The community exists in fragile post-exilic reorientation and partial restoration.",
@@ -851,10 +1522,39 @@ Its central question is post-exilic identity: how can a shattered people become 
         Brueggemann: "The text repurposes the past as a resource for hope.",
         "Japhet / Williamson": "Essential for serious interpretation of Chronicler theology."
       },
-      teaching: [
-        "Why do the genealogies matter?",
-        "Why does Chronicles present David and Solomon differently from Kings?",
-        "Why does the book end with an invitation to go up?"
+      coreTexts: {
+        Tuesday: {
+          ref: "1 Chronicles 1–9",
+          why: "The genealogies establish post-exilic continuity and identity.",
+          historical: "A post-exilic community must ask who it is after rupture and displacement.",
+          literary: "Extended genealogical opening that reframes the whole work.",
+          cultural: "Genealogies in the ancient world were identity-forming, not merely archival.",
+          exegetical: "How do 1 Chronicles 1–9 function as more than background information, and what theological work do the genealogies perform?",
+          hermeneutical: "How can communities recovering from disruption use memory and lineage without turning them into exclusionary identity tools?"
+        },
+        Friday: {
+          ref: "2 Chronicles 34–36",
+          why: "These chapters move from reform and collapse toward the invitation to return.",
+          historical: "Late Judah and the post-exilic horizon come into view together.",
+          literary: "The book moves through reform, judgment, exile, and a surprising open-ended invitation.",
+          cultural: "Temple, covenant memory, imperial decree, and communal restoration all matter here.",
+          exegetical: "How do 2 Chronicles 34–36 interpret the fall of Judah while still ending with an opening toward return?",
+          hermeneutical: "What does this ending teach about retelling catastrophe in a way that creates hope rather than denial?"
+        }
+      },
+      mcq: [
+        {
+          q: "What is a central concern of Chronicles?",
+          options: ["Immediate military conquest", "Post-exilic identity and worship", "Judges cycle", "Wisdom aphorisms"]
+        },
+        {
+          q: "Why are the genealogies important in Chronicles?",
+          options: ["They are filler only", "They establish identity and continuity", "They deny temple centrality", "They reject David entirely"]
+        },
+        {
+          q: "How does Chronicles differ from Kings?",
+          options: ["It removes all theology", "It retells history for post-exilic restoration", "It focuses only on foreign nations", "It ignores worship"]
+        }
       ]
     },
     ko: {
@@ -862,15 +1562,40 @@ Its central question is post-exilic identity: how can a shattered people become 
       question: "포로 이후 우리는 누구인가?",
       summary: "역대기는 포로 이후 공동체를 위해 이스라엘의 과거를 다시 서술하며, 족보, 성전, 예배, 기억, 희망을 통해 정체성을 재구성한다.",
       timeline: ["족보","다윗 재제시","솔로몬과 성전","유다 재서술","귀환 초대"],
-      overview: `역대기는 중복된 역사가 아니다. 이것은 회복적 역사 서술이다.
-사무엘과 열왕기와 같은 과거를 상당 부분 다시 이야기하지만, 다른 공동체와 다른 목적을 위해 그렇게 한다.
-
-핵심 질문은 포로 이후의 정체성이다. 산산이 부서진 공동체가 어떻게 다시 자기 자신이 될 수 있는가?`,
+      overview: `역대기는 중복된 역사가 아니다. 이것은 회복적 역사 서술이다. 사무엘과 열왕기와 같은 과거를 상당 부분 다시 이야기하지만, 다른 공동체와 다른 목적을 위해 그렇게 한다. 핵심 질문은 포로 이후의 정체성이다. 산산이 부서진 공동체가 어떻게 다시 자기 자신이 될 수 있는가?`,
+      literary: {
+        author: "전통적: 에스라. 현대 학계: ‘역대기 저자(Chronicler)’로 이해.",
+        date: "대체로 기원전 400–300년경으로 봄.",
+        historical: "포로 후 공동체가 이스라엘의 과거를 되돌아보는 상황.",
+        chapters: "65장 (역대상 29 + 역대하 36)",
+        verses: "1,765절",
+        structure: "대상 1–9 족보; 10–29 다윗; 대하 1–9 솔로몬; 10–36 유다와 귀환 지평",
+        genre: "포로 후 신학적 역사 서술",
+        canonical: "히브리 성경 / 성문서의 마지막 역사적 작업"
+      },
       structure: [
         "역대상 1–9장: 족보",
         "역대상 10–29장: 다윗",
         "역대하 1–9장: 솔로몬",
         "역대하 10–36장: 유다와 귀환으로 향하는 길"
+      ],
+      manuscript: [
+        {
+          title: "서론",
+          body: "역대기는 포로 후 공동체를 형성하기 위해 이스라엘의 과거를 다시 서술한다. 이것은 중복이 아니라 공동체 정체성을 위한 회복적 기억이다."
+        },
+        {
+          title: "족보와 정체성",
+          body: "족보는 장식이 아니다. 그것은 단절 이후 공동체가 누구인지를 대답한다. 과거는 소속의 지도가 된다."
+        },
+        {
+          title: "다윗, 솔로몬, 성전",
+          body: "역대기 저자는 왕권 전승을 예배, 성전, 질서, 공동체 일치에 더 강하게 연결하여 다시 제시한다. 이것은 회복을 위한 신학적 선별과 재배열이다."
+        },
+        {
+          title: "붕괴 이후의 희망",
+          body: "역대기는 과거의 재난을 부정하지 않는다. 오히려 그 과거를 다시 서술하여 포로 후 공동체가 연속성, 회개, 새 소명을 상상할 수 있게 만든다."
+        }
       ],
       triad: {
         where: "공동체는 연약한 포로 후 재지향과 부분적 회복 속에 존재한다.",
@@ -892,13 +1617,63 @@ Its central question is post-exilic identity: how can a shattered people become 
         Brueggemann: "과거를 희망의 자원으로 재목적화한다.",
         "Japhet / Williamson": "역대기 신학의 진지한 해석에 필수적이다."
       },
-      teaching: [
-        "왜 족보는 중요한가?",
-        "왜 역대기는 다윗과 솔로몬을 열왕기와 다르게 제시하는가?",
-        "왜 이 책은 ‘올라가라’는 초대로 끝나는가?"
+      coreTexts: {
+        Tuesday: {
+          ref: "역대상 1–9장",
+          why: "족보는 포로 후 공동체의 연속성과 정체성을 세운다.",
+          historical: "포로와 단절 이후 공동체는 자신이 누구인지 다시 물어야 한다.",
+          literary: "책 전체를 새로 규정하는 긴 족보 서론이다.",
+          cultural: "고대 세계에서 족보는 단순 기록이 아니라 정체성 형성 장치였다.",
+          exegetical: "역대상 1–9장은 단순 배경 정보 이상으로 어떻게 기능하며, 이 족보들은 어떤 신학적 작업을 수행하는가?",
+          hermeneutical: "붕괴 이후 회복을 추구하는 공동체는 기억과 계보를 어떻게 배타적 도구가 아니라 회복의 자원으로 사용할 수 있는가?"
+        },
+        Friday: {
+          ref: "역대하 34–36장",
+          why: "이 장들은 개혁과 붕괴를 거쳐 귀환 초대로 나아간다.",
+          historical: "후기 유다와 포로 후 지평이 함께 시야에 들어온다.",
+          literary: "개혁, 심판, 포로, 열린 귀환 초대가 연속적으로 배치된다.",
+          cultural: "성전, 언약 기억, 제국 칙령, 공동체 회복이 모두 중요하다.",
+          exegetical: "역대하 34–36장은 유다의 몰락을 어떻게 해석하면서도 여전히 귀환의 가능성으로 끝나는가?",
+          hermeneutical: "이 결말은 재난을 부정하지 않으면서도 희망을 만들어내는 서술 방식에 대해 무엇을 가르치는가?"
+        }
+      },
+      mcq: [
+        {
+          q: "역대기의 중심 관심 중 하나는 무엇인가?",
+          options: ["즉각적 군사 정복", "포로 후 정체성과 예배", "사사의 순환", "지혜 잠언"]
+        },
+        {
+          q: "역대기에서 족보가 중요한 이유는 무엇인가?",
+          options: ["단순 채우기 자료이기 때문에", "정체성과 연속성을 세우기 때문에", "성전 중심성을 부정하기 때문에", "다윗을 완전히 거부하기 때문에"]
+        },
+        {
+          q: "역대기는 열왕기와 어떻게 다른가?",
+          options: ["모든 신학을 제거한다", "포로 후 회복을 위해 역사를 다시 서술한다", "오직 이방 민족만 다룬다", "예배를 무시한다"]
+        }
       ]
     }
   }
+};
+
+const wholeQuiz = {
+  en: [
+    { q: "Which book most directly centers promise fulfillment in the land?", options:["Judges","Joshua","Kings","Chronicles"] },
+    { q: "Which book is best known for the downward cycle of sin, oppression, cry, and deliverance?", options:["Joshua","Samuel","Judges","Chronicles"] },
+    { q: "Which book most centrally stages the tension of kingship and the Davidic covenant?", options:["Samuel","Kings","Joshua","Chronicles"] },
+    { q: "Which book most directly explains why exile happened?", options:["Judges","Samuel","Kings","Chronicles"] },
+    { q: "Which book most directly addresses post-exilic identity through genealogy and worship?", options:["Joshua","Judges","Chronicles","Kings"] },
+    { q: "What does the triadic rule say?", options:["WHO creates WHERE", "WHAT replaces WHO", "WHERE + WHAT constitute WHO", "WHO determines history alone"] },
+    { q: "What is the strongest weekly class pattern in this app?", options:["10 different texts at once", "Same text for A/B with different tasks", "No group work", "Only professor lecture"] }
+  ],
+  ko: [
+    { q: "땅 안에서의 약속 성취를 가장 직접적으로 중심에 두는 책은 무엇인가?", options:["사사기","여호수아","열왕기","역대기"] },
+    { q: "죄, 압제, 부르짖음, 구원의 하강 순환으로 가장 잘 알려진 책은 무엇인가?", options:["여호수아","사무엘","사사기","역대기"] },
+    { q: "왕권의 긴장과 다윗 언약을 가장 중심적으로 다루는 책은 무엇인가?", options:["사무엘","열왕기","여호수아","역대기"] },
+    { q: "왜 포로가 일어났는지를 가장 직접적으로 설명하는 책은 무엇인가?", options:["사사기","사무엘","열왕기","역대기"] },
+    { q: "족보와 예배를 통해 포로 후 정체성을 가장 직접적으로 다루는 책은 무엇인가?", options:["여호수아","사사기","역대기","열왕기"] },
+    { q: "삼중 규칙은 무엇을 말하는가?", options:["WHO가 WHERE를 만든다", "WHAT이 WHO를 대체한다", "WHERE + WHAT이 WHO를 구성한다", "WHO만이 역사를 결정한다"] },
+    { q: "이 앱에서 가장 강한 주간 수업 패턴은 무엇인가?", options:["한 번에 10개의 다른 본문", "A/B가 같은 본문을 받고 다른 과제를 수행", "소그룹 없음", "교수 강의만 진행"] }
+  ]
 };
 
 const scholarDescriptions = {
@@ -942,12 +1717,14 @@ function renderUI(){
   document.getElementById("appTitle").textContent = t("appTitle");
   document.getElementById("appSubtitle").textContent = t("appSubtitle");
   document.getElementById("navTitle").textContent = t("navTitle");
+  document.getElementById("workflowTitle").textContent = t("workflowTitle");
+  document.getElementById("workflowSummary").textContent = t("workflowSummary");
   document.getElementById("controlsTitle").textContent = t("controlsTitle");
   document.getElementById("audienceLabel").textContent = t("audienceLabel");
   document.getElementById("modeLabel").textContent = t("modeLabel");
   document.getElementById("lengthLabel").textContent = t("lengthLabel");
   document.getElementById("customPromptLabel").textContent = t("customPromptLabel");
-  document.getElementById("customPrompt").placeholder = t("customPromptPlaceholder");
+  document.getElementById("customPrompt").placeholder = t("customPlaceholder");
   document.getElementById("generateBtn").textContent = t("generateBtn");
   document.getElementById("resetBtn").textContent = t("resetBtn");
   document.getElementById("scholarOverlayTitle").textContent = t("scholarOverlayTitle");
@@ -958,12 +1735,6 @@ function renderUI(){
   document.getElementById("whatDef").textContent = t("whatDef");
   document.getElementById("ruleLabel").textContent = t("ruleLabel");
   document.getElementById("ruleText").textContent = t("ruleText");
-  document.getElementById("tabOverview").textContent = t("tabOverview");
-  document.getElementById("tabStructure").textContent = t("tabStructure");
-  document.getElementById("tabTriad").textContent = t("tabTriad");
-  document.getElementById("tabThemes").textContent = t("tabThemes");
-  document.getElementById("tabScholars").textContent = t("tabScholars");
-  document.getElementById("tabTeaching").textContent = t("tabTeaching");
   document.getElementById("generatedTitle").textContent = t("generatedTitle");
   document.getElementById("generatedPill").textContent = t("generatedPill");
   document.getElementById("howTitle").textContent = t("howTitle");
@@ -973,6 +1744,16 @@ function renderUI(){
   document.getElementById("how2Text").textContent = t("how2Text");
   document.getElementById("how3Title").textContent = t("how3Title");
   document.getElementById("how3Text").textContent = t("how3Text");
+  document.getElementById("tabOverview").textContent = t("tabOverview");
+  document.getElementById("tabLiterary").textContent = t("tabLiterary");
+  document.getElementById("tabStructure").textContent = t("tabStructure");
+  document.getElementById("tabManuscript").textContent = t("tabManuscript");
+  document.getElementById("tabTriad").textContent = t("tabTriad");
+  document.getElementById("tabThemes").textContent = t("tabThemes");
+  document.getElementById("tabScholars").textContent = t("tabScholars");
+  document.getElementById("tabCoreTexts").textContent = t("tabCoreTexts");
+  document.getElementById("tabBookQuiz").textContent = t("tabBookQuiz");
+  document.getElementById("tabWholeQuiz").textContent = t("tabWholeQuiz");
 
   const audience = document.getElementById("audience");
   const audienceVal = audience.value || "";
@@ -1003,18 +1784,27 @@ function renderUI(){
     length.appendChild(o);
   });
   length.value = ui[lang].lengthOptions.includes(lengthVal) ? lengthVal : ui[lang].lengthOptions[1];
+
+  const badgeWrap = document.getElementById("workflowBadges");
+  badgeWrap.innerHTML = "";
+  ui[lang].badges.forEach(b=>{
+    const span = document.createElement("span");
+    span.className = "task-badge";
+    span.textContent = b;
+    badgeWrap.appendChild(span);
+  });
 }
 
 function renderBookButtons(){
-  const bookList = document.getElementById("bookList");
-  bookList.innerHTML = "";
+  const list = document.getElementById("bookList");
+  list.innerHTML = "";
   Object.keys(books).forEach(name=>{
-    const data = bookData(name);
+    const book = bookData(name);
     const btn = document.createElement("button");
     btn.className = "book-btn" + (name===currentBook ? " active":"");
-    btn.innerHTML = `<strong>${data.title}</strong><small>${data.question}</small>`;
+    btn.innerHTML = `<strong>${book.title}</strong><small>${book.question}</small>`;
     btn.onclick = ()=>{ currentBook = name; activeTab = "overview"; renderAll(); };
-    bookList.appendChild(btn);
+    list.appendChild(btn);
   });
 }
 
@@ -1023,7 +1813,7 @@ function renderScholarChips(){
   scholarChips.innerHTML = "";
   Object.keys(scholarDescriptions[lang]).forEach(name=>{
     const chip = document.createElement("button");
-    chip.className = "scholar-chip" + (activeScholars.has(name) ? " active" : "");
+    chip.className = "scholar-chip" + (activeScholars.has(name) ? " active":"");
     chip.textContent = name;
     chip.title = scholarDescriptions[lang][name];
     chip.onclick = ()=>{
@@ -1050,6 +1840,126 @@ function renderHero(){
   });
 }
 
+function renderLiterary(book){
+  return `
+    <div class="mini">
+      <h3>${t("literaryTitle")}</h3>
+      <div class="lit-grid">
+        <div class="lit-item"><strong>${lang==="en"?"Author / Authorship":"저자 / 저작권위"}</strong><div class="muted">${book.literary.author}</div></div>
+        <div class="lit-item"><strong>${lang==="en"?"Date":"연대"}</strong><div class="muted">${book.literary.date}</div></div>
+        <div class="lit-item"><strong>${lang==="en"?"Historical Context":"역사적 배경"}</strong><div class="muted">${book.literary.historical}</div></div>
+        <div class="lit-item"><strong>${lang==="en"?"Chapters + Verses":"장수 + 절수"}</strong><div class="muted">${book.literary.chapters}; ${book.literary.verses}</div></div>
+        <div class="lit-item"><strong>${lang==="en"?"Literary Structure":"문학 구조"}</strong><div class="muted">${book.literary.structure}</div></div>
+        <div class="lit-item"><strong>${lang==="en"?"Genre / Function":"장르 / 기능"}</strong><div class="muted">${book.literary.genre}</div></div>
+        <div class="lit-item"><strong>${lang==="en"?"Canonical Location":"정경적 위치"}</strong><div class="muted">${book.literary.canonical}</div></div>
+      </div>
+    </div>
+  `;
+}
+
+function renderManuscript(book){
+  return `
+    <div class="mini">
+      <h3>${t("manuscriptTitle")}</h3>
+      ${book.manuscript.map(sec=>`
+        <details class="collapsible">
+          <summary>${sec.title}</summary>
+          <div class="inside output">${sec.body}</div>
+        </details>
+      `).join("")}
+    </div>
+  `;
+}
+
+function renderCoreTexts(book){
+  const dayData = book.coreTexts[activeDay];
+  return `
+    <div class="day-switch">
+      <button class="day-btn ${activeDay==="Tuesday"?"active":""}" data-day="Tuesday">${t("dayTuesday")}</button>
+      <button class="day-btn ${activeDay==="Friday"?"active":""}" data-day="Friday">${t("dayFriday")}</button>
+    </div>
+
+    <div class="grid two">
+      <div class="mini">
+        <h3>${t("coreTextTitle")} — ${dayData.ref}</h3>
+        <p><strong>${t("whyMattersTitle")}:</strong> ${dayData.why}</p>
+
+        <div class="worksheet-block">
+          <h4>${t("groupA")} — ${t("aTaskTitle")}</h4>
+          <p class="muted">${t("aTaskBody")}</p>
+
+          <p><strong>${t("historicalContext")}:</strong> ${dayData.historical}</p>
+          <div class="answer-box">${t("blankWrite")}</div>
+
+          <p style="margin-top:12px;"><strong>${t("literaryContext")}:</strong> ${dayData.literary}</p>
+          <div class="answer-box">${t("blankWrite")}</div>
+
+          <p style="margin-top:12px;"><strong>${t("exeQuestion")}:</strong> ${dayData.exegetical}</p>
+          <div class="answer-box tall">${t("blankWrite")}</div>
+        </div>
+      </div>
+
+      <div class="mini">
+        <h3>${t("coreTextTitle")} — ${dayData.ref}</h3>
+        <p><strong>${t("whyMattersTitle")}:</strong> ${dayData.why}</p>
+
+        <div class="worksheet-block">
+          <h4>${t("groupB")} — ${t("bTaskTitle")}</h4>
+          <p class="muted">${t("bTaskBody")}</p>
+
+          <p><strong>${t("culturalContext")}:</strong> ${dayData.cultural}</p>
+          <div class="answer-box">${t("blankWrite")}</div>
+
+          <p style="margin-top:12px;"><strong>${t("hermQuestion")}:</strong> ${dayData.hermeneutical}</p>
+          <div class="answer-box tall">${t("blankWrite")}</div>
+
+          <p style="margin-top:12px;"><strong>WHERE / WHO / WHAT:</strong></p>
+          <div class="answer-box tall">${t("blankWrite")}</div>
+
+          <p style="margin-top:12px;"><strong>${t("aiPrompt")}:</strong></p>
+          <div class="answer-box">${t("aiPromptText")}</div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function renderBookQuiz(book){
+  return `
+    <div class="mini">
+      <h3>${t("bookQuizTitle")}</h3>
+      ${book.mcq.map((item, idx)=>`
+        <div class="mcq">
+          <h4>${idx+1}. ${item.q}</h4>
+          <div class="mcq-options">
+            ${item.options.map((opt, i)=>`
+              <div class="mcq-option">${String.fromCharCode(65+i)}. ${opt}</div>
+            `).join("")}
+          </div>
+        </div>
+      `).join("")}
+    </div>
+  `;
+}
+
+function renderWholeQuiz(){
+  return `
+    <div class="mini">
+      <h3>${t("wholeQuizTitle")}</h3>
+      ${wholeQuiz[lang].map((item, idx)=>`
+        <div class="mcq">
+          <h4>${idx+1}. ${item.q}</h4>
+          <div class="mcq-options">
+            ${item.options.map((opt, i)=>`
+              <div class="mcq-option">${String.fromCharCode(65+i)}. ${opt}</div>
+            `).join("")}
+          </div>
+        </div>
+      `).join("")}
+    </div>
+  `;
+}
+
 function renderTabContent(){
   const book = bookData(currentBook);
   const tabContent = document.getElementById("tabContent");
@@ -1058,9 +1968,13 @@ function renderTabContent(){
     tabContent.innerHTML = `
       <div class="mini">
         <h3>${t("tabOverview")}</h3>
-        <div class="output">${book.overview.trim()}</div>
+        <div class="output">${book.overview}</div>
       </div>
     `;
+  }
+
+  if(activeTab === "literary"){
+    tabContent.innerHTML = renderLiterary(book);
   }
 
   if(activeTab === "structure"){
@@ -1073,10 +1987,14 @@ function renderTabContent(){
         <div class="mini">
           <h3>${t("functionTitle")}</h3>
           <p>${book.summary}</p>
-          <p class="muted">${lang === "ko" ? "이 구조는 단순한 배열이 아니라 신학적 논리를 운반한다." : "This structure is not merely organizational. It carries theological argument."}</p>
+          <p class="muted">${lang==="en" ? "This structure is not merely organizational. It carries theological argument." : "이 구조는 단순한 배열이 아니라 신학적 논리를 운반한다."}</p>
         </div>
       </div>
     `;
+  }
+
+  if(activeTab === "manuscript"){
+    tabContent.innerHTML = renderManuscript(book);
   }
 
   if(activeTab === "triad"){
@@ -1097,7 +2015,7 @@ function renderTabContent(){
       </div>
       <div class="mini" style="margin-top:16px;">
         <h3>${t("triadRuleTitle")}</h3>
-        <p>${t("triadRuleBody")}</p>
+        <p><strong>${t("ruleText")}</strong> ${t("triadRuleBody")}</p>
       </div>
     `;
   }
@@ -1114,7 +2032,7 @@ function renderTabContent(){
   if(activeTab === "scholars"){
     tabContent.innerHTML = `
       <div class="grid two">
-        ${Object.entries(book.scholars).map(([name,desc])=>`
+        ${Object.entries(book.scholars).map(([name, desc])=>`
           <div class="mini">
             <h3>${name}</h3>
             <p>${desc}</p>
@@ -1124,20 +2042,22 @@ function renderTabContent(){
     `;
   }
 
-  if(activeTab === "teaching"){
-    tabContent.innerHTML = `
-      <div class="grid two">
-        <div class="mini">
-          <h3>${t("discussionTitle")}</h3>
-          <ul>${book.teaching.map(x=>`<li>${x}</li>`).join("")}</ul>
-        </div>
-        <div class="mini">
-          <h3>${t("classroomTitle")}</h3>
-          <p>${t("classroomText")}</p>
-          <p class="muted">${t("classroomText2")}</p>
-        </div>
-      </div>
-    `;
+  if(activeTab === "coretexts"){
+    tabContent.innerHTML = renderCoreTexts(book);
+    document.querySelectorAll(".day-btn").forEach(btn=>{
+      btn.onclick = ()=>{
+        activeDay = btn.dataset.day;
+        renderTabContent();
+      };
+    });
+  }
+
+  if(activeTab === "bookquiz"){
+    tabContent.innerHTML = renderBookQuiz(book);
+  }
+
+  if(activeTab === "wholequiz"){
+    tabContent.innerHTML = renderWholeQuiz();
   }
 }
 
@@ -1154,13 +2074,12 @@ function installTabs(){
 
 function listActiveScholars(book){
   const selected = [...activeScholars].filter(s => book.scholars[s] || scholarDescriptions[lang][s]);
-  if(selected.length) return selected;
-  return ["Collins","Childs","Anderson","Brueggemann"];
+  return selected.length ? selected : ["Collins","Childs","Anderson","Brueggemann"];
 }
 
 function paragraphLength(length){
-  if((lang === "en" && length === "Short") || (lang === "ko" && length === "짧게")) return 1;
-  if((lang === "en" && length === "Medium") || (lang === "ko" && length === "중간")) return 2;
+  if((lang==="en" && length==="Short") || (lang==="ko" && length==="짧게")) return 1;
+  if((lang==="en" && length==="Medium") || (lang==="ko" && length==="중간")) return 2;
   return 3;
 }
 
@@ -1169,26 +2088,30 @@ function generateOverview(book, audience, length){
   if(lang === "ko"){
     let out = `${book.title}는 ${book.summary}\n\n`;
     if(n >= 1){
-      out += `이 책의 핵심 질문은 “${book.question}”이다. 구조는 ${book.structure.join(" / ")}이며, 이 배열 자체가 신학적 논리를 운반한다.\n\n`;
+      out += `핵심 질문은 “${book.question}”이다.\n`;
+      out += `문학 섹션: ${book.literary.author} / ${book.literary.date}\n`;
+      out += `구조: ${book.structure.join(" / ")}\n\n`;
     }
     if(n >= 2){
-      out += `삼중 존재론의 관점에서 이 책은 이스라엘의 WHERE를 재배치하고, WHO를 재형성하며, WHAT의 소명 혹은 실패를 드러낸다. 따라서 이것은 단순 역사 기록이 아니라 언약적 공간 속 정체성 형성의 신학적 서사다.\n\n`;
+      out += `삼중 존재론의 관점에서 이 책은 WHERE를 재배치하고, WHO를 재형성하며, WHAT의 소명 혹은 실패를 드러낸다. 따라서 이것은 단순 역사 기록이 아니라 공간, 정체성, 소명이 만나는 신학적 역사이다.\n\n`;
     }
     if(n >= 3){
-      out += `${audience}에게 이 책을 가르칠 때는 사건 요약에 머물지 말고, 약속–붕괴–왕권–포로–재구성이라는 더 큰 역사서 흐름 속에 위치시켜 읽어야 한다.`;
+      out += `${audience}을 위해 이 책은 약속, 붕괴, 왕권, 포로, 재구성의 더 큰 흐름 안에서 읽혀야 한다.`;
     }
     return out;
   }
 
   let out = `${book.title} should be taught as ${book.summary.toLowerCase()}\n\n`;
   if(n >= 1){
-    out += `At the level of overview, the book’s central question is: ${book.question} Its structure—${book.structure.join("; ")}—is part of its theological logic rather than a neutral arrangement.\n\n`;
+    out += `Its central question is: ${book.question}\n`;
+    out += `Literary section: ${book.literary.author} / ${book.literary.date}\n`;
+    out += `Structure: ${book.structure.join(" / ")}\n\n`;
   }
   if(n >= 2){
-    out += `Through a triadic lens, the book relocates Israel in a specific WHERE, reshapes WHO Israel is becoming, and clarifies WHAT vocation is opened, distorted, or judged. This makes the book more than history; it becomes a theological account of identity formation through covenantal space.\n\n`;
+    out += `Through triadic ontology, the book relocates Israel in a particular WHERE, reshapes WHO Israel is becoming, and clarifies WHAT vocation or failure is at stake. It is therefore more than history; it is theological formation through covenantal space.\n\n`;
   }
   if(n >= 3){
-    out += `For ${audience.toLowerCase()}, the key teaching move is to resist reading the book as isolated narrative and place it inside the wider sequence from promise to collapse to post-exilic reconstitution.`;
+    out += `For ${audience.toLowerCase()}, the book should be placed inside the wider sequence of promise, breakdown, kingship, exile, and reconstitution.`;
   }
   return out;
 }
@@ -1201,189 +2124,133 @@ function generateTriadicAnalysis(book, audience, length){
     out += `WHO: ${book.triad.who}\n`;
     out += `WHAT: ${book.triad.what}\n\n`;
     if(n >= 1){
-      out += `핵심 규칙은 WHERE + WHAT이 WHO를 구성한다는 것이다. 정체성은 고정된 본질이 아니라 관계적 위치와 실행된 소명 속에서 형성된다.\n\n`;
+      out += `핵심 규칙은 WHERE + WHAT이 WHO를 구성한다는 것이다.\n\n`;
     }
     if(n >= 2){
-      out += `${audience}에게 이 책을 가르칠 때 핵심 질문은 “무슨 일이 일어났는가?”가 아니라 “이 위치에서 어떤 백성이 형성되고 있으며, 어떤 실천이 그 정체성을 빚어내는가?”여야 한다.\n\n`;
+      out += `${audience}에게는 “무슨 일이 일어났는가?”뿐 아니라 “이 위치에서 어떤 정체성이 형성되는가?”를 묻게 해야 한다.\n\n`;
     }
     if(n >= 3){
-      out += `효과적인 수업 적용은 학생들에게 이 책의 정렬 혹은 불정렬을 묻게 하는 것이다. 올바른 WHERE와 WHAT이 결합되는가, 아니면 둘 중 하나가 다른 하나를 왜곡하는가?`;
+      out += `가장 좋은 수업 적용은 이 책에서 WHERE와 WHAT의 정렬 혹은 불정렬을 추적하게 하는 것이다.`;
     }
     return out;
   }
 
   let out = `Triadic analysis of ${book.title}\n\n`;
   out += `WHERE: ${book.triad.where}\nWHO: ${book.triad.who}\nWHAT: ${book.triad.what}\n\n`;
-  if(n >= 1){
-    out += `The governing claim is that WHERE + WHAT constitute WHO. Identity is formed through relational-spatial location and enacted vocation.\n\n`;
-  }
-  if(n >= 2){
-    out += `For ${audience.toLowerCase()}, the central interpretive question is not simply “What happened?” but “What kind of people are being formed in this location, and by these practices?”\n\n`;
-  }
-  if(n >= 3){
-    out += `A strong classroom exercise is to ask where the book presents alignment or misalignment between WHERE and WHAT, and how that shapes WHO.`;
-  }
+  if(n >= 1) out += `The governing claim is that WHERE + WHAT constitute WHO.\n\n`;
+  if(n >= 2) out += `For ${audience.toLowerCase()}, the central question is not simply “What happened?” but “What kind of people are formed in this place by these practices?”\n\n`;
+  if(n >= 3) out += `A strong classroom exercise is to identify where the book presents alignment or misalignment between WHERE and WHAT.`;
   return out;
 }
 
 function generateScholarSynthesis(book, audience, length){
   const selected = listActiveScholars(book);
   if(lang === "ko"){
-    let out = `${book.title}에 대한 선택된 학자 관점\n\n`;
+    let out = `${book.title}에 대한 학자 종합\n\n`;
     selected.forEach(name=>{
-      const desc = book.scholars[name] || scholarDescriptions[lang][name] || "유익한 해석적 오버레이를 제공한다.";
-      out += `${name}: ${desc}\n\n`;
+      out += `${name}: ${book.scholars[name] || scholarDescriptions[lang][name]}\n\n`;
     });
-    if(length !== "짧게"){
-      out += `이 학자들은 ${audience}이 ${book.title}를 단순 요약이 아니라 역사적, 정경적, 구조적, 신학적으로 읽도록 돕는다.`;
-    }
+    if(length !== "짧게") out += `이 학자들은 ${audience}이 ${book.title}를 역사적, 정경적, 구조적, 신학적으로 읽도록 돕는다.`;
     return out;
   }
 
   let out = `${book.title} through selected scholarly lenses\n\n`;
   selected.forEach(name=>{
-    const desc = book.scholars[name] || scholarDescriptions[lang][name] || "This scholar provides a useful interpretive overlay.";
-    out += `${name}: ${desc}\n\n`;
+    out += `${name}: ${book.scholars[name] || scholarDescriptions[lang][name]}\n\n`;
   });
-  if(length !== "Short"){
-    out += `Taken together, these voices help ${audience.toLowerCase()} read ${book.title} historically, canonically, structurally, and theologically rather than as a flat summary.`;
+  if(length !== "Short") out += `Taken together, these voices help ${audience.toLowerCase()} read ${book.title} historically, canonically, structurally, and theologically.`;
+  return out;
+}
+
+function generateGroupGuide(book, audience, length){
+  const core = book.coreTexts[activeDay];
+  if(lang === "ko"){
+    let out = `${book.title} ${activeDay==="Tuesday" ? "화요일" : "금요일"} 소그룹 가이드\n\n`;
+    out += `핵심 본문: ${core.ref}\n`;
+    out += `왜 중요한가: ${core.why}\n\n`;
+    out += `A 그룹 과제:\n- ${core.historical}\n- ${core.literary}\n- 주해 질문: ${core.exegetical}\n\n`;
+    out += `B 그룹 과제:\n- ${core.cultural}\n- 해석학 질문: ${core.hermeneutical}\n- WHERE / WHO / WHAT 종합\n\n`;
+    if(length !== "짧게"){
+      out += `발표 순서: A가 먼저 문맥과 주해를 발표하고, B가 해석학과 삼중 종합을 발표한다.\n\n`;
+    }
+    if(length === "길게"){
+      out += `교수 종합: 두 발표를 연결하여 이 본문이 책 전체와 역사서 흐름 안에서 어떤 역할을 수행하는지 정리한다.`;
+    }
+    return out;
   }
+
+  let out = `${book.title} ${activeDay} group task guide\n\n`;
+  out += `Core text: ${core.ref}\n`;
+  out += `Why it matters: ${core.why}\n\n`;
+  out += `A Group Task:\n- ${core.historical}\n- ${core.literary}\n- Exegetical question: ${core.exegetical}\n\n`;
+  out += `B Group Task:\n- ${core.cultural}\n- Hermeneutical question: ${core.hermeneutical}\n- WHERE / WHO / WHAT synthesis\n\n`;
+  if(length !== "Short") out += `Reporting order: A presents context and exegesis first; B presents hermeneutics and triadic synthesis second.\n\n`;
+  if(length === "Long") out += `Professor synthesis should connect both reports to the whole book and the larger sequence of the historical books.`;
   return out;
 }
 
 function generateLecture(book, audience, length){
   if(lang === "ko"){
     let out = `${book.title} 강의 프레임\n\n`;
-    out += `먼저 이 책의 중심 질문을 제시한다: ${book.question}\n\n`;
-    out += `그다음 구조를 따라간다: ${book.structure.join(" → ")}\n\n`;
-    out += `이후 삼중 틀로 해석한다.\n`;
-    out += `• WHERE: ${book.triad.where}\n`;
-    out += `• WHO: ${book.triad.who}\n`;
-    out += `• WHAT: ${book.triad.what}\n\n`;
-    out += `마지막으로 핵심 주제를 종합한다: ${book.themes.join(", ")}\n\n`;
-    if(length !== "짧게"){
-      out += `${audience}을 위해서는 이 책이 하나님 앞에서 이스라엘의 위치를 어떻게 재배치하며, 그 위치에서 어떤 정체성이 형성되는지를 반복적으로 강조해야 한다.\n\n`;
-    }
-    if(length === "길게"){
-      out += `결론에서는 이 책을 여호수아에서 역대기로 이어지는 더 큰 흐름 속에 위치시켜, 형성·붕괴·심판·재구성 중 어떤 역할을 수행하는지 보여 준다.`;
-    }
+    out += `질문: ${book.question}\n`;
+    out += `문학 정보: ${book.literary.author} / ${book.literary.date}\n`;
+    out += `구조: ${book.structure.join(" → ")}\n\n`;
+    out += `삼중 분석:\nWHERE: ${book.triad.where}\nWHO: ${book.triad.who}\nWHAT: ${book.triad.what}\n\n`;
+    out += `핵심 주제: ${book.themes.join(", ")}\n\n`;
+    if(length !== "짧게") out += `${audience}에게는 이 책의 핵심 본문을 화요일 / 금요일 소그룹 활동과 연결해 가르치는 것이 가장 효과적이다.\n\n`;
+    if(length === "길게") out += `강의의 결론은 책 전체가 이스라엘의 공간, 정체성, 소명을 어떻게 재배열하는지를 보여 주는 데 있어야 한다.`;
     return out;
   }
 
-  let out = `Lecture frame for ${book.title}\n\n`;
-  out += `Start with the book’s central question: ${book.question}\n\n`;
-  out += `Then move through the structure: ${book.structure.join(" → ")}.\n\n`;
-  out += `Next, teach the book through the triad:\n• WHERE: ${book.triad.where}\n• WHO: ${book.triad.who}\n• WHAT: ${book.triad.what}\n\n`;
-  out += `Finally, synthesize the major themes: ${book.themes.join(", ")}.\n\n`;
-  if(length !== "Short"){
-    out += `For ${audience.toLowerCase()}, the lecture should repeatedly return to covenantal location and identity formation.\n\n`;
-  }
-  if(length === "Long"){
-    out += `Conclude by placing the book into the larger sequence from Joshua through Chronicles.`;
-  }
-  return out;
-}
-
-function generateClassDiscussion(book, audience, length){
-  if(lang === "ko"){
-    let out = `${book.title} 토론 질문\n\n`;
-    book.teaching.forEach((q,i)=> out += `${i+1}. ${q}\n`);
-    out += `\n4. 이 책에서 이스라엘은 하나님 앞에 어디에 위치하는가?\n`;
-    out += `5. 어떤 행동이 이스라엘의 소명 혹은 실패를 규정하는가?\n`;
-    out += `6. 그 행동을 통해 어떤 공동체 정체성이 형성되는가?\n`;
-    if(length !== "짧게"){
-      out += `\n7. Collins, Childs, Anderson, Brueggemann 중 누가 이 책을 가장 다르게 읽게 만드는가?\n`;
-      out += `8. 이 책은 역사서 흐름에서 다음 책을 어떻게 준비하는가?`;
-    }
-    return out;
-  }
-
-  let out = `Discussion prompts for ${book.title}\n\n`;
-  book.teaching.forEach((q,i)=> out += `${i+1}. ${q}\n`);
-  out += `\n4. Where is Israel located before God in this book?\n5. What actions define Israel’s vocation or failure here?\n6. What kind of communal identity emerges from those actions?\n`;
-  if(length !== "Short"){
-    out += `\n7. How would Collins, Childs, Anderson, or Brueggemann press us to read this book differently?\n8. How does this book prepare for the next one in the sequence?`;
-  }
+  let out = `${book.title} lecture frame\n\n`;
+  out += `Question: ${book.question}\n`;
+  out += `Literary frame: ${book.literary.author} / ${book.literary.date}\n`;
+  out += `Structure: ${book.structure.join(" → ")}\n\n`;
+  out += `Triadic reading:\nWHERE: ${book.triad.where}\nWHO: ${book.triad.who}\nWHAT: ${book.triad.what}\n\n`;
+  out += `Core themes: ${book.themes.join(", ")}\n\n`;
+  if(length !== "Short") out += `For ${audience.toLowerCase()}, the strongest classroom approach is to integrate the book’s Tuesday and Friday core texts into the lecture flow.\n\n`;
+  if(length === "Long") out += `The lecture should conclude by showing how the book rearranges Israel’s space, identity, and vocation within the broader historical sequence.`;
   return out;
 }
 
 function generateQuiz(book, audience, length){
   if(lang === "ko"){
-    let out = `${book.title} 평가 / 퀴즈\n\n`;
-    out += `A. 이 책의 세 가지 주요 구조를 쓰시오.\n`;
-    out += `B. 이 책의 핵심 신학적 질문을 쓰시오.\n`;
-    out += `C. 삼중 틀을 완성하시오.\n`;
-    out += `   WHERE: ________\n   WHO: ________\n   WHAT: ________\n\n`;
-    out += `D. “WHERE + WHAT이 WHO를 구성한다”는 원리를 ${book.title}에 적용해 설명하시오.\n`;
-    out += `E. 핵심 주제 두 가지와 관련 학자 한 명을 쓰시오.\n`;
-    if(length === "길게"){
-      out += `\nF. 이 책을 인접한 다른 한 책과 비교하고 신학적 전환을 설명하시오.`;
-    }
+    let out = `${book.title} 평가 / 퀴즈 안내\n\n`;
+    out += `책별 객관식은 3문항이며, 전체 원고 누적 퀴즈는 7문항이다.\n\n`;
+    out += `이 책의 핵심 주제, 문학 구조, 삼중 분석, 역사적 기능을 반복적으로 복습하라.\n\n`;
+    if(length !== "짧게") out += `화요일과 금요일 소그룹 활동 후 이 퀴즈를 사용하면 책별 이해와 전체 흐름 이해를 함께 점검할 수 있다.`;
     return out;
   }
 
-  let out = `Assessment / quiz on ${book.title}\n\n`;
-  out += `A. Identify the three major parts of the book.\nB. State the book’s central theological question.\nC. Fill in the triad:\n   WHERE: ________\n   WHO: ________\n   WHAT: ________\n\n`;
-  out += `D. Explain the rule “WHERE + WHAT constitute WHO” using ${book.title}.\nE. Name two core themes and one scholar associated with the book.\n`;
-  if(length === "Long"){
-    out += `\nF. Compare this book with one adjacent book in the sequence and explain the theological transition.`;
-  }
+  let out = `${book.title} assessment guide\n\n`;
+  out += `This book includes 3 MCQs, and the app also includes a 7-question cumulative whole-manuscript quiz.\n\n`;
+  out += `Review the book’s core themes, literary structure, triadic analysis, and historical function.\n\n`;
+  if(length !== "Short") out += `Use the quizzes after Tuesday and Friday group work to connect local text study with larger theological understanding.`;
   return out;
 }
 
 function generateFormation(book, audience, length){
   if(lang === "ko"){
     let out = `${book.title} 형성 프롬프트\n\n`;
-    out += `학습자에게 이렇게 묻는다.\n`;
-    out += `지금 당신은 어디에 있는가?\n`;
-    out += `그 자리에서 당신은 어떤 사람이 되어 가고 있는가?\n`;
-    out += `어떤 실천이 그 정체성을 형성하고 있는가?\n\n`;
-    out += `그다음 ${book.title}와 연결한다: ${book.summary}\n\n`;
-    if(length !== "짧게"){
-      out += `WHERE와 WHAT 사이의 불정렬, 혹은 신실한 실천이 새로운 WHO를 형성하는 지점을 하나 적게 한다.\n\n`;
-    }
-    if(length === "길게"){
-      out += `마지막으로 이 책의 흐름(${book.timeline.join(" → ")})이 학습자 자신의 형성 단계와 어떻게 연결되는지 묻는다.`;
-    }
+    out += `질문하라:\n나는 지금 어디에 있는가?\n그 자리에서 어떤 사람이 되어 가는가?\n어떤 실천이 그 정체성을 형성하는가?\n\n`;
+    out += `${book.title} 연결: ${book.summary}\n\n`;
+    if(length !== "짧게") out += `현재 나의 WHERE와 WHAT 사이의 불정렬 혹은 새로운 WHO가 형성되는 지점을 한 가지 적어 보라.`;
     return out;
   }
 
-  let out = `Formation prompt from ${book.title}\n\n`;
-  out += `Ask the learner:\nWhere are you?\nWho are you becoming there?\nWhat practices are forming that identity?\n\n`;
-  out += `Then connect that reflection to ${book.title}: ${book.summary}\n\n`;
-  if(length !== "Short"){
-    out += `Invite the learner to name one misalignment between WHERE and WHAT, or one place where faithful practice is generating a new WHO.\n\n`;
-  }
-  if(length === "Long"){
-    out += `Close by asking how the book’s movement (${book.timeline.join(" → ")}) illuminates the learner’s own stage of becoming.`;
-  }
+  let out = `${book.title} formation prompt\n\n`;
+  out += `Ask:\nWhere are you?\nWho are you becoming there?\nWhat practices are forming that identity?\n\n`;
+  out += `Connection to ${book.title}: ${book.summary}\n\n`;
+  if(length !== "Short") out += `Name one place where your WHERE and WHAT are misaligned, or where a new WHO is being formed.`;
   return out;
 }
 
 function generateCustom(book, audience, length, prompt){
   const selected = listActiveScholars(book);
   if(lang === "ko"){
-    let out = `사용자 지정 응답\n\n프롬프트: ${prompt}\n\n`;
-    out += `${book.title}를 기본 틀로 삼아 먼저 삼중 진단을 제시한다.\n`;
-    out += `WHERE: ${book.triad.where}\nWHO: ${book.triad.who}\nWHAT: ${book.triad.what}\n\n`;
-    out += `그다음 다음 학자 관점을 적용한다: ${selected.join(", ")}\n\n`;
-    out += `활용할 핵심 주제: ${book.themes.join(", ")}\n\n`;
-    out += `${audience}을 위한 추천 응답 방향: `;
-    if(length === "짧게") out += `짧은 종합 단락과 핵심 통찰 3개.`;
-    if(length === "중간") out += `개요, 삼중 분석, 신학적 함의를 포함한 구조화된 설명.`;
-    if(length === "길게") out += `구조, 삼중 틀, 주제, 학자 통합, 인접 책 비교를 포함한 본격적 종합.`;
-    return out;
+    return `사용자 지정 응답\n\n프롬프트: ${prompt}\n\n책: ${book.title}\n문학 정보: ${book.literary.author} / ${book.literary.date}\n삼중 분석: WHERE=${book.triad.where} / WHO=${book.triad.who} / WHAT=${book.triad.what}\n학자 오버레이: ${selected.join(", ")}\n화/금 핵심 본문: ${book.coreTexts.Tuesday.ref} / ${book.coreTexts.Friday.ref}`;
   }
-
-  let out = `Custom response\n\nPrompt: ${prompt}\n\n`;
-  out += `Using ${book.title} as the primary frame, begin with triadic diagnosis:\nWHERE: ${book.triad.where}\nWHO: ${book.triad.who}\nWHAT: ${book.triad.what}\n\n`;
-  out += `Then interpret through these scholar overlays: ${selected.join(", ")}.\n\n`;
-  out += `Core themes to draw from: ${book.themes.join(", ")}.\n\n`;
-  out += `Suggested response direction for ${audience.toLowerCase()}: `;
-  if(length === "Short") out += `one concise synthesis paragraph and three insights.`;
-  if(length === "Medium") out += `a structured explanation with overview, triadic analysis, and theological implications.`;
-  if(length === "Long") out += `a full seminary-level synthesis with structure, triad, themes, scholar integration, and comparison to adjacent books.`;
-  return out;
+  return `Custom response\n\nPrompt: ${prompt}\n\nBook: ${book.title}\nLiterary frame: ${book.literary.author} / ${book.literary.date}\nTriadic frame: WHERE=${book.triad.where} / WHO=${book.triad.who} / WHAT=${book.triad.what}\nScholar overlay: ${selected.join(", ")}\nTue/Fri core texts: ${book.coreTexts.Tuesday.ref} / ${book.coreTexts.Friday.ref}`;
 }
 
 function generateOutput(){
@@ -1397,12 +2264,12 @@ function generateOutput(){
   if(customPrompt){
     out = generateCustom(book, audience, length, customPrompt);
   } else {
-    const is = (...names) => names.includes(mode);
+    const is = (...names)=> names.includes(mode);
     if(is("Overview","개요")) out = generateOverview(book, audience, length);
     else if(is("Lecture","강의")) out = generateLecture(book, audience, length);
     else if(is("Triadic analysis","삼중 분석")) out = generateTriadicAnalysis(book, audience, length);
     else if(is("Scholar synthesis","학자 종합")) out = generateScholarSynthesis(book, audience, length);
-    else if(is("Class discussion","수업 토론")) out = generateClassDiscussion(book, audience, length);
+    else if(is("Group task guide","소그룹 과제 가이드")) out = generateGroupGuide(book, audience, length);
     else if(is("Assessment / quiz","평가 / 퀴즈")) out = generateQuiz(book, audience, length);
     else if(is("Formation prompt","형성 프롬프트")) out = generateFormation(book, audience, length);
   }
@@ -1419,9 +2286,11 @@ function renderAll(){
 
 document.getElementById("langEn").onclick = ()=> setLanguage("en");
 document.getElementById("langKo").onclick = ()=> setLanguage("ko");
+
 document.getElementById("generateBtn").onclick = generateOutput;
 document.getElementById("resetBtn").onclick = ()=>{
   activeScholars = new Set(["Collins","Childs","Anderson","Brueggemann"]);
+  activeDay = "Tuesday";
   document.getElementById("customPrompt").value = "";
   renderUI();
   renderAll();
